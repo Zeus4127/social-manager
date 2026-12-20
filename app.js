@@ -24,21 +24,55 @@ function openTasks(){var d=doneTasks();return (D.do_this_now||[]).filter(functio
 
 /* ---------- TODAY ---------- */
 function vToday(){
-  var tasks=openTasks().filter(mine),wq=waiting().filter(mine),td=today();
+  var tasks=openTasks().filter(mine),wq=waiting().filter(mine),td=today(),allq=(D.approve_queue||[]).filter(mine),dc=dec();
   var up=(D.schedule||[]).filter(function(s){return mine(s)&&s.date>=td}).sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)});
-  var wk=(D.posted||[]).filter(function(p){return mine(p)&&p.date>addDays(td,-7)});
-  var h=syncTxt()+
-  (wq.length?'<br><button class="chipline brass" data-go="approve" style="border-style:solid">'+wq.length+' ready for your OK ↓</button>':'')+
-  '<div class="eye">Your desk · '+esc(dlabel(td,true))+'</div><h1>'+(tasks.length+wq.length?(tasks.length+wq.length)+' things<br><em>need your hand.</em>':'All clear.<br><em>Nothing needs you.</em>')+'</h1>'+
-  kpi(tasks.length,wq.length)+pillars(up);
+  var dt=doneTasks(),doneN=Object.keys(dt).filter(function(k){return String(dt[k]).slice(0,10)===td}).length+Object.keys(dc).filter(function(k){return String(dc[k].at||'').slice(0,10)===td}).length;
+  var tot=doneN+tasks.length+wq.length,pct=tot?Math.round(doneN/tot*100):100;
+  var head=tasks.length+wq.length?(tasks.length?tasks.length+' job'+(tasks.length>1?'s':''):'')+(tasks.length&&wq.length?' and ':'')+(wq.length?wq.length+' clip'+(wq.length>1?'s':''):'')+' need you':'All clear. Nothing needs you.';
+  var h='<section class="hero home">'+'<div class="dk"><div class="ring" style="--p:'+pct+'"><div><b>'+doneN+'/'+tot+'</b><span>done today</span></div></div><div><h1>'+esc(head)+'</h1><div class="sub">'+esc(dlabel(td,true))+'</div><div class="syn'+(OFF?' off':'')+'"><i></i>'+(OFF?'Offline · saved copy':'Synced '+(S('synced',0)?ago(S('synced',0)):'just now'))+'</div></div></div>'+kpi(tasks.length,wq.length);
+  if(wq.length){var a0=wq[0],a1=wq[1];
+    h+='<div class="lab">Swipe to decide<small>1 of '+wq.length+' · tap for sound</small></div><div class="stack">'+(a1?'<div class="cd back"><img src="'+esc(a1.cover)+'" alt=""></div>':'')+deckCard(a0)+'</div>'+
+    '<div class="dacts"><button class="no" data-sw="bin" aria-label="Bin">✕</button><button class="un" data-sw="undo" aria-label="Undo"'+(UNDO.length?'':' disabled')+'>↺</button><button class="yes" data-sw="ok" aria-label="Approve">✓</button></div>'+
+    '<button class="dlink" data-go-aq="'+esc(a0.id)+'">See full details and caption</button>'}
+  else if(UNDO.length)h+='<div class="dacts"><button class="un" data-sw="undo">↺</button></div><div class="sub" style="text-align:center">All decided. Tap ↺ to undo the last one.</div>';
+  h+='</section>';
+  var dn=Object.keys(dc).filter(function(k){return allq.some(function(a){return a.id===k})}).length;
+  if(dn)h+='<div class="sendline">'+(D.write_url?(S('sent_at','')?'✓ '+dn+' decision'+(dn>1?'s':'')+' sent to Antigravity':'Sending your decisions…'):'<button class="btn brass full" id="sendDec2">Send '+dn+' decision'+(dn>1?'s':'')+' to Antigravity</button>')+'</div>';
+  var plan=tasks.map(function(t){return {tm:'Now',t:t.title,r:(t.minutes||5)+' min',k:0}}).concat(up.filter(function(x){return x.date===td}).map(function(x){return {tm:t12(x.time),t:x.title,r:x.status==='held'?'needs send':'goes out',k:1}}));
+  if(plan.length)h+='<div class="sec">Your plan today<small>in time order</small></div><div class="card"><div class="body tl">'+plan.map(function(x){return '<div class="li"><div class="tm">'+esc(x.tm)+'</div><div class="grow"><h3>'+esc(x.t)+'</h3></div><span class="small" style="color:#9a6b12;font-weight:600;white-space:nowrap">'+esc(x.r)+'</span></div>'}).join('')+'</div></div>';
   h+='<div class="sec">Do this now<small>'+tasks.length+' left</small></div>';
-  h+=tasks.length?tasks.map(function(t){return '<div class="card task"><div class="strip">'+esc(brand(t.brand).name)+' · about '+(t.minutes||5)+' min</div><div class="body"><h2>'+esc(t.title)+'</h2><div class="muted small">'+esc(t.why)+'</div>'+(t.phone_action?'<div class="ph">'+(t.cover?'<img src="'+esc(t.cover)+'" alt="">':'')+'<div class="grow">'+(t.caption?'<div class="small cap3">'+esc(t.caption)+'</div>':'')+'<div class="pha">'+(t.caption?'<button class="btn ghost" data-copy="'+esc(t.caption)+'">Copy caption</button>':'')+(t.save_url?'<a class="btn ghost" href="'+esc(t.save_url)+'">Save video</a>':'')+'</div></div></div>':'')+'<div class="acts">'+(t.open?'<a class="btn brass" href="'+esc(t.open)+'">Open '+esc(t.open_label||'link')+'</a>':'')+'<button class="btn ghost" data-done="'+esc(t.id)+'">Done</button></div></div></div>'}).join(''):'<div class="card"><div class="empty">Nothing on your list. Antigravity adds jobs here when something needs your hand.</div></div>';
-  h+='<div class="sec">Next up<small>'+(up.length?'':'nothing booked')+'</small></div><div class="card"><div class="body">'+(up.slice(0,4).map(item).join('')||'<div class="empty">'+esc(D.schedule_note||'Nothing booked yet.')+'</div>')+'</div></div>';
-  if(up.length>4)h+='<button class="more" data-go="calendar">See the whole week</button>';
+  h+=tasks.length?tasks.map(function(t){return '<div class="card task"><div class="body"><div class="tmeta">'+bpill(t.brand)+'<span class="mins">⏱ '+(t.minutes||5)+' min</span>'+(t.priority==='high'?'<span class="hp">Top job</span>':'')+'</div><h2>'+esc(t.title)+'</h2><div class="muted small">'+esc(t.why)+'</div>'+(t.phone_action?'<div class="ph">'+(t.cover?'<img src="'+esc(t.cover)+'" alt="">':'')+'<div class="grow">'+(t.caption?'<div class="small cap3">'+esc(t.caption)+'</div>':'')+'<div class="pha">'+(t.caption?'<button class="btn ghost" data-copy="'+esc(t.caption)+'">Copy caption</button>':'')+(t.save_url?'<a class="btn ghost" href="'+esc(t.save_url)+'">Save video</a>':'')+'</div></div></div>':'')+'<div class="acts">'+(t.open?'<a class="btn brass" href="'+esc(t.open)+'">Open '+esc(t.open_label||'link')+'</a>':'')+'<button class="btn ghost" data-done="'+esc(t.id)+'">Done</button></div></div></div>'}).join(''):'<div class="card"><div class="empty">Nothing on your list. Antigravity adds jobs here when something needs your hand.</div></div>';
+  h+='<button class="more" data-go="calendar" style="margin-top:12px">See all '+up.length+' booked posts in Calendar</button>';
+  h+='<div class="sec">Your content<small>today</small></div>'+pillars(up);
+  h+='<div class="sec">Platforms this week<small>posts vs target</small></div><div class="card"><div class="body">'+cadence()+'</div></div>';
+  var best=(D.posted||[]).filter(function(p){return mine(p)&&p.views}).sort(function(a,b){return b.views-a.views})[0];
+  if(best)h+='<div class="sec">Best post so far</div><div class="card"><div class="body"><div class="li">'+(best.cover?'<img class="th" src="'+esc(best.cover)+'" alt="">':'')+'<div class="grow">'+bpill(best.brand)+'<h3 style="margin-top:6px">'+esc(best.title)+'</h3><div class="small muted">'+esc(dlabel(best.date))+' · '+(best.platforms||[]).map(function(x){return PN[x]}).join(', ')+'</div></div><b class="big">'+n(best.views)+'<small>views</small></b></div></div></div>';
+  var tips=(D.tips||[]).filter(function(t){return filt==='all'||t.brand==='all'||t.brand===filt});
+  if(tips.length)h+='<div class="sec">Good to know<small>'+tips.length+'</small></div><div class="card"><div class="body">'+tips.map(function(t){return '<div class="tip"><b>'+esc(t.title)+'</b><div class="small muted">'+esc(t.text)+'</div></div>'}).join('')+'</div></div>';
   view.innerHTML=h;
+  deckWire();var sd2=$('sendDec2');if(sd2)sd2.onclick=sendDecisions;
+  view.querySelectorAll('[data-go-aq]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-go-aq');location.hash='approve';setTimeout(function(){var c=$('c-'+id);if(c)c.scrollIntoView({block:'start'});scrollBy(0,-130)},60)}});
   view.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){copyTxt(b.getAttribute('data-copy'),'Caption copied')}});
   view.querySelectorAll('[data-done]').forEach(function(b){b.onclick=function(){var d=doneTasks();d[b.getAttribute('data-done')]=new Date().toISOString();W('done',d);if(D.write_url)sendDecisions();else toast('Ticked off');render()}});
 }
+var UNDO=[];
+function deckCard(a){var c=a.checks||{},bad=c.qa==='fail';return '<div class="cd top" id="deck" data-id="'+esc(a.id)+'">'+(a.video_url?'<video src="'+esc(a.video_url)+'" poster="'+esc(a.cover)+'" muted autoplay loop playsinline preload="metadata"></video>':'<img src="'+esc(a.cover)+'" alt="">')+'<div class="vbar"><i></i></div><div class="stp ok">APPROVE</div><div class="stp bin">BIN</div><em class="'+(bad?'bad':'')+'">'+(bad?'✕ failed: '+esc(c.qa_note||'check'):'✓ all checks')+'</em><div class="g"><h3>'+esc(a.title)+'</h3><p>'+esc(brand(a.brand).name)+' · '+(a.seconds||'')+' s · '+(a.platforms||[]).map(function(x){return PA[x]}).join(' ')+' · '+(a.ai?'AI, labelled':'real footage')+'</p></div></div>'}
+function decide(id,ok){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}setDec(id,{ok:ok,at:new Date().toISOString()});UNDO.push(id);if(D.write_url)sendDecisions();toast(ok?'Approved':'Binned · add a reason in Approve if you like');render()}
+function deckWire(){
+  view.querySelectorAll('[data-sw]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-sw'),c=$('deck');
+    if(k==='undo'){var id=UNDO.pop();if(id){setDec(id,null);if(D.write_url)sendDecisions();toast('Undone');render()}return}
+    if(!c)return;fly(c,k==='ok')}});
+  var c=$('deck');if(!c)return;var v=c.querySelector('video'),x0=null,dx=0,moved=false;
+  if(v){v.addEventListener('timeupdate',function(){var i=c.querySelector('.vbar i');if(i&&v.duration)i.style.width=(v.currentTime/v.duration*100)+'%'});}
+  c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;dx=0;moved=false;c.style.transition='none'},{passive:true});
+  c.addEventListener('touchmove',function(e){if(x0==null)return;dx=e.touches[0].clientX-x0;if(Math.abs(dx)>8)moved=true;c.style.transform='translateX('+dx+'px) rotate('+(dx/18)+'deg)';c.querySelector('.stp.ok').style.opacity=Math.max(0,Math.min(1,dx/90));c.querySelector('.stp.bin').style.opacity=Math.max(0,Math.min(1,-dx/90))},{passive:true});
+  c.addEventListener('touchend',function(){if(x0==null)return;x0=null;c.style.transition='';if(Math.abs(dx)>100)fly(c,dx>0);else{c.style.transform='';c.querySelectorAll('.stp').forEach(function(s){s.style.opacity=0})}});
+  c.addEventListener('click',function(){if(moved)return;if(v){v.muted=!v.muted;toast(v.muted?'Sound off':'Sound on')}});
+}
+function fly(c,ok){c.style.transition='transform .28s ease, opacity .28s';c.style.transform='translateX('+(ok?520:-520)+'px) rotate('+(ok?24:-24)+'deg)';c.style.opacity=0;setTimeout(function(){decide(c.getAttribute('data-id'),ok)},230)}
+function cadence(){var td=today(),wk=(D.posted||[]).filter(function(p){return mine(p)&&p.date>addDays(td,-7)}),nb=brandsIn().length||1;
+  var tgt={facebook:[3,5],instagram:[3,5],tiktok:[4,7],youtube:[3,5],x:[14,28]};
+  return PL.map(function(p){var c=wk.filter(function(x){return (x.platforms||[]).indexOf(p)>=0}).length,lo=tgt[p][0]*nb,hi=tgt[p][1]*nb;return '<div class="bar"><span>'+PN[p]+'</span><span class="tr'+(c<lo?' lo':'')+'"><i style="width:'+Math.min(100,c/hi*100)+'%"></i><em style="left:'+(lo/hi*100)+'%"></em></span><b>'+c+' / '+lo+'-'+hi+'</b></div>'}).join('')+'<div class="small muted" style="margin-top:8px">The line on each bar is the lowest target for 2026. Gold bars are behind.</div>'}
 function item(s){var st=s.status==='posted'?'<span class="tick">Posted ✓</span>':s.status==='held'?'<span style="color:#9a6b12;font-weight:700">Waiting for your send</span>':s.status==='approved'?'<span class="tick">Approved</span>':'<span class="muted">Planned</span>';
   return '<div class="li"><div class="tm">'+(s.date===today()?esc(t12(s.time)):esc(dlabel(s.date).split(/[ ,]/)[0])+'<br>'+esc(t12(s.time)))+'</div>'+(s.cover?'<img class="th" src="'+esc(s.cover)+'" alt="">':'')+'<div class="grow">'+bpill(s.brand)+' <span class="small">'+st+'</span><h3 style="margin:6px 0 6px">'+esc(s.title)+'</h3>'+plats(s.platforms)+'</div></div>'}
 function brandsIn(){return (D.brands||[]).filter(function(b){return filt==='all'||b.id===filt})}
@@ -49,7 +83,8 @@ function kpi(tl,wq){var c=weekPosts(),nb=brandsIn().length||1,tgt=Object.keys(MI
   var v7=(D.posted||[]).filter(function(p){return mine(p)&&p.date>addDays(td,-7)}).reduce(function(a,p){return a+(+p.views||0)},0),fo=D.followers||{},fs=0,has=false;
   brandsIn().forEach(function(b){var f=fo[b.id];if(f){has=true;Object.keys(f).forEach(function(k){fs+=+f[k]||0})}});
   var bh=behind();
-  return '<div class="kpi"><div><b>'+tl+'</b><span>jobs left today</span></div><div><b>'+wq+'</b><span>waiting for your OK</span></div><div class="'+(hit<tgt?'amber':'')+'"><b>'+hit+'/'+tgt+'</b><span>posts this week</span></div><div><b>'+n(v7||null)+'</b><span>views 7 days'+(has?' · '+n(fs)+' fans':'')+'</span></div></div>'+
+  var st=D.stories_today||{},so=0;brandsIn().forEach(function(b){var s=st[b.id]||{};so+=(+s.facebook||0)+(+s.instagram||0)});
+  return '<div class="mini"><div class="'+(hit<tgt?'amber':'')+'"><b>'+hit+'/'+tgt+'</b><span>posts this week</span></div><div><b>'+n(v7||topViews())+'</b><span>'+(v7?'views 7 days':'best post views')+(has?' · '+n(fs)+' fans':'')+'</span></div><div><b>'+so+'/'+(D.stories_goal||14)+'</b><span>stories today</span></div></div>'+
   (bh.length?'<span class="behind">Behind this week: '+bh.map(function(k){return PN[k]}).join(', ')+'</span>':'')}
 function pillars(up){var st=D.stories_today||{},xs=D.x_today||{},so=0,xo=0,nb=0;brandsIn().forEach(function(b){nb++;var s=st[b.id]||{};so+=(+s.facebook||0)+(+s.instagram||0);xo+=+xs[b.id]||0});
   var sg=D.stories_goal||14,xg=2*(nb||1),reels=up.filter(function(s){return (s.platforms||[]).some(function(p){return p!=='x'})}).length,ai=(D.ai_videos||[]).filter(mine).length,songs=((D.music||{}).songs||[]).length;
@@ -65,7 +100,8 @@ function topViews(){return (D.posted||[]).filter(mine).reduce(function(a,p){retu
 /* ---------- APPROVE ---------- */
 function vApprove(){
   var d=dec(),all=(D.approve_queue||[]).filter(mine),w=all.filter(function(a){return !d[a.id]}),dn=all.filter(function(a){return d[a.id]});
-  var h='<div class="eye">Approve queue</div><h1>'+(w.length?w.length+' ready<br><em>for your OK.</em>':'Queue clear.<br><em>All checked.</em>')+'</h1>';
+  var pass=w.filter(function(a){return (a.checks||{}).qa==='pass'}).length,fail=w.filter(function(a){return (a.checks||{}).qa==='fail'}).length,ai=w.filter(function(a){return a.ai}).length;
+  var h='<section class="hero"><div class="eye">Approve queue</div><h1>'+(w.length?w.length+' ready <em>for your OK</em>':'Queue clear. <em>All checked.</em>')+'</h1><div class="mini"><div><b>'+pass+'</b><span>passed checks</span></div><div class="'+(fail?'amber':'')+'"><b>'+fail+'</b><span>failed a check</span></div><div><b>'+ai+'/'+w.length+'</b><span>AI, labelled</span></div></div><div class="sub" style="margin-top:12px">Watch each clip, then Approve or Bin. Your taps go straight to Antigravity.</div></section>';
   h+=w.map(function(a){return '<div class="card aq" id="c-'+esc(a.id)+'"><div class="media">'+(a.video_url?'<video src="'+esc(a.video_url)+'" poster="'+esc(a.cover)+'" playsinline preload="none"></video><button class="play" aria-label="Play" data-play="'+esc(a.id)+'"></button>':'<img src="'+esc(a.cover)+'" alt="">')+'<div class="top">'+bpill(a.brand)+(a.ai?'<span class="pill ai">AI label on</span>':'<span class="pill noai">Real footage</span>')+'<span class="len">'+(a.seconds||'')+' s</span></div></div>'+
   '<div class="body"><h2>'+esc(a.title)+'</h2>'+checks(a)+'<div class="row" style="margin-top:8px">'+plats(a.platforms)+(a.slot?'<span class="small muted" style="margin-left:auto">'+esc(a.slot)+'</span>':'')+'</div><div class="cap" data-cap>'+esc(a.caption)+'</div>'+
   '<div class="acts"><button class="btn ghost" data-bin="'+esc(a.id)+'">Bin</button><button class="btn" data-ok="'+esc(a.id)+'">Approve and send</button></div><input class="note" id="n-'+esc(a.id)+'" placeholder="One line: why bin it? (then tap Bin again)"></div></div>'}).join('')||'<div class="card"><div class="empty">Nothing waiting. Finished Reels and Stories land here for you to watch and OK.</div></div>';
@@ -97,13 +133,12 @@ var selDay=null;
 function vCal(){
   var td=today();selDay=selDay||td;var days=[];for(var i=-1;i<6;i++)days.push(addDays(td,i));
   var ev=function(day){return (D.schedule||[]).filter(function(s){return mine(s)&&s.date===day}).concat((D.posted||[]).filter(function(p){return mine(p)&&p.date===day}).map(function(p){return {date:p.date,time:p.time||'',brand:p.brand,platforms:p.platforms,title:p.title,status:'posted',cover:p.cover}}))};
-  var h='<div class="eye">Calendar &amp; posted log</div><h1>This week,<br><em>both brands.</em></h1><div class="days">'+days.map(function(d){return '<button class="'+(d===selDay?'on':'')+'" data-day="'+d+'">'+dlabel(d).split(/[ ,]/)[0]+'<b>'+(+d.slice(8))+'</b><i class="'+(ev(d).length?'has':'')+'"></i></button>'}).join('')+'</div>';
+  var h='<section class="hero"><div class="eye">Calendar &amp; posted log</div><h1>This week, <em>'+(filt==='all'?'all brands':esc(brand(filt).name))+'</em></h1><div class="days">'+days.map(function(d){return '<button class="'+(d===selDay?'on':'')+'" data-day="'+d+'">'+dlabel(d).split(/[ ,]/)[0]+'<b>'+(+d.slice(8))+'</b><i class="'+(ev(d).length?'has':'')+'"></i></button>'}).join('')+'</div></section>';
   var e=ev(selDay).sort(function(a,b){return (a.time||'').localeCompare(b.time||'')});
   h+='<div class="card"><div class="strip">'+esc(dlabel(selDay,true))+'</div><div class="body">'+(e.map(item).join('')||'<div class="empty">Nothing on this day yet.'+(selDay>td?' '+esc(D.schedule_note||''):'')+'</div>')+'</div></div>';
-  // cadence: posts in last 7 days per platform vs weekly target
-  var wk=(D.posted||[]).filter(function(p){return mine(p)&&p.date>addDays(td,-7)}),nb=filt==='all'?(D.brands||[]).length:1;
-  var tgt={facebook:[3,5],instagram:[3,5],tiktok:[4,7],youtube:[3,5],x:[14,28]};
-  h+='<div class="sec">Last 7 days vs target<small>'+(filt==='all'?'per brand x '+nb:esc(brand(filt).name))+'</small></div><div class="card"><div class="body">'+PL.map(function(p){var c=wk.filter(function(x){return x.platforms.indexOf(p)>=0}).length,lo=tgt[p][0]*nb,hi=tgt[p][1]*nb;return '<div class="bar"><span>'+PN[p]+'</span><span class="tr"><i style="width:'+Math.min(100,c/hi*100)+'%"></i><em style="left:'+(lo/hi*100)+'%"></em></span><b>'+c+' / '+lo+'-'+hi+'</b></div>'}).join('')+'<div class="small muted" style="margin-top:8px">Line on each bar = the low end of the 2026 target. Stories are counted separately.</div></div></div>';
+  h+='<div class="sec">Last 7 days vs target</div><div class="card"><div class="body">'+cadence()+'</div></div>';
+  var pl=(D.posted||[]).filter(mine).sort(function(a,b){return b.date.localeCompare(a.date)});
+  h+='<div class="sec">Posted log<small>'+pl.length+' posts</small></div><div class="card"><div class="body">'+(pl.slice(0,8).map(function(p){return '<div class="li"><div class="tm">'+esc(dlabel(p.date).split(/[ ,]/).slice(0,2).join(' '))+'</div><div class="grow">'+bpill(p.brand)+'<h3 style="margin:6px 0">'+esc(p.title)+'</h3>'+plats(p.platforms)+'</div>'+(p.views?'<b class="big">'+n(p.views)+'<small>views</small></b>':'')+'</div>'}).join('')||'<div class="empty">Nothing posted yet.</div>')+'</div></div>';
   var rn=(D.ready_not_posted||[]).filter(mine);
   if(rn.length)h+='<div class="sec">Made, never posted<small>safe to use</small></div><div class="card"><div class="body">'+rn.map(function(r){return '<div class="li"><div class="grow">'+bpill(r.brand)+'<h3 style="margin-top:6px">'+esc(r.title)+'</h3></div></div>'}).join('')+'</div></div>';
   view.innerHTML=h;
@@ -113,7 +148,8 @@ function vCal(){
 /* ---------- LIBRARY ---------- */
 function vLib(){
   var m=D.music||{},av=D.ai_videos||[];
-  var h='<div class="eye">Library</div><h1>Videos made,<br><em>music ready.</em></h1>';
+  var nsongs=(m.songs||[]).length,nal=(m.albums||[]).length,nrn=(D.ready_not_posted||[]).filter(mine).length;
+  var h='<section class="hero"><div class="eye">Library</div><h1>Videos made, <em>music ready</em></h1><div class="mini"><div><b>'+av.length+'</b><span>AI videos</span></div><div><b>'+nal+'</b><span>albums</span></div><div><b>'+nsongs+'</b><span>songs</span></div></div><div class="mini" style="margin-top:8px"><div><b>'+nrn+'</b><span>cut, never posted</span></div><div><b>'+(D.posted||[]).filter(mine).length+'</b><span>posted so far</span></div><div><b>'+(D.approve_queue||[]).filter(mine).length+'</b><span>in the queue</span></div></div></section>';
   if(filt!=='gs'){
     h+='<div class="sec">AI videos<small>'+av.length+' made</small></div><div class="hs">'+av.map(function(v){return '<div class="vc">'+(v.cover?'<img src="'+esc(v.cover)+'" alt="">':'<div class="ph">'+esc(v.model)+'<br>'+esc(v.seconds)+' s</div>')+'<div class="in"><b>'+esc(v.title)+'</b><div class="muted">'+esc(v.model)+' · '+esc(v.status)+'</div></div></div>'}).join('')+'</div>';
     h+='<div class="sec">Albums</div>'+(m.albums||[]).map(function(a){return '<div class="card"><div class="body"><div class="row"><div class="grow"><h2>'+esc(a.name)+'</h2><div class="muted small">'+a.songs+' songs · '+esc(a.status)+'</div></div></div><div class="small" style="margin-top:8px"><b>Next:</b> '+esc(a.next)+'</div></div></div>'}).join('');
@@ -128,8 +164,26 @@ function vLib(){
 function vStats(){
   var st=D.stats||{},rows=(st.by_account||[]).filter(mine),cm=(D.comments_inbox||[]).filter(mine);
   var top=(D.posted||[]).filter(function(p){return mine(p)&&p.views}).sort(function(a,b){return b.views-a.views});
-  var h='<div class="eye">Comments &amp; stats</div><h1>How it\'s<br><em>going.</em></h1>';
+  var tv=(D.posted||[]).filter(mine).reduce(function(a,p){return a+(+p.views||0)},0);
+  var g=D.growth||{},td=today(),wkp=(D.posted||[]).filter(function(p){return mine(p)&&p.date>addDays(td,-7)}),wv=wkp.reduce(function(a,p){return a+(+p.views||0)},0);
+  var fo=D.followers||{},fs=0,hasF=false;brandsIn().forEach(function(b){var f=fo[b.id];if(f){hasF=true;Object.keys(f).forEach(function(k){fs+=+f[k]||0})}});
+  var h='<section class="hero"><div class="eye">Growth coach'+(g.week_of?' · week of '+esc(g.week_of):'')+'</div><h1>What\'s working, <em>and what to do next</em></h1><div class="mini"><div><b>'+n(wv||tv||null)+'</b><span>'+(wv?'views this week':'views, all posts')+'</span></div><div><b>'+wkp.length+'</b><span>posts this week</span></div><div><b>'+(hasF?n(fs):'–')+'</b><span>'+(hasF?'followers':'followers (data soon)')+'</span></div></div></section>';
+  var win=g.winner||{},wp=top[0];
+  if(wp||win.title)h+='<div class="sec">Your winner<small>why it worked</small></div><div class="card"><div class="body"><div class="win">'+((win.cover||(wp&&wp.cover))?'<img src="'+esc(win.cover||wp.cover)+'" alt="">':'')+'<div class="grow">'+bpill((wp||win).brand||'gs')+'<h3 style="margin:6px 0 4px">'+esc(win.title||wp.title)+'</h3><div class="small"><b>'+n(win.views||(wp&&wp.views))+' views.</b> '+esc(win.why||'Antigravity adds why it worked in its Monday study.')+'</div>'+(win.do_again?'<div class="small" style="margin-top:6px"><b>Do again:</b> '+esc(win.do_again)+'</div>':'')+'</div></div></div></div>';
+  var dv=[0,0,0,0,0,0,0],dc=[0,0,0,0,0,0,0];(D.posted||[]).filter(mine).forEach(function(p){var d=new Date(p.date+'T12:00:00').getDay();dc[d]++;dv[d]+=(+p.views||0)});
+  var sc=dv.some(Boolean)?dv:dc,mx=Math.max.apply(null,sc.concat([1])),DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],bi=sc.indexOf(mx);
+  h+='<div class="sec">Best days to post<small>from your posts</small></div><div class="card"><div class="body"><div class="heat">'+DN.map(function(d,i){var a=sc[i]/mx;return '<div><i style="background:rgba(201,157,85,'+(0.15+a*0.85).toFixed(2)+')"></i>'+d+'</div>'}).join('')+'</div><div class="small muted" style="margin-top:8px"><b style="color:var(--ink)">'+(g.best_times||('Best so far: '+DN[bi]+(dv.some(Boolean)?' (most views).':' (most posts).')))+'</b> This gets sharper as more posts and views come in.</div></div></div>';
+  var ln=g.learn||[];
+  h+='<div class="sec">Learn from these<small>top storm &amp; music posts</small></div>'+(ln.length?'<div class="hs">'+ln.map(function(l){return '<a class="vc" href="'+esc(l.link||'#')+'">'+(l.cover?'<img src="'+esc(l.cover)+'" alt="">':'<div class="ph">'+esc(l.who||'')+'</div>')+'<div class="in"><b style="color:var(--ok)">'+n(l.views)+'</b> · '+esc(l.what)+(l.who?'<div class="muted">'+esc(l.who)+'</div>':'')+'</div></a>'}).join('')+'</div>':'<div class="card"><div class="empty">Antigravity adds the week\'s top storm and music posts here each Monday, with what made them work.</div></div>');
+  var nx=g.next_week||(D.schedule||[]).filter(function(x){return mine(x)&&x.date>=td&&x.date<=addDays(td,7)}).map(function(x){return {day:dlabel(x.date).split(/[ ,]/)[0]+' '+t12(x.time),idea:x.title}});
+  h+='<div class="sec">Next week\'s plan<small>'+nx.length+' posts</small></div><div class="card"><div class="body tl">'+(nx.map(function(x){return '<div class="li"><div class="tm">'+esc(x.day)+'</div><div class="grow"><h3>'+esc(x.idea)+'</h3></div></div>'}).join('')||'<div class="empty">Nothing planned yet.</div>')+'</div></div>';
+  h+='<div class="eye" style="margin:34px 2px 0;color:#1d6470">Your numbers</div>';
   h+='<div class="sec">Views by account'+(st.as_of?'<small>as of '+esc(st.as_of)+'</small>':'')+'</div><div class="card"><div class="body">'+((D.brands||[]).filter(function(b){return filt==='all'||b.id===filt}).map(function(b){return '<div style="margin-bottom:12px">'+bpill(b.id)+'<div class="tiles" style="grid-template-columns:repeat(5,1fr);margin-top:8px">'+PL.map(function(p){var r=rows.filter(function(x){return x.brand===b.id&&x.platform===p})[0];return '<div class="tile" style="background:#f1ecdf;border-color:var(--line);padding:8px 6px;text-align:center"><span class="pf '+p+'">'+PA[p]+'</span><b style="color:var(--ink);font-size:17px;margin-top:4px">'+n(r&&r.views_7d)+'</b></div>'}).join('')+'</div></div>'}).join(''))+'<div class="small muted">'+(rows.length?'Views in the last 7 days.':esc(st.note||'Numbers arrive with the first daily pull.'))+'</div></div></div>';
+  var pc={};(D.posted||[]).filter(mine).forEach(function(p){(p.platforms||[]).forEach(function(x){pc[x]=(pc[x]||0)+1})});var mx=Math.max.apply(null,PL.map(function(x){return pc[x]||0}).concat([1]));
+  h+='<div class="sec">Posts by platform<small>all time</small></div><div class="card"><div class="body">'+PL.map(function(x){return '<div class="bar"><span>'+PN[x]+'</span><span class="tr"><i style="width:'+((pc[x]||0)/mx*100)+'%"></i></span><b>'+(pc[x]||0)+'</b></div>'}).join('')+'</div></div>';
+  h+='<div class="sec">This week vs target</div><div class="card"><div class="body">'+cadence()+'</div></div>';
+  var tips=(D.tips||[]).filter(function(t){return filt==='all'||t.brand==='all'||t.brand===filt});
+  if(tips.length)h+='<div class="sec">Good to know</div><div class="card"><div class="body">'+tips.map(function(t){return '<div class="tip"><b>'+esc(t.title)+'</b><div class="small muted">'+esc(t.text)+'</div></div>'}).join('')+'</div></div>';
   if(top.length)h+='<div class="sec">Top posts</div><div class="card"><div class="body">'+top.slice(0,5).map(function(p){return '<div class="li"><div class="grow">'+bpill(p.brand)+'<h3 style="margin-top:6px">'+esc(p.title)+'</h3><div class="small muted">'+esc(dlabel(p.date))+'</div></div><b style="font:700 20px var(--disp)">'+n(p.views)+'</b></div>'}).join('')+'</div></div>';
   h+='<div class="sec">Comments waiting for you<small>'+cm.length+'</small></div><div class="card"><div class="body">'+(cm.map(function(c){return '<div class="li"><div class="grow">'+bpill(c.brand)+' <span class="pf '+c.platform+'">'+PA[c.platform]+'</span><h3 style="margin-top:6px">'+esc(c.who)+'</h3><div>'+esc(c.text)+'</div>'+(c.suggested_reply?'<div class="small muted" style="margin-top:4px">Suggested reply: '+esc(c.suggested_reply)+'</div><button class="btn ghost" style="min-height:40px;margin-top:6px;padding:0 12px" data-copy="'+esc(c.suggested_reply)+'">Copy reply</button>':'')+'</div>'+(c.link?'<a class="btn ghost" style="min-height:40px;padding:0 12px" href="'+esc(c.link)+'">Reply</a>':'')+'</div>'}).join('')||'<div class="empty">No comments waiting. New ones that need you show up here each day.</div>')+'</div></div>';
   view.innerHTML=h;
@@ -157,7 +211,7 @@ function themePicker(){var c=S('theme','granite');return '<h3 style="margin-top:
 
 /* ---------- SHELL ---------- */
 var ICON={today:'<path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',approve:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M10 9.5v5l4-2.5z"/>',calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',library:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',stats:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'};
-var TABS=[['today','Today',vToday],['approve','Approve',vApprove],['calendar','Calendar',vCal],['library','Library',vLib],['stats','Stats',vStats]];
+var TABS=[['today','Today',vToday],['approve','Approve',vApprove],['calendar','Calendar',vCal],['library','Library',vLib],['stats','Growth',vStats]];
 function cur(){var h=location.hash.slice(1);return TABS.some(function(t){return t[0]===h})?h:'today'}
 function render(){if(!D)return;var c=cur(),wq=waiting().length,tk=openTasks().length;
   $('tabbar').innerHTML=TABS.map(function(t){var bd=t[0]==='approve'&&wq?wq:t[0]==='today'&&tk?tk:0;return '<button class="'+(t[0]===c?'on':'')+'" data-t="'+t[0]+'"><svg viewBox="0 0 24 24">'+ICON[t[0]]+'</svg>'+t[1]+(bd?'<span class="bd">'+bd+'</span>':'')+'</button>'}).join('');
@@ -166,15 +220,17 @@ function render(){if(!D)return;var c=cur(),wq=waiting().length,tk=openTasks().le
   $('seg').querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){filt=b.getAttribute('data-b');W('brand',filt);render()}});
   var ab=$('addB');if(ab)ab.onclick=accounts;
     TABS.filter(function(t){return t[0]===c})[0][2]();
+  if(render.last!==c){view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter');render.last=c}
+  var sp=$('splash');if(sp&&!sp.classList.contains('out')){sp.classList.add('out');setTimeout(function(){sp.remove()},500)}
   view.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){location.hash=b.getAttribute('data-go')}});
 }
 function fresh(){if(!D||!D.updated_at)return '';var m=Math.round((Date.now()-new Date(D.updated_at))/6e4);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}
 $('nextBtn').onclick=function(){location.hash=waiting().length?'approve':'calendar'};
 window.addEventListener('hashchange',function(){$('ovl').hidden=true;render();scrollTo(0,0)});
 function norm(j){
-  if(j.brands&&!Array.isArray(j.brands)){var cols={granite_storms:'#2C5A6E',redgum_revival:'#8A3B22'},ids={granite_storms:'gs',redgum_revival:'rr'};
+  if(j.brands&&!Array.isArray(j.brands)){var cols={granite_storms:'#2C5A6E',redgum_revival:'#8A3B22',granite_thunder:'#8A3B22'},ids={granite_storms:'gs',redgum_revival:'rr',granite_thunder:'rr'};
     j.brands=Object.keys(j.brands).map(function(k){var b=j.brands[k],acc={};(b.platforms||[]).forEach(function(p){acc[pk(p)]=b.handle});return {id:ids[k]||k,name:b.name||k.replace(/_/g,' ').replace(/\b./g,function(c){return c.toUpperCase()}),colour:b.colour||cols[k]||'#555',accounts:b.accounts||acc,rules:b.rules||[]}})}
-  var bmap={'Granite Storms':'gs','Redgum Revival':'rr'};
+  var bmap={'Granite Storms':'gs','Redgum Revival':'rr','Granite Thunder':'rr'};
   ['do_this_now','approve_queue','schedule','posted','comments_inbox','ready_not_posted'].forEach(function(k){(j[k]||[]).forEach(function(x){if(bmap[x.brand])x.brand=bmap[x.brand];if(x.preview_url&&!x.video_url)x.video_url=x.preview_url;if(x.thumb_url&&!x.cover)x.cover=x.thumb_url;if(x.platforms)x.platforms=x.platforms.map(pk)})});
   return j}
 function pk(p){p=String(p).toLowerCase();return p.indexOf('face')>=0?'facebook':p.indexOf('insta')>=0?'instagram':p.indexOf('tik')>=0?'tiktok':p.indexOf('you')>=0?'youtube':p==='x'||p.indexOf('twitter')>=0?'x':p}

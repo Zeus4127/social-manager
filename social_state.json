@@ -23,17 +23,17 @@
   },
   {
    "id": "rr",
-   "name": "Redgum Revival",
+   "name": "Granite Thunder",
    "kind": "Music",
    "colour": "#8A3B22",
    "accounts": {
-    "facebook": "facebook.com/Redgum.Revival",
-    "instagram": "@redgumrevival",
-    "tiktok": "@redgum.revival",
-    "youtube": "",
-    "x": "@RedgumRevival"
+    "facebook": "@granitethundermusic",
+    "instagram": "@granitethundermusic",
+    "tiktok": "@granitethundermusic",
+    "youtube": "@granitethundermusic",
+    "x": "@granitethundermusic"
    },
-   "accounts_note": "YouTube handle not confirmed yet",
+   "accounts_note": "New name 20 Dec (was Redgum Revival). Check each platform shows @granitethundermusic.",
    "rules": [
     "Real lightning or AI cinema clips with the song",
     "AI label on whenever AI video is used",
@@ -330,6 +330,33 @@
    "status": "held"
   }
  ],
+ "tips": [
+  {
+   "brand": "rr",
+   "title": "TikTok needs phone posts first",
+   "text": "New TikTok accounts stay around 200 views until a few videos go up from the TikTok phone app itself."
+  },
+  {
+   "brand": "rr",
+   "title": "Music takes time to show up",
+   "text": "After DistroKid: Spotify 2-5 working days, Facebook and Instagram music 5-14 days. Upload early."
+  },
+  {
+   "brand": "gs",
+   "title": "Curved bolt failed its check",
+   "text": "94% of frames too dark with a 7.8 s black gap. Bin it or ask Antigravity for a re-cut."
+  },
+  {
+   "brand": "rr",
+   "title": "Now called Granite Thunder",
+   "text": "The music act is now Granite Thunder (@granitethundermusic). Older captions and the pre-save link still say Redgum Revival, so Antigravity should swap them before they post."
+  },
+  {
+   "brand": "all",
+   "title": "Label every AI clip",
+   "text": "Zac's rule: AI clips carry the AI label on every platform, and nothing posts without your send."
+  }
+ ],
  "schedule_note": "Wed 23 to Sun 27 Dec waiting on the next batch.",
  "posted": [
   {
@@ -594,7 +621,7 @@
   }
  ],
  "music": {
-  "artist": "Redgum Revival",
+  "artist": "Granite Thunder",
   "albums": [
    {
     "name": "The Outlaw King",
