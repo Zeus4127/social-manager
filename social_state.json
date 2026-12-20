@@ -1,0 +1,652 @@
+{
+ "schema_version": "1.0.0",
+ "updated_at": "2026-12-20T13:45:00+11:00",
+ "updated_by": "Claude (first fill from organiser_state.json, POSTED_LOG.md and the ready folders)",
+ "brands": [
+  {
+   "id": "gs",
+   "name": "Granite Storms",
+   "kind": "Real storm footage",
+   "colour": "#2C5A6E",
+   "accounts": {
+    "facebook": "@granitestorms",
+    "instagram": "@granitestorms",
+    "tiktok": "@granitestorms",
+    "youtube": "@granitestorms",
+    "x": "@Granitestorms"
+   },
+   "rules": [
+    "Real camera footage only, real thunder, tag No AI",
+    "Top-right lowercase @granitestorms watermark only",
+    "Check the posted log first, never a double-up"
+   ]
+  },
+  {
+   "id": "rr",
+   "name": "Redgum Revival",
+   "kind": "Music",
+   "colour": "#8A3B22",
+   "accounts": {
+    "facebook": "facebook.com/Redgum.Revival",
+    "instagram": "@redgumrevival",
+    "tiktok": "@redgum.revival",
+    "youtube": "",
+    "x": "@RedgumRevival"
+   },
+   "accounts_note": "YouTube handle not confirmed yet",
+   "rules": [
+    "Real lightning or AI cinema clips with the song",
+    "AI label on whenever AI video is used",
+    "Spotify / pre-save link in every caption",
+    "Never the same song section back to back"
+   ]
+  }
+ ],
+ "max_brands": 6,
+ "spare_slots": [
+  "Granite Belt 3D",
+  "Travel Hull",
+  "Studio Hull",
+  "Hill View"
+ ],
+ "write_url": "",
+ "feed_url": "https://zeus4127.github.io/social-manager/social_state.json",
+ "stories_today": {
+  "gs": {
+   "facebook": 0,
+   "instagram": 0
+  },
+  "rr": {
+   "facebook": 0,
+   "instagram": 0
+  }
+ },
+ "x_today": {
+  "gs": 0,
+  "rr": 0
+ },
+ "followers": {},
+ "cadence_per_week": {
+  "facebook": {
+   "reels": [
+    3,
+    5
+   ],
+   "stories_per_day": [
+    1,
+    3
+   ]
+  },
+  "instagram": {
+   "reels": [
+    3,
+    5
+   ],
+   "stories_per_day": [
+    1,
+    3
+   ]
+  },
+  "tiktok": {
+   "posts": [
+    4,
+    7
+   ]
+  },
+  "youtube": {
+   "shorts": [
+    3,
+    5
+   ]
+  },
+  "x": {
+   "posts_per_day": [
+    2,
+    4
+   ]
+  }
+ },
+ "do_this_now": [
+  {
+   "id": "task-003",
+   "brand": "rr",
+   "priority": "high",
+   "phone_action": true,
+   "title": "Post 1-2 videos from the TikTok phone app",
+   "why": "New TikTok accounts stay under about 200 views until a few posts go up from the phone itself. Suggested: Still Standing, man and heeler.",
+   "minutes": 3,
+   "open": "https://www.tiktok.com/upload",
+   "open_label": "TikTok",
+   "caption": "Everyone left. The dog didn't.\n🎵 Still Standing by Redgum Revival · Pre-save: https://distrokid.com/hyperfollow/redgumrevival/still-standing\nMade with Suno and AI help, directed by Ryan.\n#outlawcountry #americana #countryrock #redheeler #newmusic",
+   "cover": "media/fri18_4.jpg",
+   "save_url": "https://raw.githubusercontent.com/Zeus4127/social-manager/main/media/v_fri18_4.mp4",
+   "status": "pending"
+  },
+  {
+   "id": "task-001",
+   "brand": "rr",
+   "priority": "high",
+   "title": "Upload Album 1 (The Outlaw King, 10 songs) to DistroKid",
+   "why": "Spotify takes 2-5 working days and FB/IG Reels music 5-14 days, so the sooner the better. Pick the cover art first.",
+   "minutes": 10,
+   "open": "https://distrokid.com/",
+   "open_label": "DistroKid",
+   "status": "pending"
+  },
+  {
+   "id": "task-002",
+   "brand": "rr",
+   "priority": "medium",
+   "title": "Thumbs up your 10 winning takes for Album 2 in Suno",
+   "why": "Locks the winners for No Crown, Just Dirt before the 14 Jan download reset.",
+   "minutes": 10,
+   "open": "https://suno.com/",
+   "open_label": "Suno",
+   "status": "pending"
+  }
+ ],
+ "approve_queue": [
+  {
+   "id": "aq-01",
+   "brand": "gs",
+   "title": "Pink light through the rain curtain",
+   "cover": "media/fri18_extra1.jpg",
+   "video_url": "media/v_fri18_extra1.mp4",
+   "seconds": 15,
+   "platforms": [
+    "facebook",
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "slot": "",
+   "caption": "Pink sunset light pouring straight through the rain curtain over the ranges.\nQLD, 12 Dec 2026. One unbroken shot, real storm sound. Sound on.",
+   "ai": false,
+   "checks": {
+    "resolution": "HD 1080 x 1920",
+    "stability": "",
+    "audio": "Real storm sound",
+    "double_up": "Not in the posted log",
+    "qa": "pass"
+   },
+   "clip_id": "gs-20261212-pinkrain",
+   "status": "waiting"
+  },
+  {
+   "id": "aq-02",
+   "brand": "gs",
+   "title": "What do you see? Curved bolt",
+   "cover": "media/fri18_3.jpg",
+   "video_url": "media/v_fri18_3.mp4",
+   "seconds": 13,
+   "platforms": [
+    "facebook",
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "slot": "",
+   "caption": "What do you see in this sky? First thing that comes to mind.\nQLD, 7 Dec 2026. One unbroken shot, real thunder. Sound on.",
+   "ai": false,
+   "checks": {
+    "resolution": "HD 1080 x 1920",
+    "stability": "",
+    "audio": "Real thunder",
+    "double_up": "Not in the posted log",
+    "qa": "fail",
+    "qa_note": "94% of frames too dark, 7.8 s black gap"
+   },
+   "clip_id": "gs-20261207-curvedbolt",
+   "status": "waiting"
+  },
+  {
+   "id": "aq-03",
+   "brand": "rr",
+   "title": "Still Standing: man and heeler",
+   "cover": "media/fri18_4.jpg",
+   "video_url": "media/v_fri18_4.mp4",
+   "seconds": 16,
+   "platforms": [
+    "facebook",
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "slot": "",
+   "caption": "Everyone left. The dog didn't.\n🎵 Still Standing by Redgum Revival · Pre-save: https://distrokid.com/hyperfollow/redgumrevival/still-standing\nMade with Suno and AI help, directed by Ryan.",
+   "ai": true,
+   "checks": {
+    "resolution": "HD 1080 x 1920",
+    "stability": "",
+    "audio": "Redgum music",
+    "double_up": "Not in the posted log",
+    "qa": "pass"
+   },
+   "status": "waiting"
+  },
+  {
+   "id": "aq-04",
+   "brand": "rr",
+   "title": "Still Standing: rain flight + studio duet",
+   "cover": "media/slot_06.jpg",
+   "video_url": "media/v_slot_06.mp4",
+   "seconds": 22,
+   "platforms": [
+    "facebook",
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "slot": "",
+   "caption": "Wait for the studio chorus drop at 0:13… \"You don't have to run from who you used to be. I'm still here after everything.\"\n🎵 Still Standing by Redgum Revival · Listen / Pre-save: https://distrokid.com/hyperfollow/redgumrevival/still-standing",
+   "ai": true,
+   "checks": {
+    "resolution": "HD 1080 x 1920",
+    "stability": "",
+    "audio": "Redgum music",
+    "double_up": "Not in the posted log"
+   },
+   "status": "waiting"
+  },
+  {
+   "id": "aq-05",
+   "brand": "rr",
+   "title": "Still Standing: outlaw in the rain",
+   "cover": "media/slot_07.jpg",
+   "video_url": "media/v_slot_07.mp4",
+   "seconds": 22,
+   "platforms": [
+    "facebook",
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "slot": "",
+   "caption": "\"Nobody handed me a ladder out the hole I dug, climbed out bleeding on my own.\" For everyone still walking through the storm.\n🎵 Still Standing by Redgum Revival · Listen / Pre-save: https://distrokid.com/hyperfollow/redgumrevival/still-standing",
+   "ai": true,
+   "checks": {
+    "resolution": "HD 1080 x 1920",
+    "stability": "",
+    "audio": "Redgum music",
+    "double_up": "Not in the posted log"
+   },
+   "status": "waiting"
+  }
+ ],
+ "schedule": [
+  {
+   "id": "s-0920",
+   "date": "2026-12-20",
+   "time": "19:00",
+   "brand": "gs",
+   "platforms": [
+    "facebook",
+    "instagram"
+   ],
+   "title": "Dark storm building, 18 Dec (with Still Standing)",
+   "file": "CLOUDS_20261218_164048_1760s.mp4",
+   "status": "held"
+  },
+  {
+   "id": "s-1021",
+   "date": "2026-12-21",
+   "time": "19:00",
+   "brand": "gs",
+   "platforms": [
+    "facebook",
+    "instagram"
+   ],
+   "title": "Cumulus boiling, 14 Dec",
+   "file": "CLOUDS_20261214_161752_0s.mp4",
+   "status": "held"
+  },
+  {
+   "id": "s-1021m",
+   "date": "2026-12-21",
+   "time": "19:00",
+   "brand": "rr",
+   "platforms": [
+    "facebook",
+    "instagram",
+    "tiktok",
+    "youtube",
+    "x"
+   ],
+   "title": "The Outlaw King debut, red heeler cinema",
+   "file": "",
+   "status": "planned"
+  },
+  {
+   "id": "s-1122",
+   "date": "2026-12-22",
+   "time": "19:00",
+   "brand": "gs",
+   "platforms": [
+    "facebook",
+    "instagram"
+   ],
+   "title": "Sunset storm tower timelapse, 11 Dec",
+   "file": "CLOUDS_20261211_184948_55s.mp4",
+   "status": "held"
+  }
+ ],
+ "schedule_note": "Wed 23 to Sun 27 Dec waiting on the next batch.",
+ "posted": [
+  {
+   "date": "2026-12-13",
+   "brand": "gs",
+   "platforms": [
+    "facebook",
+    "instagram"
+   ],
+   "title": "Giant loop bolt, slow-mo thunder",
+   "file": "10_Reel_Giant_Loop_SlowMo_Thunder.mp4",
+   "views": 62000
+  },
+  {
+   "date": "2026-12-14",
+   "brand": "gs",
+   "platforms": [
+    "facebook",
+    "instagram"
+   ],
+   "title": "Close violet bolt",
+   "file": "26_Reel_Dec7_Close_Violet_205529_SlowMo_Thunder.mp4"
+  },
+  {
+   "date": "2026-12-15",
+   "brand": "gs",
+   "platforms": [
+    "facebook",
+    "instagram"
+   ],
+   "title": "Puppy lightning photo",
+   "file": "puppy_photo"
+  },
+  {
+   "date": "2026-12-16",
+   "brand": "gs",
+   "platforms": [
+    "facebook",
+    "instagram"
+   ],
+   "title": "Into the rain + Still Standing",
+   "file": "28_Reel_Dec7_Rain_Curtain_204527_SlowMo_Thunder.mp4"
+  },
+  {
+   "date": "2026-12-17",
+   "brand": "gs",
+   "platforms": [
+    "facebook",
+    "instagram"
+   ],
+   "title": "Flash to bang, Stanthorpe",
+   "file": "TONIGHT_7PM_FlashToBang_Stanthorpe_7Dec_16s.mp4"
+  },
+  {
+   "date": "2026-12-18",
+   "brand": "gs",
+   "platforms": [
+    "instagram"
+   ],
+   "title": "Puppy lightning + Still Standing",
+   "file": "puppy_still_standing"
+  },
+  {
+   "date": "2026-12-18",
+   "brand": "gs",
+   "platforms": [
+    "facebook",
+    "instagram"
+   ],
+   "title": "Storm top / anvil",
+   "file": "Fri18_2_TheTower_SunsetSupercellAnvil_11Dec_18.5s.mp4",
+   "cover": "media/fri18_2.jpg"
+  },
+  {
+   "date": "2026-12-19",
+   "brand": "gs",
+   "platforms": [
+    "facebook",
+    "instagram"
+   ],
+   "title": "4K storm clouds boil",
+   "file": "storm_clouds_boil"
+  },
+  {
+   "date": "2026-12-19",
+   "brand": "gs",
+   "platforms": [
+    "facebook",
+    "instagram"
+   ],
+   "title": "Dark storm shelf over pink horizon",
+   "file": "Fri18_Extra2_DuskShelfWall_12Dec_15s.mp4",
+   "cover": "media/fri18_extra2.jpg"
+  },
+  {
+   "date": "2026-12-19",
+   "brand": "rr",
+   "platforms": [
+    "facebook",
+    "instagram",
+    "tiktok",
+    "youtube",
+    "x"
+   ],
+   "title": "4K clouds + Still Standing, verse 1",
+   "file": "Redgum_Launch_01_4K_Clouds_Verse1_16s.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "brand": "rr",
+   "platforms": [
+    "facebook",
+    "instagram",
+    "tiktok",
+    "youtube",
+    "x"
+   ],
+   "title": "4K clouds + Still Standing, chorus 1",
+   "file": "Redgum_Launch_02_4K_Clouds_Chorus1_16s.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "brand": "rr",
+   "platforms": [
+    "facebook",
+    "instagram",
+    "tiktok",
+    "youtube",
+    "x"
+   ],
+   "title": "Puppy lightning + Still Standing",
+   "file": "Redgum_Launch_03_PuppyLightning_StillStanding_RealFootage.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "brand": "rr",
+   "platforms": [
+    "facebook",
+    "instagram",
+    "x",
+    "tiktok"
+   ],
+   "title": "Dusk forked bolt + Blood on the Wire sneak peek",
+   "file": "RR_03_DuskForkedBolt_BloodOnTheWire_SneakPeek.mp4"
+  }
+ ],
+ "ready_not_posted": [
+  {
+   "brand": "gs",
+   "title": "Dusk forked bolt, real thunder",
+   "file": "12_Reel_Dusk_Forked_Bolt_SlowMo_Thunder.mp4"
+  },
+  {
+   "brand": "gs",
+   "title": "Pink sunset bolt, real thunder",
+   "file": "13_Reel_Pink_Sunset_Bolt_SlowMo_Thunder.mp4"
+  },
+  {
+   "brand": "gs",
+   "title": "Sculpted hills bolt, real thunder",
+   "file": "14_Reel_Sculpted_Hills_Bolt_SlowMo_Thunder.mp4"
+  },
+  {
+   "brand": "gs",
+   "title": "Pink sky double bolt, one shot",
+   "file": "GS_Tonight_SingleShot_PinkSky_Bolt_9s.mp4"
+  },
+  {
+   "brand": "rr",
+   "title": "Giant loop + The Outlaw King sneak peek",
+   "file": "RR_Post1_GiantLoop_OutlawKing_SneakPeek.mp4"
+  },
+  {
+   "brand": "rr",
+   "title": "Pink sunset bolt + The Porch Light's Still On",
+   "file": "RR_Post2_PinkSunsetBolt_PorchLight_SneakPeek.mp4"
+  },
+  {
+   "brand": "rr",
+   "title": "Close violet bolt + No Man's Leash",
+   "file": "RR_Post3_CloseVioletBolt_NoMansLeash_SneakPeek.mp4"
+  }
+ ],
+ "ai_videos": [
+  {
+   "title": "FPV flight down a storm gorge",
+   "model": "Veo 3.1",
+   "seconds": 8,
+   "file": "Veo31_Clip1_FPV_Storm_Gorge_8s.mp4",
+   "cover": "media/ai_0.jpg",
+   "status": "clean master"
+  },
+  {
+   "title": "Outlaw and heeler, night rain",
+   "model": "Veo 3.1",
+   "seconds": 8,
+   "file": "Veo31_Clip2_Outlaw_Heeler_NightRain_8s.mp4",
+   "cover": "media/ai_1.jpg",
+   "status": "clean master"
+  },
+  {
+   "title": "Dark studio duet",
+   "model": "Veo 3.1",
+   "seconds": 8,
+   "file": "Veo31_Clip3_Dark_Studio_Duet_8s.mp4",
+   "cover": "media/ai_2.jpg",
+   "status": "clean master"
+  },
+  {
+   "title": "Rain flight + solo lip sync",
+   "model": "Veo 3.1",
+   "seconds": 22,
+   "file": "Veo31_Seq1_FPV_Rain_SoloLipSync_22s_Clean1080p.mp4",
+   "status": "clean master"
+  },
+  {
+   "title": "Rain flight + studio duet",
+   "model": "Veo 3.1",
+   "seconds": 22,
+   "file": "Veo31_Seq1_FPV_Rain_StudioDuet_22s_Clean1080p.mp4",
+   "status": "cut for posting",
+   "cover": "media/slot_06.jpg"
+  },
+  {
+   "title": "Outlaw rain + solo lip sync",
+   "model": "Veo 3.1",
+   "seconds": 22,
+   "file": "Veo31_Seq2_OutlawRain_FPV_SoloLipSync_22s_Clean1080p.mp4",
+   "status": "cut for posting",
+   "cover": "media/slot_07.jpg"
+  },
+  {
+   "title": "Outlaw rain + studio duet",
+   "model": "Veo 3.1",
+   "seconds": 22,
+   "file": "Veo31_Seq2_OutlawRain_FPV_StudioDuet_22s_Clean1080p.mp4",
+   "status": "clean master"
+  },
+  {
+   "title": "Profile man, chorus",
+   "model": "Kling avatar",
+   "seconds": 9,
+   "file": "KlingAvatar_1080p_ProfileMan_ChorusA_9s.mp4",
+   "cover": "media/ai_3.jpg",
+   "status": "clean master"
+  },
+  {
+   "title": "Profile man, verse 2",
+   "model": "Kling avatar",
+   "seconds": 7,
+   "file": "KlingAvatar_1080p_ProfileMan_Verse2B_7s.mp4",
+   "cover": "media/ai_4.jpg",
+   "status": "clean master"
+  },
+  {
+   "title": "Still Standing one-take hero, close-up lip sync",
+   "model": "AI hero shot",
+   "seconds": 22,
+   "file": "HERO_ONE_TAKE_StillStanding/D2_closeup_LIPSYNC.mp4",
+   "cover": "media/ai_hero.jpg",
+   "status": "in progress"
+  }
+ ],
+ "music": {
+  "artist": "Redgum Revival",
+  "albums": [
+   {
+    "name": "The Outlaw King",
+    "songs": 10,
+    "status": "Waiting for DistroKid upload",
+    "next": "Pick cover art, then upload"
+   },
+   {
+    "name": "No Crown, Just Dirt",
+    "songs": 10,
+    "status": "Picking winning takes in Suno",
+    "next": "Thumbs up 10 winners before 14 Jan"
+   }
+  ],
+  "songs": [
+   {
+    "title": "Still Standing",
+    "status": "Pre-save live",
+    "link": "https://distrokid.com/hyperfollow/redgumrevival/still-standing",
+    "used_in": 5
+   },
+   {
+    "title": "Blood on the Wire",
+    "status": "Sneak peek posted 20 Dec",
+    "link": "",
+    "used_in": 1
+   },
+   {
+    "title": "The Outlaw King",
+    "status": "Debut planned Mon 21 Dec",
+    "link": "",
+    "used_in": 0
+   },
+   {
+    "title": "The Porch Light's Still On",
+    "status": "Sneak peek ready",
+    "link": "",
+    "used_in": 0
+   },
+   {
+    "title": "No Man's Leash",
+    "status": "Sneak peek ready",
+    "link": "",
+    "used_in": 0
+   }
+  ]
+ },
+ "stats": {
+  "as_of": "",
+  "by_account": [],
+  "note": "Antigravity fills this in each day from Meta Business Suite, TikTok, YouTube and X."
+ },
+ "comments_inbox": [],
+ "decisions": []
+}
