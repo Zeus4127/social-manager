@@ -242,7 +242,6 @@ div.sk i.c{height:150px;width:100%;border-radius:20px;background:linear-gradient
 .seg{background:rgba(0,0,0,.18);border-radius:14px;padding:4px}
 .seg button{min-height:38px;font-size:14px;border-radius:10px}
 .hero{position:relative;overflow:hidden;isolation:isolate}
-.hero.home:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(26,67,75,.93) 0%,rgba(26,67,75,.86) 45%,rgba(31,85,96,.96) 100%),url(media/fri18_extra1.jpg) center 30%/cover}
 .hero{background:linear-gradient(160deg,#1a434b 0%,#1f5560 60%,#22606a 100%)}
 .hero h1{font-size:25px;letter-spacing:-.03em}
 .syn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:600 12px var(--sans);color:#cfe3e3;background:rgba(255,255,255,.08);border-radius:99px;padding:4px 10px}
@@ -264,3 +263,50 @@ div.sk i.c{height:150px;width:100%;border-radius:20px;background:linear-gradient
 .pil button{border:1px solid rgba(20,54,61,.06)}
 .dacts .yes{box-shadow:0 8px 20px rgba(31,138,91,.35)}
 .cd{box-shadow:0 18px 36px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.06)}
+
+/* v3.3 additions (same Command Deck look) */
+.newp{display:inline-block;background:#d8b47c;color:#1c1a10;font:700 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:5px 9px;vertical-align:middle}
+.cd .newp{position:absolute;top:26px;left:12px;z-index:3}
+.tabbar .bd.nw{background:#d8b47c;white-space:nowrap;left:50%}
+.quiet{font:500 13px/1.4 var(--sans);color:#b9d3d6;margin-top:10px}
+.snd{font:600 14px/1.35 var(--sans);color:var(--ink);margin:6px 0 0}
+.cd .g p.snd{color:#fff;font:600 13px/1.3 var(--sans);margin:6px 0 0}
+.res{display:inline-block;font:700 11px/1 var(--sans);letter-spacing:.06em;border-radius:6px;padding:3px 6px;background:#d8b47c;color:#1c1a10;vertical-align:middle}
+.yousaid{display:inline-block;margin-top:8px;background:#fbf0d4;color:#5a4a1c;border-radius:10px;padding:6px 10px;font:600 13.5px var(--sans)}
+.tick44{min-width:84px;min-height:48px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;font:700 14px var(--sans);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
+.tick44 span{font-weight:600}
+.task .acts .btn{flex:1}
+.tcov{width:64px;height:110px;object-fit:cover;border-radius:10px}
+.nrow{display:flex;flex-direction:column;gap:6px;margin-top:8px}.nrow .btn{min-height:44px}
+.li.dec{flex-wrap:wrap}.li.dec .grow{flex:1 1 150px}
+.banner{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;background:#d8b47c;color:#1c1a10;padding:10px 14px;font:500 14px/1.35 var(--sans)}
+.banner[hidden]{display:none}
+.banner .bn-t{flex:1;display:flex;flex-direction:column}
+.banner .bn-x{min-width:44px;min-height:44px;border:0;background:transparent;color:#1c1a10;font:700 18px var(--sans)}
+.seg button{min-height:44px}
+/* v3.3: keep the labels on a clip cover on one line each at 390 px */
+.aq .media .top{flex-wrap:wrap;row-gap:6px}
+.aq .media .top .pill,.aq .media .len{white-space:nowrap;flex:none}
+
+/* v3.3 review fixes */
+.seg{gap:2px}
+.seg button{flex:1 1 auto;padding:0 8px}
+.aq .media .top{right:12px}
+.aq .media .len{position:absolute;right:12px;bottom:12px;margin-left:0;white-space:nowrap}
+.aq .cap,.pcap{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;margin:10px 0 12px;max-height:none;overflow:visible}
+.plr{margin-top:10px}
+.nodt{font:600 13.5px var(--sans);color:#7a5a12;margin-top:8px}
+.plst{margin:10px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.prow{padding:10px 12px;border-top:1px solid var(--line)}.prow:first-child{border-top:0}
+.prh{display:flex;align-items:center;gap:10px}
+.prh .grow b{display:block;font:700 15px var(--sans);color:var(--ink)}
+.prh .when{display:block;font:500 13.5px var(--sans);color:var(--ink2)}
+.shw{min-height:44px;padding:0 12px;font-size:14px;flex:none;white-space:nowrap}
+.pcap{background:#f4efe3;border-radius:10px;padding:10px 12px;margin:8px 0 0}
+.pcap[hidden]{display:none}
+.binhint{margin-top:10px}
+.bl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.stt{font:700 13.5px var(--sans);white-space:nowrap}
+.li .tm.dt{width:84px;font-size:13px;white-space:nowrap}
+.quiet{overflow-wrap:anywhere}
+.mini>div span{display:block;margin-top:2px}

@@ -1,1 +1,8 @@
-{"id":"welcome-1","title":"Social Manager is live","short":"Your app now reads live data.","text":"Your Social Manager website is live. New Reels to approve and jobs that need you will show up here."}
+{
+ "id": "welcome-1",
+ "title": "Social Manager is live",
+ "short": "Your app now reads live data.",
+ "text": "Your Social Manager website is live. New clips to approve will show up here.",
+ "at": "2026-12-20T13:45:00+11:00",
+ "history": []
+}

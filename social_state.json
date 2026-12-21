@@ -1,7 +1,7 @@
 {
- "schema_version": "1.0.0",
- "updated_at": "2026-12-20T13:45:00+11:00",
- "updated_by": "Claude (first fill from organiser_state.json, POSTED_LOG.md and the ready folders)",
+ "schema_version": "1.1.0",
+ "updated_at": "2026-12-21T09:00:00+11:00",
+ "updated_by": "Claude (v3.3 review fixes: nothing is shown as checked until the checking script has really been run)",
  "brands": [
   {
    "id": "gs",
@@ -33,11 +33,11 @@
     "youtube": "@granitethundermusic",
     "x": "@granitethundermusic"
    },
-   "accounts_note": "New name 20 Dec (was Redgum Revival). Check each platform shows @granitethundermusic.",
+   "accounts_note": "New name 20 Dec 2026. Check each platform shows @granitethundermusic.",
    "rules": [
     "Real lightning or AI cinema clips with the song",
     "AI label on whenever AI video is used",
-    "Spotify / pre-save link in every caption",
+    "Spotify link in every caption",
     "Never the same song section back to back"
    ]
   }
@@ -51,127 +51,16 @@
  ],
  "write_url": "https://social-manager-sync.zeus4127.workers.dev",
  "feed_url": "https://zeus4127.github.io/social-manager/social_state.json",
- "stories_today": {
-  "gs": {
-   "facebook": 0,
-   "instagram": 0
-  },
-  "rr": {
-   "facebook": 0,
-   "instagram": 0
-  }
- },
- "x_today": {
-  "gs": 0,
-  "rr": 0
- },
  "followers": {},
  "cadence_per_week": {
-  "facebook": {
-   "reels": [
-    3,
-    5
-   ],
-   "stories_per_day": [
-    1,
-    3
-   ]
-  },
-  "instagram": {
-   "reels": [
-    3,
-    5
-   ],
-   "stories_per_day": [
-    1,
-    3
-   ]
-  },
-  "tiktok": {
-   "posts": [
-    4,
-    7
-   ]
-  },
-  "youtube": {
-   "shorts": [
-    3,
-    5
-   ]
-  },
-  "x": {
-   "posts_per_day": [
-    2,
-    4
-   ]
-  }
+  "tiktok": 5,
+  "instagram": 4,
+  "facebook": 4,
+  "youtube": 3,
+  "x": 7
  },
- "do_this_now": [
-  {
-   "id": "task-003",
-   "brand": "rr",
-   "priority": "high",
-   "phone_action": true,
-   "title": "Post 1-2 videos from the TikTok phone app",
-   "why": "New TikTok accounts stay under about 200 views until a few posts go up from the phone itself. Suggested: Still Standing, man and heeler.",
-   "minutes": 3,
-   "open": "https://www.tiktok.com/upload",
-   "open_label": "TikTok",
-   "caption": "Everyone left. The dog didn't.\n🎵 Still Standing by Redgum Revival · Pre-save: https://distrokid.com/hyperfollow/redgumrevival/still-standing\nMade with Suno and AI help, directed by Ryan.\n#outlawcountry #americana #countryrock #redheeler #newmusic",
-   "cover": "media/fri18_4.jpg",
-   "save_url": "https://raw.githubusercontent.com/Zeus4127/social-manager/main/media/v_fri18_4.mp4",
-   "status": "pending"
-  },
-  {
-   "id": "task-001",
-   "brand": "rr",
-   "priority": "high",
-   "title": "Upload Album 1 (The Outlaw King, 10 songs) to DistroKid",
-   "why": "Spotify takes 2-5 working days and FB/IG Reels music 5-14 days, so the sooner the better. Pick the cover art first.",
-   "minutes": 10,
-   "open": "https://distrokid.com/",
-   "open_label": "DistroKid",
-   "status": "pending"
-  },
-  {
-   "id": "task-002",
-   "brand": "rr",
-   "priority": "medium",
-   "title": "Thumbs up your 10 winning takes for Album 2 in Suno",
-   "why": "Locks the winners for No Crown, Just Dirt before the 14 Jan download reset.",
-   "minutes": 10,
-   "open": "https://suno.com/",
-   "open_label": "Suno",
-   "status": "pending"
-  }
- ],
+ "do_this_now": [],
  "approve_queue": [
-  {
-   "id": "aq-01",
-   "brand": "gs",
-   "title": "Pink light through the rain curtain",
-   "cover": "media/fri18_extra1.jpg",
-   "video_url": "media/v_fri18_extra1.mp4",
-   "seconds": 15,
-   "platforms": [
-    "facebook",
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "slot": "",
-   "caption": "Pink sunset light pouring straight through the rain curtain over the ranges.\nQLD, 12 Dec 2026. One unbroken shot, real storm sound. Sound on.",
-   "ai": false,
-   "checks": {
-    "resolution": "HD 1080 x 1920",
-    "stability": "",
-    "audio": "Real storm sound",
-    "double_up": "Not in the posted log",
-    "qa": "pass"
-   },
-   "clip_id": "gs-20261212-pinkrain",
-   "status": "waiting"
-  },
   {
    "id": "aq-02",
    "brand": "gs",
@@ -213,12 +102,12 @@
     "youtube"
    ],
    "slot": "",
-   "caption": "Everyone left. The dog didn't.\n🎵 Still Standing by Redgum Revival · Pre-save: https://distrokid.com/hyperfollow/redgumrevival/still-standing\nMade with Suno and AI help, directed by Ryan.",
+   "caption": "Everyone left. The dog didn't.\n\ud83c\udfb5 Still Standing by Granite Thunder\nMade with Suno and AI help, directed by Ryan.",
    "ai": true,
    "checks": {
     "resolution": "HD 1080 x 1920",
     "stability": "",
-    "audio": "Redgum music",
+    "audio": "Granite Thunder music",
     "double_up": "Not in the posted log",
     "qa": "pass"
    },
@@ -238,12 +127,12 @@
     "youtube"
    ],
    "slot": "",
-   "caption": "Wait for the studio chorus drop at 0:13… \"You don't have to run from who you used to be. I'm still here after everything.\"\n🎵 Still Standing by Redgum Revival · Listen / Pre-save: https://distrokid.com/hyperfollow/redgumrevival/still-standing",
+   "caption": "Wait for the studio chorus drop at 0:13\u2026 \"You don't have to run from who you used to be. I'm still here after everything.\"\n\ud83c\udfb5 Still Standing by Granite Thunder",
    "ai": true,
    "checks": {
     "resolution": "HD 1080 x 1920",
     "stability": "",
-    "audio": "Redgum music",
+    "audio": "Granite Thunder music",
     "double_up": "Not in the posted log"
    },
    "status": "waiting"
@@ -262,49 +151,25 @@
     "youtube"
    ],
    "slot": "",
-   "caption": "\"Nobody handed me a ladder out the hole I dug, climbed out bleeding on my own.\" For everyone still walking through the storm.\n🎵 Still Standing by Redgum Revival · Listen / Pre-save: https://distrokid.com/hyperfollow/redgumrevival/still-standing",
+   "caption": "\"Nobody handed me a ladder out the hole I dug, climbed out bleeding on my own.\" For everyone still walking through the storm.\n\ud83c\udfb5 Still Standing by Granite Thunder",
    "ai": true,
    "checks": {
     "resolution": "HD 1080 x 1920",
     "stability": "",
-    "audio": "Redgum music",
+    "audio": "Granite Thunder music",
     "double_up": "Not in the posted log"
    },
    "status": "waiting"
-  }
- ],
- "schedule": [
-  {
-   "id": "s-0920",
-   "date": "2026-12-20",
-   "time": "19:00",
-   "brand": "gs",
-   "platforms": [
-    "facebook",
-    "instagram"
-   ],
-   "title": "Dark storm building, 18 Dec (with Still Standing)",
-   "file": "CLOUDS_20261218_164048_1760s.mp4",
-   "status": "held"
   },
   {
-   "id": "s-1021",
-   "date": "2026-12-21",
-   "time": "19:00",
-   "brand": "gs",
-   "platforms": [
-    "facebook",
-    "instagram"
-   ],
-   "title": "Cumulus boiling, 14 Dec",
-   "file": "CLOUDS_20261214_161752_0s.mp4",
-   "status": "held"
-  },
-  {
-   "id": "s-1021m",
-   "date": "2026-12-21",
-   "time": "19:00",
+   "id": "aq-06",
    "brand": "rr",
+   "title": "The Outlaw King: red truck, sunset storm",
+   "cover": "media/gt_redf100_v2.jpg",
+   "video_url": "media/v_gt_redf100_v2.mp4",
+   "seconds": 10,
+   "width": 1080,
+   "height": 1920,
    "platforms": [
     "facebook",
     "instagram",
@@ -312,52 +177,78 @@
     "youtube",
     "x"
    ],
-   "title": "The Outlaw King debut, red heeler cinema",
-   "file": "",
-   "status": "planned"
+   "slot": "",
+   "caption": "A red truck on a dusty road, a couple small behind the windscreen, and a storm turning the sky red.\n\ud83c\udfb5 The Outlaw King by Granite Thunder\nFollow @granitethundermusic for more.\nMade with AI tools, directed by Ryan.\n#outlawcountry #americana #countryrock #newmusic",
+   "ai": true,
+   "gate_pass": false,
+   "sound": {
+    "mode": "music_only",
+    "song": "The Outlaw King",
+    "start_s": 177.25
+   },
+   "checks": {
+    "resolution": "HD 1080 x 1920",
+    "stability": "",
+    "audio": "Music only, The Outlaw King",
+    "double_up": "Not in the posted log"
+   },
+   "clip_id": "gt-outlawking-redf100-v2",
+   "status": "waiting",
+   "note_from_ryan": "You said: this one is great"
   },
   {
-   "id": "s-1122",
-   "date": "2026-12-22",
-   "time": "19:00",
-   "brand": "gs",
+   "id": "aq-07",
+   "brand": "rr",
+   "title": "The Outlaw King: heeler in the tray",
+   "cover": "media/gt_heelerf100.jpg",
+   "video_url": "media/v_gt_heelerf100.mp4",
+   "seconds": 10,
+   "width": 1080,
+   "height": 1920,
    "platforms": [
     "facebook",
-    "instagram"
+    "instagram",
+    "tiktok",
+    "youtube",
+    "x"
    ],
-   "title": "Sunset storm tower timelapse, 11 Dec",
-   "file": "CLOUDS_20261211_184948_55s.mp4",
-   "status": "held"
+   "slot": "",
+   "caption": "The heeler rides in the tray while the storm rolls in over the red dirt.\n\ud83c\udfb5 The Outlaw King by Granite Thunder\nFollow @granitethundermusic for more.\nMade with AI tools, directed by Ryan.\n#outlawcountry #americana #redheeler #newmusic",
+   "ai": true,
+   "gate_pass": false,
+   "sound": {
+    "mode": "music_only",
+    "song": "The Outlaw King",
+    "start_s": 52.8
+   },
+   "checks": {
+    "resolution": "HD 1080 x 1920",
+    "stability": "",
+    "audio": "Music only, The Outlaw King",
+    "double_up": "Not in the posted log"
+   },
+   "clip_id": "gt-outlawking-heelerf100",
+   "status": "waiting"
   }
  ],
+ "schedule": [],
  "tips": [
   {
    "brand": "rr",
-   "title": "TikTok needs phone posts first",
-   "text": "New TikTok accounts stay around 200 views until a few videos go up from the TikTok phone app itself."
-  },
-  {
-   "brand": "rr",
    "title": "Music takes time to show up",
-   "text": "After DistroKid: Spotify 2-5 working days, Facebook and Instagram music 5-14 days. Upload early."
-  },
-  {
-   "brand": "gs",
-   "title": "Curved bolt failed its check",
-   "text": "94% of frames too dark with a 7.8 s black gap. Bin it or ask Antigravity for a re-cut."
+   "text": "Spotify takes 2 to 5 working days, Facebook and Instagram music 5 to 14 days. Release early."
   },
   {
    "brand": "rr",
    "title": "Now called Granite Thunder",
-   "text": "The music act is now Granite Thunder (@granitethundermusic). Older captions and the pre-save link still say Redgum Revival, so Antigravity should swap them before they post."
+   "text": "The music act is now Granite Thunder (@granitethundermusic)."
   },
   {
    "brand": "all",
    "title": "Label every AI clip",
-   "text": "Zac's rule: AI clips carry the AI label on every platform, and nothing posts without your send."
+   "text": "Your rule: AI clips carry the AI label on every platform, and nothing posts until you tap Approve and send."
   }
  ],
- "schedule_note": "Wed 23 to Sun 27 Dec waiting on the next batch.",
  "posted": [
   {
    "date": "2026-12-13",
@@ -501,6 +392,43 @@
    ],
    "title": "Dusk forked bolt + Blood on the Wire sneak peek",
    "file": "RR_03_DuskForkedBolt_BloodOnTheWire_SneakPeek.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "16:18",
+   "brand": "gs",
+   "platforms": [
+    "facebook",
+    "instagram"
+   ],
+   "title": "Pink-sky lightning, locked off, with music",
+   "file": "GS_Next_TripodLocked_PinkSky_Lightning_Music.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "16:38",
+   "brand": "rr",
+   "platforms": [
+    "facebook",
+    "instagram",
+    "x",
+    "tiktok"
+   ],
+   "title": "Pink-sky lightning + The Outlaw King sneak peek",
+   "file": "RR_Next_TripodLocked_PinkSky_OutlawKing.mp4"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "22:43",
+   "brand": "rr",
+   "platforms": [
+    "facebook",
+    "instagram",
+    "x",
+    "tiktok"
+   ],
+   "title": "Close violet bolt + a new song sneak peek",
+   "file": "RR_Post3_CloseVioletBolt_WhereTheRedgumStands_SneakPeek.mp4"
   }
  ],
  "ready_not_posted": [
@@ -542,82 +470,11 @@
  ],
  "ai_videos": [
   {
-   "title": "FPV flight down a storm gorge",
-   "model": "Veo 3.1",
-   "seconds": 8,
-   "file": "Veo31_Clip1_FPV_Storm_Gorge_8s.mp4",
-   "cover": "media/ai_0.jpg",
-   "status": "clean master"
-  },
-  {
    "title": "Outlaw and heeler, night rain",
-   "model": "Veo 3.1",
    "seconds": 8,
    "file": "Veo31_Clip2_Outlaw_Heeler_NightRain_8s.mp4",
    "cover": "media/ai_1.jpg",
-   "status": "clean master"
-  },
-  {
-   "title": "Dark studio duet",
-   "model": "Veo 3.1",
-   "seconds": 8,
-   "file": "Veo31_Clip3_Dark_Studio_Duet_8s.mp4",
-   "cover": "media/ai_2.jpg",
-   "status": "clean master"
-  },
-  {
-   "title": "Rain flight + solo lip sync",
-   "model": "Veo 3.1",
-   "seconds": 22,
-   "file": "Veo31_Seq1_FPV_Rain_SoloLipSync_22s_Clean1080p.mp4",
-   "status": "clean master"
-  },
-  {
-   "title": "Rain flight + studio duet",
-   "model": "Veo 3.1",
-   "seconds": 22,
-   "file": "Veo31_Seq1_FPV_Rain_StudioDuet_22s_Clean1080p.mp4",
-   "status": "cut for posting",
-   "cover": "media/slot_06.jpg"
-  },
-  {
-   "title": "Outlaw rain + solo lip sync",
-   "model": "Veo 3.1",
-   "seconds": 22,
-   "file": "Veo31_Seq2_OutlawRain_FPV_SoloLipSync_22s_Clean1080p.mp4",
-   "status": "cut for posting",
-   "cover": "media/slot_07.jpg"
-  },
-  {
-   "title": "Outlaw rain + studio duet",
-   "model": "Veo 3.1",
-   "seconds": 22,
-   "file": "Veo31_Seq2_OutlawRain_FPV_StudioDuet_22s_Clean1080p.mp4",
-   "status": "clean master"
-  },
-  {
-   "title": "Profile man, chorus",
-   "model": "Kling avatar",
-   "seconds": 9,
-   "file": "KlingAvatar_1080p_ProfileMan_ChorusA_9s.mp4",
-   "cover": "media/ai_3.jpg",
-   "status": "clean master"
-  },
-  {
-   "title": "Profile man, verse 2",
-   "model": "Kling avatar",
-   "seconds": 7,
-   "file": "KlingAvatar_1080p_ProfileMan_Verse2B_7s.mp4",
-   "cover": "media/ai_4.jpg",
-   "status": "clean master"
-  },
-  {
-   "title": "Still Standing one-take hero, close-up lip sync",
-   "model": "AI hero shot",
-   "seconds": 22,
-   "file": "HERO_ONE_TAKE_StillStanding/D2_closeup_LIPSYNC.mp4",
-   "cover": "media/ai_hero.jpg",
-   "status": "in progress"
+   "status": "ready"
   }
  ],
  "music": {
@@ -626,21 +483,21 @@
    {
     "name": "The Outlaw King",
     "songs": 10,
-    "status": "Waiting for DistroKid upload",
-    "next": "Pick cover art, then upload"
+    "status": "Being prepared for release",
+    "next": "Antigravity handles the release steps"
    },
    {
     "name": "No Crown, Just Dirt",
     "songs": 10,
-    "status": "Picking winning takes in Suno",
-    "next": "Thumbs up 10 winners before 14 Jan"
+    "status": "Best versions being picked",
+    "next": "Done before 14 Jan"
    }
   ],
   "songs": [
    {
     "title": "Still Standing",
-    "status": "Pre-save live",
-    "link": "https://distrokid.com/hyperfollow/redgumrevival/still-standing",
+    "status": "Live on Spotify",
+    "link": "",
     "used_in": 5
    },
    {
@@ -651,7 +508,7 @@
    },
    {
     "title": "The Outlaw King",
-    "status": "Debut planned Mon 21 Dec",
+    "status": "Coming soon",
     "link": "",
     "used_in": 0
    },
@@ -675,5 +532,8 @@
   "note": "Antigravity fills this in each day from Meta Business Suite, TikTok, YouTube and X."
  },
  "comments_inbox": [],
- "decisions": []
+ "decisions": [],
+ "binned_clip_ids": [
+  "gs-20261212-pinkrain"
+ ]
 }
