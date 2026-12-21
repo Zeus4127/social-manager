@@ -310,3 +310,69 @@ div.sk i.c{height:150px;width:100%;border-radius:20px;background:linear-gradient
 .li .tm.dt{width:84px;font-size:13px;white-space:nowrap}
 .quiet{overflow-wrap:anywhere}
 .mini>div span{display:block;margin-top:2px}
+
+/* v3.4: plan, songs, face test, what's new */
+.card.plan .body{padding:4px 18px 6px}
+.pnote{font:500 13px/1.4 var(--sans);color:var(--ink2);padding:12px 0}
+.pday{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:0;border-top:1px solid var(--line);background:none;padding:6px 0;font:600 15px var(--sans);color:var(--ink);text-align:left}
+.pday b{font-weight:600}
+.pday span{margin-left:auto;font:500 13px var(--sans);color:var(--ink2);white-space:nowrap}
+.pday i{width:9px;height:9px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg);margin:0 5px 5px 2px;flex:none}
+.pday[aria-expanded=true] i{transform:rotate(225deg);margin:5px 5px 0 2px}
+.pday.none{color:var(--ink2)}
+.pday.none b{font-weight:500}
+.card.songs .body>.pday:first-child{border-top:0}
+.pday.alb{min-height:60px;padding:9px 0}
+.pday.alb b{display:block;font:600 15.5px/1.3 var(--sans)}
+.pday.alb em{display:block;font:500 13px/1.35 var(--sans);font-style:normal;color:var(--ink2);margin-top:2px}
+.pdb{padding:2px 0 10px}
+.pdb .li{padding:10px 0}
+.pdb .li:first-child{border-top:1px solid var(--line);padding-top:10px}
+.li.pl .tm{width:66px;font-size:13.5px;color:var(--ink)}
+.li.pl .tm small{display:block;font:500 12.5px var(--sans);color:var(--ink2);margin-top:3px;white-space:nowrap}
+.li.pl h3{font:600 15px/1.3 var(--sans)}
+.pmeta{font:500 12.5px/1.3 var(--sans);color:var(--ink2);margin-bottom:3px}
+.pst{font-weight:600;color:var(--ink)}
+.pst.ok{color:var(--ok)}
+.li.pl.grey .tm,.li.pl.grey h3{color:#7c867f;font-weight:500}
+.li.pl.grey .pst{color:var(--ink2);font-weight:500}
+.li.pl.grey .small{color:#8b948e}
+.li.sg{align-items:center}
+.sst{color:var(--ink2);margin-top:1px}
+.sst.ok{color:var(--ok);font-weight:600}
+.sst.amb{color:#8a5d0c;font-weight:600}
+.li .tm.wd{width:54px;font-size:13px;white-space:nowrap}
+.pfor{font:500 13.5px/1.35 var(--sans);color:var(--ink2);margin-top:6px}
+.fst{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fstate{display:inline-block;font:700 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:6px 10px;background:#ece7da;color:#5a5648}
+.fstate.s-running{background:#fbf0d4;color:#5a4a1c}
+.fstate.s-finished{background:#dcefe4;color:#145a3a}
+.fverd{font:600 15px/1.4 var(--sans);margin-top:10px}
+.fsub{font:600 13px var(--sans);color:var(--ink2);margin-top:14px}
+.fwait{margin-top:8px}
+.ft{width:100%;border-collapse:collapse;margin-top:8px;font:500 13px/1.3 var(--sans);table-layout:fixed}
+.ft th,.ft td{padding:8px 4px;border-top:1px solid var(--line);text-align:right;vertical-align:middle}
+.ft thead th{border-top:0;font:600 11.5px/1.25 var(--sans);color:var(--ink2);vertical-align:bottom}
+.ft th:first-child,.ft td.l{text-align:left}
+.ft tbody th{font-weight:600;white-space:nowrap}
+.ft.all th:first-child{width:52px}
+.ft.all td.l,.ft.all thead th:nth-child(2){width:66px;text-align:left}
+.ft.med th:first-child{width:76px}
+.fbtn{margin-top:14px;width:100%}
+.more[aria-expanded]{margin:0 0 4px}
+
+/* v3.4 fixes */
+.tabbar .bd,.tabbar .bd.nw{top:5px;left:calc(50% + 13px);min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 10.5px/1 var(--sans);border-radius:99px;white-space:nowrap}
+.pf.off{background:#e3dccb;color:#4f4a3c}
+.mini b.nonum{font:500 12.5px/1.3 var(--sans);letter-spacing:0;color:#b9d3d6;min-height:23px;display:flex;align-items:center}
+.pday .ptag{font:600 11px/1 var(--sans);font-style:normal;letter-spacing:.02em;color:#5a5648;background:#ece7da;border:1px solid #d6cfbc;border-radius:99px;padding:4px 8px;white-space:nowrap}
+.pday .ptag+span{margin-left:auto}
+.pday b+.ptag{margin-left:2px}
+.li.pl .tm{font-weight:400;color:#6b7370}
+.li.pl .tm small{font-weight:400}
+.fexp{font:500 14px/1.45 var(--sans);color:var(--ink2);margin-top:8px}
+.songmore{margin-top:8px}
+.li.pl.grey .tm{font-weight:400}
+
+.rcpt{margin:12px 2px 0;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font:600 13.5px var(--sans);color:var(--ink2)}
+.rcpt.ok{background:#e3f2ea;border-color:#bfe0cc;color:#145a3a}.rcpt.warn{background:#fbf1de;border-color:#ecd3a3;color:#7a5410}
