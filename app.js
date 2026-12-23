@@ -66,20 +66,22 @@ function whatsNew(){var bn=bannerOn(),l=(Array.isArray(ALERTS)?ALERTS:[]).filter
 /* ---------- TODAY ---------- */
 function vToday(){
   var tasks=openTasks().filter(mine),wq=waiting().filter(mine),td=today(),allq=(D.approve_queue||[]).filter(mine),dc=dec();
-  var up=(D.schedule||[]).filter(function(s){return mine(s)&&s.date>=td}).sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)});
+  var up=(D.schedule||[]).filter(function(s){return mine(s)&&(s.date>td||(s.date===td&&(!s.time||new Date(s.date+'T'+s.time)>new Date())))}).sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)});
   var dt=doneTasks(),doneN=Object.keys(dt).filter(function(k){return String(dt[k]).slice(0,10)===td}).length+Object.keys(dc).filter(function(k){return String(dc[k].at||'').slice(0,10)===td}).length;
   var tot=doneN+tasks.length+wq.length,pct=tot?Math.round(doneN/tot*100):100;
   var head=tasks.length+wq.length?(tasks.length?tasks.length+' job'+(tasks.length>1?'s':''):'')+(tasks.length&&wq.length?' and ':'')+(wq.length?wq.length+' clip'+(wq.length>1?'s':''):'')+' need you':'All clear. Nothing needs you.';
-  var h='<section class="hero home">'+'<div class="dk"><div class="ring" style="--p:'+pct+'"><div>'+(tot?'<b>'+doneN+'/'+tot+'</b><span>done today</span>':'<b>✓</b><span>all clear</span>')+'</div></div><div><h1>'+esc(head)+'</h1><div class="sub">'+esc(dlabel(td,true))+'</div><div class="syn'+(OFF?' off':'')+'"><i></i>'+updTxt()+'</div></div></div>'+kpi(wq.length);
+  var h='<section class="hero home show'+(wq.length?' hasdeck':'')+'">'+'<div class="dk"><div class="ring" style="--p:'+pct+'"><div>'+(tot?'<b>'+doneN+'/'+tot+'</b><span>done today</span>':'<b>✓</b><span>all clear</span>')+'</div></div><div><h1>'+esc(head)+'</h1><div class="sub">'+esc(dlabel(td,true))+'</div><div class="syn'+(OFF?' off':'')+'"><i></i>'+updTxt()+'</div></div></div>'+stageBig()+'<div class="nums">'+kpi(wq.length)+'</div>'+stageWeek()+'<div class="rest">';
+  if(wq.length)h+='</div><div class="nextup deckbig">';
   if(wq.length){var a0=wq[0],a1=wq[1];
     h+='<div class="lab">Swipe to decide<small>1 of '+wq.length+' · tap for sound</small></div><div class="stack">'+(a1?'<div class="cd back"><img src="'+esc(pic(a1))+'" alt=""></div>':'')+deckCard(a0)+'</div>'+
     '<div class="dacts"><button class="no" data-sw="bin" aria-label="Bin">✕</button><button class="un" data-sw="undo" aria-label="Undo"'+(UNDO.length?'':' disabled')+'>↺</button><button class="yes" data-sw="ok" aria-label="Approve">✓</button></div>'+
     '<button class="dlink" data-go-aq="'+esc(a0.id)+'">See full details and caption</button>'}
   else if(!UNDO.length)h+='<div class="sub" style="text-align:center;margin-top:14px">No clips waiting for your OK right now.</div>';
   if(!wq.length&&UNDO.length)h+='<div class="dacts"><button class="un" data-sw="undo">↺</button></div><div class="sub" style="text-align:center">All decided. Tap ↺ to undo the last one.</div>';
-  h+=fixNote();h+='</section>';
+  h+=(wq.length?'</div><div class="rest">':'')+fixNote()+'</div></section>';
   var dn=Object.keys(dc).filter(function(k){return allq.some(function(a){return a.id===k})}).length;
   if(dn)h+='<div class="sendline">'+(D.write_url?(S('sent_at','')?'✓ '+dn+' decision'+(dn>1?'s':'')+' sent to Antigravity':'Sending your decisions…'):'<button class="btn brass full" id="sendDec2">Send '+dn+' decision'+(dn>1?'s':'')+' to Antigravity</button>')+'</div>';
+  h+=stageClips();
   h+=whatsNew();
   h+='<div class="sec">Do this now'+(tasks.length?'<small>'+tasks.length+' left</small>':'')+'</div>';
   h+=tasks.length?tasks.map(taskCard).join(''):'<div class="card"><div class="empty">Nothing for you to do right now. New clips will show in Approve.</div></div>';
@@ -91,12 +93,34 @@ function vToday(){
   var tips=(D.tips||[]).filter(function(t){return filt==='all'||t.brand==='all'||t.brand===filt});
   if(tips.length)h+='<div class="sec">Good to know<small>'+tips.length+'</small></div><div class="card"><div class="body">'+tips.map(function(t){return '<div class="tip"><b>'+esc(t.title)+'</b><div class="small muted">'+esc(t.text)+'</div></div>'}).join('')+'</div></div>';
   view.innerHTML=h;
-  deckWire();var sd2=$('sendDec2');if(sd2)sd2.onclick=sendDecisions;
+  blocks();deckWire();var sd2=$('sendDec2');if(sd2)sd2.onclick=sendDecisions;
   view.querySelectorAll('[data-go-aq]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-go-aq');location.hash='approve';setTimeout(function(){var c=$('c-'+id);if(c)c.scrollIntoView({block:'start'});scrollBy(0,-130)},60)}});
   view.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){copyTxt(b.getAttribute('data-copy'),'Caption copied')}});
   view.querySelectorAll('[data-done]').forEach(function(b){b.onclick=function(){var d=doneTasks();d[b.getAttribute('data-done')]=new Date().toISOString();W('done',d);if(D.write_url)sendDecisions();else toast('Ticked off');render()}});
 }
 var UNDO=[];
+/* ---- first screen: the next booked clip, playing, with the week beside it ---- */
+function clipFor(r){var t=String(r.title||'').toLowerCase().trim();return (D.clips||[]).filter(function(c){return (r.code&&c.code===r.code)||String(c.title||'').toLowerCase().trim()===t})[0]||(D.approve_queue||[]).filter(function(a){return a.video_url&&((r.clip_id&&a.clip_id===r.clip_id)||String(a.title||'').toLowerCase().trim()===t)})[0]||null}
+function bookedAhead(){var now=new Date();return planRows().filter(function(r){return r.status==='booked'&&r.time&&new Date(r.date+'T'+r.time)>now})}
+function when(r){return (r.date===today()?'Today':r.date===addDays(today(),1)?'Tomorrow':dow(r.date)+' '+(+r.date.slice(8)))+', '+t12(r.time)}
+function platName(r){var k=pk(r.platform);return PN[k]||r.platform}
+function stageBig(){var r=bookedAhead().filter(clipFor)[0],c=r&&clipFor(r);
+  if(!c)c=(D.clips||[]).filter(mine)[0];
+  if(!c)return '<div class="nextup none"><div class="ncap"><span>Next clip</span><strong>Not booked yet</strong><button class="play2" data-go="calendar">See the plan</button></div></div>';
+  var w=r?when(r).split(', '):['Latest','clip'],at=' data-play-url="'+esc(c.video_url)+'" data-poster="'+esc(pic(c))+'"';
+  return '<div class="nextup"><button class="film"'+at+' aria-label="Play '+esc(c.title)+' with sound"><video src="'+esc(c.video_url)+'" poster="'+esc(pic(c))+'" muted autoplay loop playsinline preload="metadata"></video></button><div class="ncap"><span>'+(r?(bookedAhead()[0]===r?'Next clip':'Next video you can watch'):'From your library')+'</span><strong>'+esc(w[0])+' <br>'+esc(w[1]||'')+'</strong><b>'+esc(c.title)+'</b><i>'+esc((r?platName(r)+' · ':'')+brand(c.brand).name)+'</i><button class="play2"'+at+'>▶ Play with sound</button></div></div>'}
+function stageWeek(){var rows=bookedAhead(),end=addDays(today(),7),wk=rows.filter(function(r){return r.date<=end});
+  return '<div class="week"><h2>'+(wk.length?plural(wk.length,'post')+' booked, next 7 days':'Nothing booked, next 7 days')+'</h2>'+wk.slice(0,6).map(function(r){var c=clipFor(r),t='<span class="wt"><b>'+esc(when(r)+' · '+platName(r))+'</b><em>'+esc(r.title)+'</em></span>';
+    return c?'<button class="wr" data-play-url="'+esc(c.video_url)+'" data-poster="'+esc(pic(c))+'"><img src="'+esc(pic(c))+'" alt="">'+t+'</button>':'<div class="wr"><span class="noimg">'+esc(PA[pk(r.platform)]||'')+'</span>'+t+'</div>'}).join('')+(rows.length?'<button class="wall" data-go="calendar">'+(wk.length>6?'See all '+wk.length+' in Calendar':'Open Calendar')+'</button>':'')+'</div>'}
+function stageClips(){var seen={},l=[];bookedAhead().forEach(function(r){var c=clipFor(r);if(!c)return;if(!seen[c.id]){seen[c.id]={c:c,rows:[]};l.push(seen[c.id])}seen[c.id].rows.push(r)});
+  if(!l.length)return '';var last=l.reduce(function(a,o){var d=o.rows[o.rows.length-1].date;return d>a?d:a},'');
+  return '<section class="reel"><h2>'+plural(l.length,'clip')+' lined up to '+esc(dow(last)+' '+(+last.slice(8))+' '+MON[+last.slice(5,7)-1])+'</h2>'+(function(a,b){return a<b?'<p class="rsub">'+plural(a,'post')+' of the '+b+' booked. The other '+(b-a)+' are clips with no video in the app.</p>':''})(l.reduce(function(a,o){return a+o.rows.length},0),bookedAhead().length)+'<div class="rr">'+l.map(function(o){return '<button data-play-url="'+esc(o.c.video_url)+'" data-poster="'+esc(pic(o.c))+'"><span class="ph2"><img src="'+esc(pic(o.c))+'" alt=""><u>▶</u></span><b>'+esc(o.c.title)+'</b>'+o.rows.slice(0,3).map(function(r){return '<i>'+esc(platName(r)+' · '+dow(r.date)+' '+t12(r.time))+'</i>'}).join('')+'</button>'}).join('')+'</div></section>'}
+function blocks(){var k=[].slice.call(view.children),i=k.indexOf(view.querySelector('.reel'));if(i<0)i=k.indexOf(view.querySelector('.hero.show'));var w=document.createElement('div');w.className='cols';var b=null;
+  k.slice(i+1).forEach(function(el){if(el.classList.contains('sec')||!b){b=document.createElement('div');b.className='blk';w.appendChild(b)}b.appendChild(el)});view.appendChild(w)}
+function openPlayer(url,poster){var o=document.createElement('div');o.id='player';o.innerHTML='<div class="pbox"><video src="'+esc(url)+'" poster="'+esc(poster)+'" controls autoplay playsinline></video><button type="button">Close</button></div>';
+  document.body.appendChild(o);o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON')o.remove()}}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-play-url]');if(b){e.preventDefault();openPlayer(b.getAttribute('data-play-url'),b.getAttribute('data-poster'))}});
+window.addEventListener('hashchange',function(){var o=document.getElementById('player');if(o)o.remove()});
 function taskKind(t){return t.button||(t.open?'open':t.save_url?'save':t.caption?'copy':'done')}
 function taskCard(t){var k=taskKind(t),btn='',tick='';
   if(k==='open')btn='<a class="btn brass" href="'+esc(t.open)+'">Open '+esc(t.open_label||'link')+'</a>';
@@ -126,15 +150,15 @@ function weekPosts(){var ws=weekStart(today()),we=addDays(ws,6);return (D.posted
 function weekByPlat(){var c={};weekPosts().forEach(function(p){(p.platforms||[]).forEach(function(x){c[x]=(c[x]||0)+1})});return c}
 function weekViews(){var wp=weekPosts(),has=wp.some(function(p){return +p.views>0});return has?wp.reduce(function(a,p){return a+(+p.views||0)},0):null}
 function cadence(){var by=weekByPlat(),nb=brandsIn().length||1;
-  return PL.map(function(p){var c=by[p]||0,t=target(p)*nb;return '<div class="bar"><span>'+PN[p]+'</span><span class="tr'+(c<t?' lo':'')+'"><i style="width:'+Math.min(100,c/t*100)+'%"></i></span><b>'+c+' of '+t+'</b></div>'}).join('')+'<div class="small muted" style="margin-top:8px">Posts this week (Monday to Sunday) against the weekly goal. Gold means not there yet.</div>'}
-function item(s){var st=s.status==='posted'?'<span class="stt tick">Posted ✓</span>':s.status==='held'?'<span class="stt" style="color:#9a6b12">Waiting for your OK</span>':s.status==='approved'?'<span class="stt tick">Approved</span>':'<span class="stt muted">Planned</span>';
+  return PL.map(function(p){var c=by[p]||0,t=target(p)*nb;return '<div class="bar"><span>'+PN[p]+'</span><span class="tr'+(c<t?' lo':'')+'"><i style="width:'+Math.min(100,c/t*100)+'%"></i></span><b>'+c+' of '+t+'</b></div>'}).join('')+'<div class="small muted" style="margin-top:8px">'+plural(PL.reduce(function(a,p){return a+(by[p]||0)},0),'post')+' from '+plural(weekPosts().length,'clip')+' this week (Monday to Sunday), against the weekly goal. One clip goes to several apps. Gold means not there yet.</div>'}
+function item(s){var st=s.status==='posted'?'<span class="stt tick">Posted ✓</span>':s.status==='held'?'<span class="stt" style="color:#9a6b12">Waiting for your OK</span>':s.status==='approved'?'<span class="stt tick">Approved</span>':s.status==='booked'?'<span class="stt tick">Booked</span>':'<span class="stt muted">Planned</span>';
   return '<div class="li"><div class="tm">'+(s.date===today()?esc(t12(s.time)):esc(dow(s.date))+'<br>'+esc(t12(s.time)))+'</div>'+(s.cover?'<img class="th" src="'+esc(s.cover)+'" alt="">':'')+'<div class="grow"><div class="bl">'+bpill(s.brand)+st+'</div><h3 style="margin:6px 0 6px">'+esc(s.title)+'</h3>'+plats(s.platforms)+'</div></div>'}
 function brandsIn(){return (D.brands||[]).filter(function(b){return filt==='all'||b.id===filt})}
 function kpi(wq){var wp=weekPosts(),v=weekViews();
-  return '<div class="mini"><div><b>'+wp.length+'</b><span>posts this week</span></div><div>'+(v==null?nonum():'<b>'+n(v)+'</b>')+'<span>views on this week\'s posts</span></div><div><b>'+wq+'</b><span>clips to approve</span></div></div>'}
+  return '<div class="mini"><div><b>'+wp.length+'</b><span>clip'+(wp.length===1?'':'s')+' posted this week</span></div><div>'+(v==null?'<b>–</b>':'<b>'+n(v)+'</b>')+'<span>'+(v==null?'views, no numbers yet':'views this week')+'</span></div><div><b>'+wq+'</b><span>clips to approve</span></div></div>'}
 function pillars(up){
   var reels=up.filter(function(s){return (s.platforms||[]).some(function(p){return p!=='x'})}).length,ai=(D.ai_videos||[]).filter(mine).length,songs=songCount();
-  return '<div class="pil"><button data-go="calendar"><span class="k">Posts</span><b>'+reels+' coming up</b><span class="s">'+((D.ready_not_posted||[]).filter(mine).length)+' made, not posted yet</span></button>'+
+  return '<div class="pil"><button data-go="calendar"><span class="k">Posts</span><b>'+up.length+' coming up</b><span class="s">'+(up.length-reels)+' on X, '+reels+' on other apps · '+((D.ready_not_posted||[]).filter(mine).length)+' made, not posted yet</span></button>'+
   '<button data-go="library"><span class="k">Music &amp; AI</span><b>'+ai+' AI clip'+(ai===1?'':'s')+'</b><span class="s">'+songs+' songs</span></button></div>'}
 function ago(t){var m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}
 function syncTxt(){var t=S('synced',0);return OFF?'<span class="chipline warn"><i></i>Offline · showing saved copy'+(t?' from '+ago(t):'')+'</span>':'<span class="chipline"><i></i>Synced '+(t?ago(t):'just now')+'</span>'}
@@ -159,7 +183,7 @@ function vApprove(){
   h+=w.map(function(a){var rb=resBadge(a),still=a.kind==='still'||!a.video_url,sl=soundLine(a);return '<div class="card aq" id="c-'+esc(a.id)+'"><div class="media">'+(still?'<img src="'+esc(pic(a))+'" alt="">':'<video src="'+esc(a.video_url)+'" poster="'+esc(pic(a))+'" playsinline preload="none"></video><button class="play" aria-label="Play" data-play="'+esc(a.id)+'"></button>')+'<div class="top">'+bpill(a.brand)+(a.ai?'<span class="pill ai">AI label on</span>':'<span class="pill noai">Real footage</span>')+newPill(a.id)+'</div><span class="len">'+(rb?'<b class="res">'+rb+'</b> ':'')+(still?'Picture':(a.seconds||'')+' s')+'</span></div>'+
   '<div class="body"><h2>'+esc(a.title)+'</h2>'+(a.note_from_ryan?'<div class="yousaid">'+esc(a.note_from_ryan)+'</div>':'')+(sl?'<div class="snd">'+esc(sl)+'</div>':'')+plannedLine(a)+checks(a)+(a.slot?'<div class="small muted" style="margin-top:8px">'+esc(a.slot)+'</div>':'')+postsHtml(a)+
   '<div class="acts"><button class="btn ghost" data-bin="'+esc(a.id)+'">Bin</button><button class="btn" data-ok="'+esc(a.id)+'">Approve and send</button></div><input class="note" id="n-'+esc(a.id)+'" placeholder="One line: why bin it? (then tap Bin again)"><div class="small muted binhint">Binned clips stay hidden. Undo brings it back straight away.</div></div></div>'}).join('')||'<div class="card"><div class="empty">Nothing waiting for your OK. When a clip passes the checks it shows here, ready to watch.</div></div>';
-  if(dn.length){h+='<div class="sec">You decided<small>'+dn.length+'</small></div><div class="card"><div class="body">'+dn.map(function(a){var x=d[a.id];return '<div class="li dec"><img class="th" src="'+esc(pic(a))+'" alt=""><div class="grow"><h3>'+esc(a.title)+'</h3><div class="stamp '+(x.ok?'ok':'bin')+'" style="margin-top:6px;padding:8px 10px;font-size:13.5px">'+(x.ok?'Approved to send':'Binned'+(x.note?': '+esc(x.note):''))+'</div>'+(x.ok?postKit(a):'')+(x.ok?'':'<div class="nrow"><input class="note show" id="dn-'+esc(a.id)+'" value="'+esc(x.note||'')+'" placeholder="Add a reason (optional)"><button class="btn ghost" data-savenote="'+esc(a.id)+'">Save reason</button></div>')+'</div><button class="btn ghost" style="min-height:44px;padding:0 12px" data-undo="'+esc(a.id)+'">Undo</button></div>'}).join('')+'<div class="small muted binhint">Binned clips stay hidden. Undo brings it back straight away.</div></div></div>'+
+  if(dn.length){h+='<div class="sec">You decided<small>'+dn.length+'</small></div><div class="card"><div class="body">'+dn.map(function(a){var x=d[a.id];return '<div class="li dec"><img class="th" src="'+esc(pic(a))+'" alt=""><div class="grow"><h3>'+esc(a.title)+'</h3><div class="stamp '+(x.ok?'ok':'bin')+'" style="margin-top:6px;padding:8px 10px;font-size:16px">'+(x.ok?'Approved to send':'Binned'+(x.note?': '+esc(x.note):''))+'</div>'+(x.ok?postKit(a):'')+(x.ok?'':'<div class="nrow"><input class="note show" id="dn-'+esc(a.id)+'" value="'+esc(x.note||'')+'" placeholder="Add a reason (optional)"><button class="btn ghost" data-savenote="'+esc(a.id)+'">Save reason</button></div>')+'</div><button class="btn ghost" style="min-height:44px;padding:0 12px" data-undo="'+esc(a.id)+'">Undo</button></div>'}).join('')+'<div class="small muted binhint">Binned clips stay hidden. Undo brings it back straight away.</div></div></div>'+
     '<button class="more" id="sendDec">Send my decisions to Antigravity</button>'}
   view.innerHTML=h;receipt();
   view.querySelectorAll('[data-showcap]').forEach(function(b){b.onclick=function(){var el=$('pc-'+b.getAttribute('data-showcap')),o=el.hidden;el.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Hide caption':'Show caption'}});
@@ -198,7 +222,7 @@ function sendDecisions(){var d=dec(),q=D.approve_queue||[],lines=q.filter(functi
 function keepY(fn){var y=window.scrollY;fn();window.scrollTo(0,y)}
 /* ---------- CALENDAR ---------- */
 var selDay=null,planAll=false,planOpen=null,logAll=false,rnAll=false;
-var PST={planned:'Not made yet',made:'Made, not checked','passed checks':'Passed the checks',approved:'Approved',posted:'Posted'};
+var PST={booked:'Booked',planned:'Not made yet',made:'Made, not checked','passed checks':'Passed the checks',approved:'Approved',posted:'Posted'};
 function planRows(){var td=today();return (D.plan||[]).filter(function(r){return r&&r.date&&r.title&&mine(r)&&r.date>=td}).sort(function(a,b){return (a.date+(a.time||'')).localeCompare(b.date+(b.time||''))})}
 function planSound(r){return r.sound==='music_only'?'Music only'+(r.song?': '+r.song+(r.section?', '+r.section:''):''):r.sound==='real_sound_only'?'Real thunder, no music':'No sound'}
 function planRow(r){var st=PST[r.status]?r.status:'planned',g=st==='planned',k=pk(r.platform);
@@ -208,9 +232,9 @@ function planHtml(){var td=today(),rows=planRows(),any=(D.plan||[]).length,by={}
   var days=[];for(var i=0;i<7;i++)days.push(addDays(td,i));
   var later=Object.keys(by).filter(function(d){return d>days[6]}).sort();
   if(planOpen===null){planOpen={};var f=days.filter(function(d){return by[d]})[0];if(f)planOpen[f]=1}
-  function day(d){var r=by[d]||[],made=r.filter(function(x){return PST[x.status]&&x.status!=='planned'}).length,lab=esc(dlabel(d))+(d===td?', today':'');
+  function day(d){var r=by[d]||[],made=r.filter(function(x){return PST[x.status]&&x.status!=='planned'&&x.status!=='proposed'}).length,lab=esc(dlabel(d))+(d===td?', today':'');
     if(!r.length)return '<div class="pday none"><b>'+lab+'</b><span>Nothing planned</span></div>';
-    var o=!!planOpen[d];return '<button class="pday" data-pday="'+d+'" aria-expanded="'+o+'"><b>'+lab+'</b><em class="ptag">Plan only</em><span>'+plural(r.length,'post')+(made?', '+made+' made':'')+'</span><i></i></button>'+(o?'<div class="pdb">'+r.map(planRow).join('')+'</div>':'')}
+    var o=!!planOpen[d];return '<button class="pday" data-pday="'+d+'" aria-expanded="'+o+'"><b>'+lab+'</b><em class="ptag">'+(function(n){return n?n+' booked':'Plan only'})(r.filter(function(x){return x.status==='booked'}).length)+'</em><span>'+plural(r.length,'post')+(made?', '+made+' made':'')+'</span><i></i></button>'+(o?'<div class="pdb">'+r.map(planRow).join('')+'</div>':'')}
   h+='<div class="sec">Plan for the next 30 days'+(rows.length?'<small>'+plural(rows.length,'post')+'</small>':'')+'</div>';
   if(!rows.length)return h+'<div class="card"><div class="empty">'+(any&&filt!=='all'?'Nothing planned for '+esc(brand(filt).name)+' yet.':'No plan yet. It will show here when it is ready.')+'</div></div>';
   h+='<div class="card plan"><div class="body"><div class="pnote">Grey rows are plans only. A post is booked after its clip passes the checks and you approve it.</div>'+days.map(day).join('')+(planAll?later.map(day).join(''):'')+'</div></div>';
@@ -224,7 +248,7 @@ function vCal(){
   h+='<div class="card"><div class="strip">'+esc(dlabel(selDay,true))+'</div><div class="body">'+(e.map(item).join('')||'<div class="empty">'+(selDay<td?'Nothing was posted on this day.':'No posts booked yet.')+'</div>')+'</div></div>';
   h+=planHtml();
   var pl=(D.posted||[]).filter(mine).sort(function(a,b){return b.date.localeCompare(a.date)});
-  h+='<div class="sec">Posted log<small>'+(weekPosts().length?weekPosts().length+' this week':'none yet this week')+'</small></div><div class="card"><div class="body">'+(pl.slice(0,logAll?pl.length:2).map(function(p){return '<div class="li"><div class="tm dt">'+esc(dlabel(p.date))+'</div><div class="grow">'+bpill(p.brand)+'<h3 style="margin:6px 0">'+esc(p.title)+'</h3>'+plats(p.platforms)+'</div>'+(p.views?'<b class="big">'+n(p.views)+'<small>views</small></b>':'')+'</div>'}).join('')||'<div class="empty">Nothing posted yet.</div>')+'</div></div>'+(pl.length>2?'<button class="more" id="logAll" aria-expanded="'+logAll+'">'+(logAll?'Show less':'Show all '+pl.length)+'</button>':'');
+  h+='<div class="sec">Posted log<small>'+(weekPosts().length?plural(weekPosts().length,'clip')+' this week':'none yet this week')+'</small></div><div class="card"><div class="body">'+(pl.slice(0,logAll?pl.length:2).map(function(p){return '<div class="li"><div class="tm dt">'+esc(dlabel(p.date))+'</div><div class="grow">'+bpill(p.brand)+'<h3 style="margin:6px 0">'+esc(p.title)+'</h3>'+plats(p.platforms)+'</div>'+(p.views?'<b class="big">'+n(p.views)+'<small>views</small></b>':'')+'</div>'}).join('')||'<div class="empty">Nothing posted yet.</div>')+'</div></div>'+(pl.length>2?'<button class="more" id="logAll" aria-expanded="'+logAll+'">'+(logAll?'Show less':'Show all '+pl.length)+'</button>':'');
   var rn=(D.ready_not_posted||[]).filter(mine);
   if(rn.length)h+='<div class="sec">Made, never posted<small>safe to use</small></div><div class="card"><div class="body">'+rn.slice(0,rnAll?rn.length:2).map(function(r){return '<div class="li"><div class="grow">'+bpill(r.brand)+'<h3 style="margin-top:6px">'+esc(r.title)+'</h3></div></div>'}).join('')+'</div></div>'+(rn.length>2?'<button class="more" id="rnAll" aria-expanded="'+rnAll+'">'+(rnAll?'Show less':'Show all '+rn.length)+'</button>':'');
   view.innerHTML=h;
@@ -292,7 +316,7 @@ function vStats(){
   var tv=(D.posted||[]).filter(mine).reduce(function(a,p){return a+(+p.views||0)},0);
   var g=D.growth||{},td=today(),wkp=weekPosts(),wv=weekViews();
   var fo=D.followers||{},fs=0,hasF=false;brandsIn().forEach(function(b){var f=fo[b.id];if(f){hasF=true;Object.keys(f).forEach(function(k){fs+=+f[k]||0})}});
-  var h='<section class="hero"><div class="eye">Growth coach'+(g.week_of?' · week of '+esc(g.week_of):'')+'</div><h1>What\'s working, <em>and what to do next</em></h1><div class="mini"><div>'+(wv==null?nonum():'<b>'+n(wv)+'</b>')+'<span>views on this week\'s posts</span></div><div><b>'+wkp.length+'</b><span>posts this week</span></div><div>'+(hasF?'<b>'+n(fs)+'</b>':nonum())+'<span>followers</span></div></div></section>';
+  var h='<section class="hero"><div class="eye">Growth coach'+(g.week_of?' · week of '+esc(g.week_of):'')+'</div><h1>What\'s working, <em>and what to do next</em></h1><div class="mini"><div>'+(wv==null?nonum():'<b>'+n(wv)+'</b>')+'<span>views on this week\'s posts</span></div><div><b>'+wkp.length+'</b><span>clip'+(wkp.length===1?'':'s')+' posted this week</span></div><div>'+(hasF?'<b>'+n(fs)+'</b>':nonum())+'<span>followers</span></div></div></section>';
   var win=g.winner||{},wp=top[0];
   if(wp||win.title)h+='<div class="sec">Your winner<small>why it worked</small></div><div class="card"><div class="body"><div class="win">'+((win.cover||(wp&&wp.cover))?'<img src="'+esc(win.cover||wp.cover)+'" alt="">':'')+'<div class="grow">'+bpill((wp||win).brand||'gs')+'<h3 style="margin:6px 0 4px">'+esc(win.title||wp.title)+'</h3><div class="small"><b>'+n(win.views||(wp&&wp.views))+' views.</b> '+esc(win.why||'Antigravity adds why it worked in its Monday study.')+'</div>'+(win.do_again?'<div class="small" style="margin-top:6px"><b>Do again:</b> '+esc(win.do_again)+'</div>':'')+'</div></div></div></div>';
   var dv=[0,0,0,0,0,0,0],dc=[0,0,0,0,0,0,0];(D.posted||[]).filter(mine).forEach(function(p){var d=new Date(p.date+'T12:00:00').getDay();dc[d]++;dv[d]+=(+p.views||0)});
@@ -338,7 +362,7 @@ function themePicker(){var c=S('theme','granite');if(c==='redgum')c='earth';retu
 var ICON={today:'<path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',approve:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M10 9.5v5l4-2.5z"/>',calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',library:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',stats:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'};
 var TABS=[['today','Today',vToday],['approve','Approve',vApprove],['calendar','Calendar',vCal],['library','Library',vLib],['stats','Growth',vStats]];
 function cur(){var h=location.hash.slice(1);return TABS.some(function(t){return t[0]===h})?h:'today'}
-function render(){if(!D)return;drawBanner();var c=cur(),wq=waiting().length,tk=openTasks().length,nc=newCounts();
+function render(){view.setAttribute('data-tab',cur());if(!D)return;drawBanner();var c=cur(),wq=waiting().length,tk=openTasks().length,nc=newCounts();
   $('tabbar').innerHTML=TABS.map(function(t){var bd=t[0]==='approve'&&wq?wq:t[0]==='today'&&tk?tk:0,nn=t[0]==='approve'?nc.approve:t[0]==='today'?nc.today:0;return '<button class="'+(t[0]===c?'on':'')+'" data-t="'+t[0]+'"><svg viewBox="0 0 24 24">'+ICON[t[0]]+'</svg>'+t[1]+(nn?'<span class="bd nw" aria-label="'+nn+' new">'+nn+'</span>':bd?'<span class="bd">'+bd+'</span>':'')+'</button>'}).join('');
   $('tabbar').querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){location.hash=b.getAttribute('data-t')}});
   $('seg').innerHTML=[['all','All']].concat((D.brands||[]).map(function(b){return [b.id,b.name]})).map(function(x){return '<button class="'+(x[0]===filt?'on':'')+'" data-b="'+x[0]+'">'+esc(x[1])+'</button>'}).join('');
@@ -349,7 +373,9 @@ function render(){if(!D)return;drawBanner();var c=cur(),wq=waiting().length,tk=o
   view.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){location.hash=b.getAttribute('data-go')}});
 }
 function fresh(){if(!D||!D.updated_at)return '';var m=Math.round((Date.now()-new Date(D.updated_at))/6e4);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}
-$('nextBtn').onclick=function(){location.hash=waiting().length?'approve':'calendar'};
+$('nextBtn').onclick=function(){var go=waiting().length?'approve':'calendar';if(cur()!==go){location.hash=go;return}
+  var c=[].slice.call(view.querySelectorAll(go==='approve'?'.card.aq':'.sec')).filter(function(e){return e.getBoundingClientRect().top>200})[0];
+  if(c)scrollTo({top:c.getBoundingClientRect().top+scrollY-130,behavior:'smooth'});else scrollTo({top:0,behavior:'smooth'})};
 window.addEventListener('hashchange',function(){$('ovl').hidden=true;commitSeen();render();scrollTo(0,0)});
 function norm(j){
   if(j.brands&&!Array.isArray(j.brands)){var cols={granite_storms:'#2C5A6E',redgum_revival:'#8A3B22',granite_thunder:'#8A3B22'},ids={granite_storms:'gs',redgum_revival:'rr',granite_thunder:'rr'};
@@ -382,7 +408,7 @@ function checkAlerts(cb){fetch('alerts.json?t='+Date.now(),{cache:'no-store'}).t
   if(first&&fresh.length>1){fresh=fresh.slice(0,1)}
   fresh.slice().reverse().forEach(function(a){showNotice(a)});
   l.forEach(function(a){if(seen.indexOf(String(a.id))<0)seen.push(String(a.id))});W('alerts_seen',seen.slice(-200));if(cb)cb(fresh.length)}).catch(function(){if(cb)cb(0)})}
-function askAlerts(){try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission().then(function(){accounts()})}catch(e){}}
+function askAlerts(){try{if(window.Notification&&Notification.permission==='default'){toast('Asking your phone. Tap Allow.');Notification.requestPermission().then(function(p){accounts();if(p==='default')toast('Alerts are still off. Tap Allow when your phone asks.')})}}catch(e){}}
 window.addEventListener('online',function(){load();checkAlerts()});
 drawBanner();$('banner').onclick=function(e){if(e.target.id!=='bnX')location.hash='approve'};load();checkAlerts();setInterval(function(){load()},5*60*1000);setInterval(function(){checkAlerts()},15*60*1000);
 (function(){var y0=null,pt=$('ptr'),go=false;

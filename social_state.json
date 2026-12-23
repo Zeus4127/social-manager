@@ -1,7 +1,7 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-21T22:00:00+10:00",
- "updated_by": "Claude (v3.4: 30-day plan, songs list, faces test; nothing is shown as checked or booked until it really is)",
+ "updated_at": "2026-12-23T15:00:00+11:00",
+ "updated_by": "Claude (v3.7: bookings and posts from Antigravity's record, 3 pm 23 Dec)",
  "brands": [
   {
    "id": "gs",
@@ -231,7 +231,178 @@
    "status": "waiting"
   }
  ],
- "schedule": [],
+ "schedule": [
+  {
+   "brand": "gs",
+   "date": "2026-12-23",
+   "time": "12:30",
+   "platforms": [
+    "x"
+   ],
+   "title": "Pink Rain Curtain",
+   "status": "approved"
+  },
+  {
+   "brand": "rr",
+   "date": "2026-12-24",
+   "time": "09:00",
+   "platforms": [
+    "x"
+   ],
+   "title": "Your real Giant Loop bolt, muted",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-24",
+   "time": "12:00",
+   "platforms": [
+    "x"
+   ],
+   "title": "Cloud timelapse, boiling towers",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-24",
+   "time": "22:45",
+   "platforms": [
+    "youtube"
+   ],
+   "title": "Cloud timelapse, boiling towers",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-26",
+   "time": "12:00",
+   "platforms": [
+    "tiktok"
+   ],
+   "title": "Cloud timelapse, boiling towers",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-28",
+   "time": "11:30",
+   "platforms": [
+    "tiktok"
+   ],
+   "title": "Building storm towers timelapse",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-28",
+   "time": "12:00",
+   "platforms": [
+    "x"
+   ],
+   "title": "Building storm towers timelapse",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-28",
+   "time": "12:30",
+   "platforms": [
+    "youtube"
+   ],
+   "title": "Building storm towers timelapse",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-24",
+   "time": "22:45",
+   "platforms": [
+    "tiktok"
+   ],
+   "title": "14 Dec storm build timelapse",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-26",
+   "time": "13:00",
+   "platforms": [
+    "youtube"
+   ],
+   "title": "14 Dec storm build timelapse",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-26",
+   "time": "22:30",
+   "platforms": [
+    "x"
+   ],
+   "title": "14 Dec storm build timelapse",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-23",
+   "time": "21:30",
+   "platforms": [
+    "youtube"
+   ],
+   "title": "Puppy lightning",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-24",
+   "time": "21:30",
+   "platforms": [
+    "youtube"
+   ],
+   "title": "Giant loop bolt, slow-mo thunder",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-25",
+   "time": "12:00",
+   "platforms": [
+    "x"
+   ],
+   "title": "Giant loop bolt, slow-mo thunder",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-25",
+   "time": "20:30",
+   "platforms": [
+    "tiktok"
+   ],
+   "title": "Close violet bolt",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-25",
+   "time": "21:30",
+   "platforms": [
+    "youtube"
+   ],
+   "title": "Close violet bolt",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-27",
+   "time": "12:00",
+   "platforms": [
+    "x"
+   ],
+   "title": "Close violet bolt",
+   "status": "booked"
+  }
+ ],
  "tips": [
   {
    "brand": "rr",
@@ -429,24 +600,48 @@
    ],
    "title": "Close violet bolt + a new song sneak peek",
    "file": "RR_Post3_CloseVioletBolt_WhereTheRedgumStands_SneakPeek.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "brand": "gs",
+   "platforms": [
+    "facebook",
+    "instagram",
+    "youtube"
+   ],
+   "title": "Pink Rain Curtain"
+  },
+  {
+   "date": "2026-12-22",
+   "brand": "gs",
+   "platforms": [
+    "x"
+   ],
+   "title": "4K storm build + The Outlaw King"
+  },
+  {
+   "date": "2026-12-22",
+   "brand": "rr",
+   "platforms": [
+    "youtube",
+    "tiktok",
+    "instagram",
+    "facebook",
+    "x"
+   ],
+   "title": "The Outlaw King: red F100 sunset storm"
+  },
+  {
+   "date": "2026-12-23",
+   "time": "11:00",
+   "brand": "rr",
+   "platforms": [
+    "youtube"
+   ],
+   "title": "Your real Giant Loop bolt, muted"
   }
  ],
  "ready_not_posted": [
-  {
-   "brand": "gs",
-   "title": "Dusk forked bolt, real thunder",
-   "file": "12_Reel_Dusk_Forked_Bolt_SlowMo_Thunder.mp4"
-  },
-  {
-   "brand": "gs",
-   "title": "Pink sunset bolt, real thunder",
-   "file": "13_Reel_Pink_Sunset_Bolt_SlowMo_Thunder.mp4"
-  },
-  {
-   "brand": "gs",
-   "title": "Sculpted hills bolt, real thunder",
-   "file": "14_Reel_Sculpted_Hills_Bolt_SlowMo_Thunder.mp4"
-  },
   {
    "brand": "gs",
    "title": "Pink sky double bolt, one shot",
@@ -456,11 +651,6 @@
    "brand": "rr",
    "title": "Giant loop + The Outlaw King sneak peek",
    "file": "RR_Post1_GiantLoop_OutlawKing_SneakPeek.mp4"
-  },
-  {
-   "brand": "rr",
-   "title": "Pink sunset bolt + The Porch Light's Still On",
-   "file": "RR_Post2_PinkSunsetBolt_PorchLight_SneakPeek.mp4"
   },
   {
    "brand": "rr",
@@ -708,6 +898,14 @@
    "status": "planned"
   },
   {
+   "brand": "gs",
+   "date": "2026-12-23",
+   "time": "12:30",
+   "platform": "x",
+   "title": "Pink Rain Curtain",
+   "status": "booked"
+  },
+  {
    "id": "pl-014",
    "date": "2026-12-23",
    "time": "21:30",
@@ -733,6 +931,23 @@
    "status": "made",
    "clip_id": "gt-outlawking-redf100-v2",
    "code": "GT-01"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-23",
+   "time": "21:30",
+   "platform": "youtube",
+   "title": "Puppy lightning",
+   "status": "booked"
+  },
+  {
+   "brand": "rr",
+   "date": "2026-12-24",
+   "time": "09:00",
+   "platform": "x",
+   "title": "Your real Giant Loop bolt, muted",
+   "status": "booked",
+   "code": "GT-08"
   },
   {
    "id": "pl-016",
@@ -813,6 +1028,23 @@
    "code": "GS-01"
   },
   {
+   "brand": "gs",
+   "date": "2026-12-24",
+   "time": "12:00",
+   "platform": "x",
+   "title": "Cloud timelapse, boiling towers",
+   "status": "booked",
+   "code": "GS-11"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-24",
+   "time": "21:30",
+   "platform": "youtube",
+   "title": "Giant loop bolt, slow-mo thunder",
+   "status": "booked"
+  },
+  {
    "id": "pl-022",
    "date": "2026-12-24",
    "time": "21:45",
@@ -839,6 +1071,23 @@
    "code": "GT-02"
   },
   {
+   "brand": "gs",
+   "date": "2026-12-24",
+   "time": "22:45",
+   "platform": "youtube",
+   "title": "Cloud timelapse, boiling towers",
+   "status": "booked",
+   "code": "GS-11"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-24",
+   "time": "22:45",
+   "platform": "tiktok",
+   "title": "14 Dec storm build timelapse",
+   "status": "booked"
+  },
+  {
    "id": "pl-024",
    "date": "2026-12-25",
    "time": "12:00",
@@ -851,6 +1100,31 @@
    "status": "planned"
   },
   {
+   "brand": "gs",
+   "date": "2026-12-25",
+   "time": "12:00",
+   "platform": "x",
+   "title": "Giant loop bolt, slow-mo thunder",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-25",
+   "time": "20:30",
+   "platform": "tiktok",
+   "title": "Monster forked bolt",
+   "code": "L01",
+   "status": "proposed"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-25",
+   "time": "20:30",
+   "platform": "tiktok",
+   "title": "Close violet bolt",
+   "status": "booked"
+  },
+  {
    "id": "pl-025",
    "date": "2026-12-25",
    "time": "21:30",
@@ -861,6 +1135,14 @@
    "section": "",
    "sound": "none",
    "status": "planned"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-25",
+   "time": "21:30",
+   "platform": "youtube",
+   "title": "Close violet bolt",
+   "status": "booked"
   },
   {
    "id": "pl-026",
@@ -942,6 +1224,23 @@
    "code": "GS-03"
   },
   {
+   "brand": "gs",
+   "date": "2026-12-26",
+   "time": "12:00",
+   "platform": "tiktok",
+   "title": "Cloud timelapse, boiling towers",
+   "status": "booked",
+   "code": "GS-11"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-26",
+   "time": "13:00",
+   "platform": "youtube",
+   "title": "14 Dec storm build timelapse",
+   "status": "booked"
+  },
+  {
    "id": "pl-032",
    "date": "2026-12-26",
    "time": "21:30",
@@ -966,6 +1265,14 @@
    "sound": "music_only",
    "status": "planned",
    "code": "GT-04"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-26",
+   "time": "22:30",
+   "platform": "x",
+   "title": "14 Dec storm build timelapse",
+   "status": "booked"
   },
   {
    "id": "pl-034",
@@ -1030,6 +1337,14 @@
    "section": "",
    "sound": "none",
    "status": "planned"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-27",
+   "time": "12:00",
+   "platform": "x",
+   "title": "Close violet bolt",
+   "status": "booked"
   },
   {
    "id": "pl-039",
@@ -1107,6 +1422,30 @@
    "sound": "real_sound_only",
    "status": "made",
    "code": "GS-04"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-28",
+   "time": "11:30",
+   "platform": "tiktok",
+   "title": "Building storm towers timelapse",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-28",
+   "time": "12:00",
+   "platform": "x",
+   "title": "Building storm towers timelapse",
+   "status": "booked"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-28",
+   "time": "12:30",
+   "platform": "youtube",
+   "title": "Building storm towers timelapse",
+   "status": "booked"
   },
   {
    "id": "pl-045",
@@ -1440,6 +1779,15 @@
    "section": "",
    "sound": "none",
    "status": "planned"
+  },
+  {
+   "brand": "gs",
+   "date": "2027-01-01",
+   "time": "12:00",
+   "platform": "tiktok",
+   "title": "Storm wall building",
+   "code": "B08",
+   "status": "proposed"
   },
   {
    "id": "pl-071",
@@ -3557,5 +3905,222 @@
     "follows_per_1000": null
    }
   ]
- }
+ },
+ "clips": [
+  {
+   "id": "w_l01",
+   "code": "L01",
+   "brand": "gs",
+   "title": "Monster forked bolt",
+   "short": "Monster bolt",
+   "video_url": "media/w_l01.mp4",
+   "cover": "media/w_l01.jpg",
+   "seconds": 7,
+   "note": "Ready to send"
+  },
+  {
+   "id": "w_b07",
+   "code": "B07",
+   "brand": "gs",
+   "title": "Golden sky clear",
+   "short": "Golden sky",
+   "video_url": "media/w_b07.mp4",
+   "cover": "media/w_b07.jpg",
+   "seconds": 12,
+   "note": "Held: same footage as the cloud clip you already approved"
+  },
+  {
+   "id": "w_b08",
+   "code": "B08",
+   "brand": "gs",
+   "title": "Storm wall building",
+   "short": "Storm wall",
+   "video_url": "media/w_b08.mp4",
+   "cover": "media/w_b08.jpg",
+   "seconds": 11,
+   "note": "Ready to send"
+  },
+  {
+   "id": "w_gt08",
+   "code": "GT-08",
+   "brand": "rr",
+   "title": "Your real Giant Loop bolt, muted",
+   "video_url": "media/w_gt08.mp4",
+   "cover": "media/w_gt08.jpg",
+   "seconds": 8,
+   "note": "Waiting for Antigravity to book it",
+   "short": "Giant Loop"
+  },
+  {
+   "id": "w_t1",
+   "code": "GS-11",
+   "brand": "gs",
+   "title": "Cloud timelapse, boiling towers",
+   "video_url": "media/w_t1.mp4",
+   "cover": "media/w_t1.jpg",
+   "seconds": 12,
+   "note": "Waiting for Antigravity to book it",
+   "short": "Golden clouds"
+  },
+  {
+   "id": "w_gt03",
+   "code": "GT-03",
+   "brand": "rr",
+   "title": "Your real Pink Sunset Bolt footage, muted",
+   "video_url": "media/w_gt03.mp4",
+   "cover": "media/w_gt03.jpg",
+   "seconds": 8,
+   "note": "Set aside 22 Dec as an old cut"
+  },
+  {
+   "id": "w_gs01",
+   "code": "GS-01",
+   "brand": "gs",
+   "title": "Dusk Forked Bolt",
+   "video_url": "media/w_gs01.mp4",
+   "cover": "media/w_gs01.jpg",
+   "seconds": 8,
+   "note": "Set aside 22 Dec as an old cut"
+  },
+  {
+   "id": "w_gs02",
+   "code": "GS-02",
+   "brand": "gs",
+   "title": "Pink Sunset Bolt",
+   "video_url": "media/w_gs02.mp4",
+   "cover": "media/w_gs02.jpg",
+   "seconds": 8,
+   "note": "Set aside 22 Dec as an old cut"
+  },
+  {
+   "id": "w_gs03",
+   "code": "GS-03",
+   "brand": "gs",
+   "title": "Sculpted Hills Bolt",
+   "video_url": "media/w_gs03.mp4",
+   "cover": "media/w_gs03.jpg",
+   "seconds": 8,
+   "note": "Set aside 22 Dec as an old cut"
+  },
+  {
+   "id": "w_gs04",
+   "code": "GS-04",
+   "brand": "gs",
+   "title": "Pink-sky single shot, double bolt, 9 s",
+   "video_url": "media/w_gs04.mp4",
+   "cover": "media/w_gs04.jpg",
+   "seconds": 9,
+   "note": "Set aside 22 Dec as an old cut"
+  },
+  {
+   "id": "w_t2",
+   "code": null,
+   "brand": "gs",
+   "title": "Building storm towers timelapse",
+   "video_url": "media/w_t2.mp4",
+   "cover": "media/w_t2.jpg",
+   "seconds": 7,
+   "note": "Waiting for Antigravity to book it",
+   "short": "Storm towers"
+  },
+  {
+   "id": "w_t3",
+   "code": null,
+   "brand": "gs",
+   "title": "14 Dec storm build timelapse",
+   "video_url": "media/w_t3.mp4",
+   "cover": "media/w_t3.jpg",
+   "seconds": 12,
+   "note": "Waiting for Antigravity to book it",
+   "short": "14 Dec storm"
+  }
+ ],
+ "clip_notes": {
+  "gt-outlawking-heelerf100": "Taken out 23 Dec: the dog moves at the wrong speed",
+  "gt-outlawking-redf100-v2": "A newer red truck cut went live 22 Dec"
+ },
+ "send_list": [
+  {
+   "id": "w_l01",
+   "status": "ready",
+   "platforms": [
+    "tiktok",
+    "instagram",
+    "facebook",
+    "youtube"
+   ],
+   "caption": "Monster forked bolt over the Granite Belt. Sound on. 100% real footage. No AI. #granitebelt #lightning #queensland",
+   "when": "2026-12-25 20:30",
+   "when_kind": "proposed",
+   "sound": "Real thunder, no music",
+   "ai": false
+  },
+  {
+   "id": "w_b08",
+   "status": "ready",
+   "platforms": [
+    "tiktok",
+    "instagram",
+    "facebook",
+    "youtube"
+   ],
+   "caption": "Storm wall building on the horizon. Real footage, Granite Belt, QLD. Music made with AI, by Granite Thunder. #granitebelt #stormchasing #queensland",
+   "when": "2027-01-01 12:00",
+   "when_kind": "proposed",
+   "sound": "Music made with AI",
+   "ai": true
+  },
+  {
+   "id": "w_gt08",
+   "status": "booked",
+   "caption": "Real storm, AI-made song.\n\nReal footage, Granite Belt, QLD. Music made with AI.\n#outlawcountry #countrymusic #granitethunder\n\nGranite Thunder — link in bio",
+   "status_note": "YouTube · went out Wed 11 am\nX · Thu 9 am",
+   "platforms": [
+    "youtube",
+    "x"
+   ],
+   "when": "2026-12-23 11:00",
+   "when_kind": "booked"
+  },
+  {
+   "id": "w_t1",
+   "status": "booked",
+   "caption": "Watch a whole sky clear in 12 seconds.\n\nReal footage, Granite Belt, QLD. Music made with AI, by Granite Thunder.\n\n#granitebelt #stormchasing #queensland",
+   "status_note": "X · Thu 12 pm\nYouTube · Thu 10:45 pm\nTikTok · Sat 12 pm",
+   "platforms": [
+    "x",
+    "youtube",
+    "tiktok"
+   ],
+   "when": "2026-12-24 12:00",
+   "when_kind": "booked"
+  },
+  {
+   "id": "w_t2",
+   "status": "booked",
+   "caption": "Watch these towers go up.\n\nReal footage, Granite Belt, QLD. Music made with AI, by Granite Thunder.\n\n#granitebelt #stormchasing #queensland",
+   "status_note": "TikTok · Mon 11:30 am\nX · Mon 12 pm\nYouTube · Mon 12:30 pm",
+   "platforms": [
+    "tiktok",
+    "x",
+    "youtube"
+   ],
+   "when": "2026-12-28 11:30",
+   "when_kind": "booked"
+  },
+  {
+   "id": "w_t3",
+   "status": "booked",
+   "caption": "Storm clouds stacking over the hills.\n\nReal footage, Granite Belt, QLD. Music made with AI, by Granite Thunder.\n\n#granitebelt #stormchasing #queensland",
+   "status_note": "TikTok · Thu 10:45 pm\nYouTube · Sat 1 pm\nX · Sat 10:30 pm",
+   "platforms": [
+    "tiktok",
+    "youtube",
+    "x"
+   ],
+   "when": "2026-12-24 22:45",
+   "when_kind": "booked"
+  }
+ ],
+ "held_note": "5 lightning clips held back, plus Golden sky (same footage as the cloud timelapse you approved)."
 }
