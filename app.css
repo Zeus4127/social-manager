@@ -636,3 +636,7 @@ main[data-tab=today]>.hero.desk{position:relative;z-index:2}
 
 /* v9 */
 @media(min-width:1000px){.reel .rr.r5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* passcode */
+.plk{background:none;border:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px;cursor:pointer}
+#passIn{width:100%;box-sizing:border-box;min-height:52px;border:1px solid var(--line);border-radius:14px;padding:0 16px;background:#fffdf6;color:var(--ink);font:600 20px var(--sans);letter-spacing:.08em;text-transform:uppercase}#passIn::placeholder{letter-spacing:0;text-transform:none;font-weight:400;font-size:16px;color:#5c6b6e}#passMsg{min-height:24px;margin:6px 2px;color:#7a5410}
