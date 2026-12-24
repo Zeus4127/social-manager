@@ -633,3 +633,6 @@ main[data-tab=today]>.hero.desk{position:relative;z-index:2}
  .rr{gap:14px}.rr button{flex:0 0 calc((100vw - 42px)/2)!important;min-width:0}
  .vids .cols{gap:16px;scroll-snap-type:x mandatory;scroll-padding:16px}.vids .kst .body{gap:16px}.vids .kai,.vids .kai .vc,.vids .li.mk{width:calc((100vw - 48px)/2)!important;flex:0 0 calc((100vw - 48px)/2)!important}.vids .li.mk,.vids .kai{scroll-snap-align:start}.vids .kst .sec small{display:none}}
 @media(min-width:1000px) and (max-width:1250px){.desk .nextup:not(.deckbig){grid-template-columns:126px minmax(0,1fr)}.desk .ncap{padding:12px}.desk .ncap .play2{padding:0 4px;letter-spacing:-.035em}}
+
+/* v9 */
+@media(min-width:1000px){.reel .rr.r5{grid-template-columns:repeat(5,minmax(0,1fr))}}
