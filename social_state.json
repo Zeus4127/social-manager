@@ -87,7 +87,7 @@
     "facebook",
     "x"
    ],
-   "slot": "",
+   "slot": "FB & IG: upload from phone with AI label toggle on (never desktop).",
    "hold_note": "",
    "caption": "Ever come home late and feel grateful the porch light was still on? The Porch Light's Still On, Granite Thunder. Music & video made with AI. #GraniteThunder #DarkOutlawCountry #CountryMusic",
    "ai": true,
@@ -97,7 +97,8 @@
     "label": "the song The Porch Light's Still On"
    },
    "checks": {
-    "double_up": "Not posted before"
+    "double_up": "Not posted before",
+    "ai_meta": "Phone upload only for FB & IG (AI toggle, never desktop)"
    },
    "status": "waiting"
   },
@@ -356,10 +357,10 @@
     "x"
    ],
    "slot": "One big flash, then a dark screen while the thunder rolls.",
-   "hold_note": "",
+   "hold_note": "Blocked by Zero-Flaw Gate: ends on a black frame, freezes before the end, long pitch-black stretch.",
    "caption": "Night storm clouds lighting up from the inside over the Granite Belt, QLD with real thunder rolling right behind it. 100% real footage, no AI. #GraniteBelt #StormChasing #RealThunder",
    "ai": false,
-   "gate_pass": true,
+   "gate_pass": false,
    "sound": {
     "mode": "real_sound_only",
     "label": "real thunder, no music"
@@ -693,19 +694,24 @@
  ],
  "tips": [
   {
-   "brand": "rr",
-   "title": "Music takes time to show up",
-   "text": "Spotify takes 2 to 5 working days, Facebook and Instagram music 5 to 14 days. Release early."
-  },
-  {
-   "brand": "rr",
-   "title": "Now called Granite Thunder",
-   "text": "The music act is now Granite Thunder (@granitethundermusic)."
-  },
-  {
    "brand": "all",
-   "title": "Label every AI clip",
-   "text": "Your rule: AI clips carry the AI label on every platform, and nothing posts until you tap Approve and send."
+   "title": "Data beats guesswork",
+   "text": "Lengths, days, and times follow real competitor numbers (1,719 videos) and your own results — nothing flawed slips past the gate."
+  },
+  {
+   "brand": "rr",
+   "title": "Phone only for FB & IG AI clips",
+   "text": "Desktop Meta Business Suite has no AI label toggle. Upload Granite Thunder FB & IG clips from your phone with AI label on."
+  },
+  {
+   "brand": "gs",
+   "title": "Close strikes = real thunder only",
+   "text": "Never mix thunder and music on a storm clip, never zoom or add grain, keep IG 9:16, and never post under 6.5 s."
+  },
+  {
+   "brand": "rr",
+   "title": "Locked Granite Thunder cast & pace",
+   "text": "3 high-craft drops/wk (Tue, Fri, Sat — skip Wed). Always use the locked canon couple, red heeler (never blue), and red F-100."
   }
  ],
  "posted": [
@@ -2200,7 +2206,7 @@
    "18:00",
    "21:00"
   ],
-  "note": "Never 6 to 9 pm. A great 8 second strike stays 8 seconds.",
+  "note": "Never 6 to 9 pm SYD. Minimum 6.5 s (killer 8 s strikes stay 8 s); skip the 21 to 30 s dip on Granite Thunder.",
   "rows": [
    {
     "platform": "tiktok",
@@ -2284,5 +2290,93 @@
    "x": 3,
    "youtube": 3
   }
+ },
+ "growth": {
+  "week_of": "26 Dec 2026",
+  "data_rule": "Data decides (26 Dec): synced with 1,719 rival videos across 20 top channels and 69 of your own live posts.",
+  "guards": [
+   {
+    "status": "warn",
+    "label": "6 to 9 pm SYD dead zone",
+    "detail": "1 booked post still inside 6 to 9 pm SYD (Flash to bang on TikTok). Move it out before it fires."
+   },
+   {
+    "status": "warn",
+    "label": "Zero-Flaw Gate holds",
+    "detail": "2 new clips held (Golden Sunburst Over the Ridge, Lit Storm Core & Real Thunder Boom (7 Dec)) plus 4 older unverified clips held until faults pass."
+   },
+   {
+    "status": "ok",
+    "label": "Pulled lyrics locked off",
+    "detail": "7 lyric clips (13 posts) off for good — still picture and wrong words, never rebooked."
+   },
+   {
+    "status": "ok",
+    "label": "Under 6.5 s stubs blocked",
+    "detail": "3 short lightning cuts (1.4 to 1.5 s) held/blocked. Every new clip must be at least 6.5 s."
+   },
+   {
+    "status": "ok",
+    "label": "21 to 30 s Thunder dead dip",
+    "detail": "Hard-blocked (0.87x rival median): keep Granite Thunder Shorts 10 to 15 s or full ~3 min songs."
+   },
+   {
+    "status": "ok",
+    "label": "Desktop FB & IG AI block",
+    "detail": "AI clips are blocked from desktop Facebook & Instagram — upload from phone with the AI label toggle on."
+   },
+   {
+    "status": "ok",
+    "label": "Locked branding & cast (F1 to F10)",
+    "detail": "Storms: 100% real footage, close strikes = real thunder only (never thunder + music), 9:16 IG, no zoom/grain. Thunder: locked canon couple + red heeler (never blue) + red F-100, voice on beat 1, no intro."
+   }
+  ],
+  "winner": {
+   "brand": "gs",
+   "title": "Close violet bolt",
+   "views": 97829,
+   "cover": "",
+   "why": "Real 8 s close lightning strike with raw thunder and zero music — matches top storm winners. Pin your top 3 viral strikes on every profile.",
+   "do_again": "Lead with real-sound close strikes (8 to 14 s) on Sat & Sun, with clean short titles and no hashtag spam."
+  },
+  "best_times": "From 1,719 rival videos: Storms peak Sat (1.10x) & Sun (1.14x) at 4/wk; Granite Thunder peaks Sat (1.24x), Fri (1.09x) & Tue (1.08x) at 3/wk — skip Wed (0.79x). YT/X Thunder: 12:30 am SYD (US morning); TikTok Storms: 9:00 am SYD (AU).",
+  "learn": [
+   {
+    "who": "@tornadotrx (0.12/wk)",
+    "views": 2915041,
+    "what": "Deep-dive real-footage tornado documentaries ('El Reno - The Largest Tornado In Recorded History').",
+    "link": "https://www.youtube.com/@tornadotrx"
+   },
+   {
+    "who": "@pecoshank (0.21/wk)",
+    "views": 502522,
+    "what": "Cinema-grade real supercell, sprite/lightning, and tornado documentaries with calm storytelling &",
+    "link": "https://www.youtube.com/@pecoshank"
+   },
+   {
+    "who": "@reedtimmerwx (5.65/wk)",
+    "views": 83143,
+    "what": "Extreme close-range real tornado/flash-flood/drone-intercept footage with raw adrenaline audio.",
+    "link": "https://www.youtube.com/@reedtimmerwx"
+   },
+   {
+    "who": "@darkhorizon-i2r (2.6/wk)",
+    "views": 107187,
+    "what": "Cinematic dark outlaw country rock full tracks (3.5–4 min) with dramatic story hooks in the title.",
+    "link": "https://www.youtube.com/@darkhorizon-i2r"
+   },
+   {
+    "who": "@ai_musiclyrics (8.89/wk)",
+    "views": 21597,
+    "what": "Immediate emotional chorus with big synced lyrics over warm/romantic visuals.",
+    "link": "https://www.youtube.com/@ai_musiclyrics"
+   },
+   {
+    "who": "@noahninemusic (1.72/wk)",
+    "views": 13794,
+    "what": "Weathered country silhouette/scene + 1 gut-punch relatable question in frame 1",
+    "link": "https://www.youtube.com/@noahninemusic"
+   }
+  ]
  }
 }

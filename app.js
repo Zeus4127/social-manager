@@ -154,7 +154,7 @@ function doors(w){var td=today(),bk=bookedAhead(),mx=1,ct=[];for(var i=0;i<7;i++
 var SIDE=[['today','Today','M4 11l8-7 8 7v9h-5v-6H9v6H4z',[]],['approve','Approve','M5 4h14v16H5zM10 9l5 3-5 3z',[]],
  ['calendar','Calendar','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',[['Booked and','Booked, suggested'],['Posted log','Posted log'],['Made, never','Made, never posted']]],
  ['library','Library','M9 18V6l10-2v12M9 18a2.5 2.5 0 11-2.5-2.5M19 16a2.5 2.5 0 11-2.5-2.5',[['AI videos','AI videos'],['Storm clips','Storm clips'],['Albums','Albums'],['Songs','Songs']]],
- ['stats','Growth','M4 19h16M7 16v-5M12 16V6M17 16v-8',[['Your posting','Posting times'],['Best days','Best days to post'],['Faces or','Faces test'],['Views by','Views by account'],['Posts by platform','Platforms'],['Comments','Comments']]]];
+ ['stats','Growth','M4 19h16M7 16v-5M12 16V6M17 16v-8',[['Your posting','Posting times'],['Quality & fault','Fault gates'],['Best days','Best days to post'],['Faces or','Faces test'],['Views by','Views by account'],['Posts by platform','Platforms'],['Comments','Comments']]]];
 var SUB='',JT=0,JY=-1e9;
 function secOf(k){return k?[].filter.call(view.querySelectorAll('.sec:not(.dup)'),function(e){return e.textContent.indexOf(k)===0})[0]:null}
 function side(){var el=$('side');if(!el){el=document.createElement('nav');el.id='side';el.setAttribute('aria-label','pages');document.body.appendChild(el);
@@ -174,7 +174,7 @@ function holds(){if(document.hidden)return;[].forEach.call(document.querySelecto
 setInterval(function(){holds();[].forEach.call(document.querySelectorAll('.hero.desk .film video, #deck video'),function(v){if(!v._r&&v.requestVideoFrameCallback){v._r=1;(function n(){v.requestVideoFrameCallback(function(){holds();if(v.isConnected)n()})})()}})},80);
 var LAY={calendar:{side:/^@/,bands:[[null,[/^Booked and/],'one'],['What has gone out, and what is made',[/^Posted log/,/^Made, never/],'']]},
  library:{bands:[['Videos',[/^AI videos/,/^Storm clips/],'vids'],['Music',[/^Albums/,/^Songs/],'mus']]},
- stats:{side:/^Your winner/,bands:[['What to do next',[/^Best days/,/^Your posting/,/^Booked, next/,/^Learn/,/^Faces/],'todo'],['Your numbers',[/^Views by/,/^Posts by/,/^Top posts/,/^Comments/],'']]},
+ stats:{side:/^Your winner/,bands:[['What to do next',[/^Best days/,/^Your posting/,/^Quality & fault/,/^Booked, next/,/^Learn/,/^Faces/],'todo'],['Your numbers',[/^Views by/,/^Posts by/,/^Top posts/,/^Comments/],'']]},
  approve:{bands:[['Clips to decide',[/^@/],'aqs'],[null,[/^You decided/],'one']]}};
 function vidHint(){var v=view.querySelector('.vids .cols');if(!v)return;var k=v.querySelector('.kst .sec small'),n=v.querySelectorAll('.vc,.li.mk').length;if(n>2)v.insertAdjacentHTML('beforebegin',swh(n,k?' · '+esc(k.textContent.replace(/never/,'storm clips never')):''))}
 function lay(pg){var L=LAY[pg],hero=view.querySelector('.hero');if(!L||!hero)return;hero.classList.add('pg');var bl=[],c=null;
@@ -281,6 +281,7 @@ function vApprove(){
 function checks(a){var c=a.checks||{},d=dup(a),rows=[],q=qualTxt(a);
   function b(lbl,val,bad){return '<span class="qc'+(bad?' warn':'')+'">'+(bad?'✕ ':'✓ ')+'<em>'+lbl+'</em> '+esc(val)+'</span>'}
   if(q)rows.push(b('Quality',q));if(c.stability)rows.push(b('Steady',c.stability));
+  if(c.ai_meta)rows.push(b('FB & IG',c.ai_meta,true));
   if(d)rows.push('<span class="qc warn">✕ <em>Already posted</em> '+esc(d)+'</span>');else if(c.double_up)rows.push('<span class="qc">✓ <em>Not posted before</em></span>');
   return rows.length?'<div class="chk">'+rows.join('')+'</div>':''}
 function dup(a){if(!a.clip_id)return '';var hit=(D.posted||[]).filter(function(p){return p.clip_id===a.clip_id&&p.brand===a.brand});return hit.length?hit.map(function(p){return dlabel(p.date)+' '+p.platforms.map(function(x){return PA[x]}).join('/')}).join(', '):''}
@@ -444,6 +445,8 @@ function vStats(){
   var sc=dv.some(Boolean)?dv:dc,mx=Math.max.apply(null,sc.concat([1])),DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],bi=sc.indexOf(mx);
   h+='<div class="sec">Best days to post<small>from your posts</small></div><div class="card"><div class="body"><div class="heat">'+DN.map(function(d,i){var a=sc[i]/mx;return '<div><i style="background:rgba(201,157,85,'+(0.15+a*0.85).toFixed(2)+')"></i>'+d+'</div>'}).join('')+'</div><div class="small muted" style="margin-top:8px"><b style="color:var(--ink)">'+(g.best_times||(function(){var l=(D.posted||[]).filter(function(p){return mine(p)&&+p.views});return l.length<5?(l.length?'Only '+plural(l.length,'post')+(l.length===1?' has':' have')+' a view count, so there is no best day yet. '+(l.length===1?'It went out on a '+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][bi]+'.':'Most views so far: '+DN[bi]+'.'):'No view counts yet, so there is no best day yet. The bars show the days you post most.'):'Best so far: '+DN[bi]+' (most views, from '+plural(l.length,'post')+').'})())+'</b> This gets sharper as more posts and views come in.</div></div></div>';
   if(D.times&&D.times.rows)h+='<div class="sec">Your posting times<small>Sydney time</small></div><div class="card"><div class="body">'+D.times.rows.map(function(x){return '<div class="li tmr"><span class="pf '+x.platform+'">'+PA[x.platform]+'</span><div class="grow">'+brandsIn().map(function(b){var y=x[b.id];return y?'<div><b>'+esc(b.name)+'</b> '+esc(t12(y.time))+(y.days?', '+esc(y.days):'')+' · '+esc(y.len)+'</div>':''}).join('')+'</div></div>'}).join('')+'<div class="small muted" style="margin-top:8px">'+esc(D.times.note||'')+'</div></div></div>';
+  var gd=g.guards||[];
+  if(gd.length)h+='<div class="sec">Quality &amp; fault gates<small>'+gd.length+' active</small></div><div class="card"><div class="body">'+gd.map(function(x){return '<div class="li"><div class="grow"><div class="bl"><b>'+esc(x.label)+'</b><span class="stt '+(x.status==='warn'?'nc':'tick')+'">'+(x.status==='warn'?'Action':'Locked ✓')+'</span></div><div class="small muted" style="margin-top:4px">'+esc(x.detail)+'</div></div></div>'}).join('')+(g.data_rule?'<div class="small muted" style="margin-top:8px">'+esc(g.data_rule)+'</div>':'')+'</div></div>';
   var ln=g.learn||[];
   if(ln.length)h+='<div class="sec">Learn from these<small>top storm &amp; music posts</small></div>'+(ln.length?'<div class="hs">'+ln.map(function(l){return '<a class="vc" href="'+esc(l.link||'#')+'">'+(l.cover?'<img src="'+esc(l.cover)+'" alt="">':'<div class="ph">'+esc(l.who||'')+'</div>')+'<div class="in"><b style="color:var(--ok)">'+n(l.views)+'</b> · '+esc(l.what)+(l.who?'<div class="muted">'+esc(l.who)+'</div>':'')+'</div></a>'}).join('')+'</div>':'<div class="card"><div class="empty">The week\'s top storm and music posts show here each Monday, with what made them work.</div></div>');
   h+=faceCard();

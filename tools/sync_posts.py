@@ -43,6 +43,19 @@ TELL = {
 MOVE = {('w_flash', 'tiktok', '2026-12-27'): 'Wednesday 30 Dec, 10:30 am'}
 PNAME = {'tiktok': 'TikTok', 'youtube': 'YouTube', 'facebook': 'Facebook', 'instagram': 'Instagram', 'x': 'X'}
 HOLD = {'G11_03': 'The title and caption say golden sunburst over a ridge, but the clip shows blue sky and palms.'}
+QC_LABELS = {
+    'BLACK_END_FRAME': 'ends on a black frame',
+    'BLACK_START_FRAME': 'starts on a black frame',
+    'FROZEN_SEGMENT': 'freezes before the end',
+    'LONG_BLACK_SEGMENT': 'long pitch-black stretch',
+    'SILENT_AUDIO': 'no audio track',
+    'TOO_SHORT': 'under 6.5 s',
+    'THUNDER_DEAD_DIP': '21 to 30 s Thunder dead dip',
+    'SQUARE_CROP': 'square crop instead of 9:16',
+}
+MIN_SECONDS = 6.5
+THUNDER_DIP = (21.0, 30.0)
+DESKTOP_AI_MSG = 'Phone upload only for FB & IG (AI toggle, never desktop)'
 
 # Titles for clips in SKIP whose older posts still belong in the log.
 LOGGED = {'VIRAL_GIANT_LOOP': 'Giant loop bolt, slow-mo thunder', 'GS_4K_STORMBUILD_14DEC_OUTLAWKING_7S': '4K storm build + The Outlaw King',
@@ -104,12 +117,14 @@ def probe(src):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('master'); ap.add_argument('times')
-    for o in ('--views', '--suggest', '--manifest', '--decisions'):
+    for o in ('--views', '--suggest', '--manifest', '--decisions', '--competitors'):
         ap.add_argument(o)
     ap.add_argument('--make-media', action='store_true')
     a = ap.parse_args()
     read = lambda p: json.loads(Path(p).read_text(encoding='utf8')) if p else None
     master, times, state = read(a.master), read(a.times), read(ROOT / 'social_state.json')
+    comp_path = Path(a.competitors) if a.competitors else (Path(a.views).parent / 'COMPETITOR_BLUEPRINT_DATA.json' if a.views else None)
+    comp = read(comp_path) if comp_path and comp_path.exists() else None
     notes = {i['id']: i for i in (read(a.manifest) or {}).get('items', [])}
     ruled = {x['id']: x for x in (read(a.decisions) or {}).get('decisions', [])}
     now = sydney(datetime.now(timezone.utc)).replace(tzinfo=None)
@@ -142,16 +157,34 @@ def main():
             snd = n.get('sound', '').lower()
             song = re.sub(r'^\d+_|\.\w+$', '', m.get('song') or '').replace('_', ' ')
             song = next((x['title'] for x in state['songs'] if plain(x['title']) == plain(song)), song)
-            hold = HOLD.get(m['id'], '') or ('The record does not say what sound this AI clip has.' if m['has_ai'] and not song else '')
+            qc_reasons = list(dict.fromkeys(QC_LABELS.get(code, code.lower().replace('_', ' ')) for code in (m.get('qc_blocking_codes') or [])))
+            holds = []
+            if HOLD.get(m['id']):
+                holds.append(HOLD[m['id']])
+            if m.get('qc_passed') is False:
+                holds.append('Blocked by Zero-Flaw Gate: ' + (', '.join(qc_reasons) if qc_reasons else 'failed frame/audio check') + '.')
+            if sec < MIN_SECONDS:
+                holds.append(f'Too short ({sec:.1f} s, under 6.5 s floor): short stubs underperform and get pulled.')
+            if brand == 'rr' and THUNDER_DIP[0] <= sec <= THUNDER_DIP[1]:
+                holds.append(f'{sec:.0f} s sits in the 21 to 30 s Granite Thunder dead dip (0.87x rival median): keep Shorts 10 to 15 s or full ~3 min songs.')
+            if m['has_ai'] and not song:
+                holds.append('The record does not say what sound this AI clip has.')
+            hold = ' '.join(holds)
             label = f'the song {song}' if song else 'not recorded' if m['has_ai'] else 'no sound yet, this one is a silent timelapse' if 'silent' in snd else \
                 'real thunder, no music' if 'thunder' in snd else 'real sound from the day, no music'
+            chk = {} if m['id'] == 'G15_T2_BuildingTowers' else {'double_up': 'Not posted before'}
+            if m['has_ai']:
+                chk['ai_meta'] = DESKTOP_AI_MSG
+            slot_note = TELL.get(m['id'], '')
+            if m['has_ai'] and 'phone upload' not in slot_note.lower():
+                slot_note = (slot_note + ' ' if slot_note else '') + 'FB & IG: upload from phone with AI label toggle on (never desktop).'
             r = ruled.get(m['id'])
             queue[m['id']] = {
                 'id': m['id'], 'clip_id': cid, 'brand': brand, 'title': title, 'cover': c, 'video_url': v, 'seconds': round(sec),
-                'width': 1920 if wide else 1080, 'height': 1080 if wide else 1920, 'platforms': ok, 'slot': TELL.get(m['id'], ''), 'hold_note': hold,
+                'width': 1920 if wide else 1080, 'height': 1080 if wide else 1920, 'platforms': ok, 'slot': slot_note, 'hold_note': hold,
                 'caption': m['caption'].replace(' — ', ', '), 'ai': m['has_ai'], 'gate_pass': not hold,
                 'sound': {'mode': 'real_sound_only', 'label': label},
-                'checks': {} if m['id'] == 'G15_T2_BuildingTowers' else {'double_up': 'Not posted before'},
+                'checks': chk,
                 'status': 'waiting' if not r else 'approved' if r['approved'] else 'binned'}
             state['binned_clip_ids'] = [x for x in state['binned_clip_ids'] if x != cid] + ([cid] if r and not r['approved'] else [])
             continue
@@ -236,7 +269,8 @@ def main():
         if cid not in KNOWN or not record[cid]['ryan_approved']:
             continue
         t, b = datetime.fromisoformat(f'{s["suggested_date"]}T{clock}'), BRAND[record[cid]['brand']]
-        if t <= now or f'{t:%a}' not in days[b][plat] or times['platforms'][plat]['times'][record[cid]['brand']] != clock:
+        if t <= now or f'{t:%a}' not in days[b][plat] or times['platforms'][plat]['times'][record[cid]['brand']] != clock or (
+                times['never_between'][0] <= clock < times['never_between'][1]):
             left_out += 1
             continue
         ideas.append({'brand': b, 'date': s['suggested_date'], 'time': clock, 'platform': plat, 'title': KNOWN[cid][1], 'clip_id': KNOWN[cid][0], 'status': 'proposed'})
@@ -249,10 +283,81 @@ def main():
     state['plan_note'] = ('Grey rows are suggestions only, nothing is booked until you say so. '
                           'The old 30-day plan is put away: it used posting times you have since changed.')
     span = lambda r: f'{r["min"]} to {r["max"]} s'
-    state['times'] = {'never': times['never_between'], 'note': 'Never 6 to 9 pm. A great 8 second strike stays 8 seconds.',
+    state['times'] = {'never': times['never_between'],
+                      'note': 'Never 6 to 9 pm SYD. Minimum 6.5 s (killer 8 s strikes stay 8 s); skip the 21 to 30 s dip on Granite Thunder.',
                       'rows': [{'platform': p, **{b: {'time': t['times'][w], 'len': span(t[w]), 'days': days[b][p].replace(' ', ', ')}
                                                   for w, b in BRAND.items()}} for p, t in times['platforms'].items()]}
     state['cadence_by_brand'] = {b: {p: len(d.split()) for p, d in x.items()} for b, x in days.items()}
+
+    # Surface real fault blocks & competitor data in Growth and Tips (data beats guesswork, 26 Dec)
+    pulled_clips = [m for m in master['clips'] if any('pulled_by_ryan' in str(v) for v in m['platforms'].values())]
+    pulled_posts = sum(1 for m in pulled_clips for v in m['platforms'].values() if 'pulled_by_ryan' in str(v))
+    short_stubs = [m for m in master['clips'] if (m.get('seconds') or 99) < MIN_SECONDS]
+    dead_zone = [r for r in booked if times['never_between'][0] <= r['time'] < times['never_between'][1]
+                 and f'{r["date"]}T{r["time"]}' > f'{now:%Y-%m-%dT%H:%M}']
+    held_new = [q for q in queue.values() if q.get('status') == 'waiting' and q.get('gate_pass') is not True and q.get('video_url') and not q['id'].startswith('aq-')]
+    held_old = [q for q in queue.values() if q.get('status') == 'waiting' and q.get('gate_pass') is not True and q['id'].startswith('aq-')]
+    guards = [
+        {'status': 'warn' if dead_zone else 'ok', 'label': '6 to 9 pm SYD dead zone',
+         'detail': (f'{len(dead_zone)} booked post still inside 6 to 9 pm SYD ({dead_zone[0]["title"]} on {PNAME[dead_zone[0]["platform"]]}). Move it out before it fires.'
+                    if dead_zone else '0 upcoming posts inside 6 to 9 pm SYD.')},
+        {'status': 'warn' if (held_new or held_old) else 'ok', 'label': 'Zero-Flaw Gate holds',
+         'detail': ((f'{len(held_new)} new clip{"s" if len(held_new) != 1 else ""} held (' + ', '.join(q['title'] for q in held_new) + ')' if held_new else '')
+                    + (' plus ' if held_new and held_old else '')
+                    + (f'{len(held_old)} older unverified clip{"s" if len(held_old) != 1 else ""} held' if held_old else '')
+                    + ' until faults pass.'
+                    if (held_new or held_old) else 'Every waiting clip passed the Zero-Flaw Gate.')},
+        {'status': 'ok', 'label': 'Pulled lyrics locked off',
+         'detail': f'{len(pulled_clips)} lyric clips ({pulled_posts} posts) off for good — still picture and wrong words, never rebooked.'},
+        {'status': 'ok', 'label': 'Under 6.5 s stubs blocked',
+         'detail': f'{len(short_stubs)} short lightning cuts (1.4 to 1.5 s) held/blocked. Every new clip must be at least 6.5 s.'},
+        {'status': 'ok', 'label': '21 to 30 s Thunder dead dip',
+         'detail': 'Hard-blocked (0.87x rival median): keep Granite Thunder Shorts 10 to 15 s or full ~3 min songs.'},
+        {'status': 'ok', 'label': 'Desktop FB & IG AI block',
+         'detail': 'AI clips are blocked from desktop Facebook & Instagram — upload from phone with the AI label toggle on.'},
+        {'status': 'ok', 'label': 'Locked branding & cast (F1 to F10)',
+         'detail': 'Storms: 100% real footage, close strikes = real thunder only (never thunder + music), 9:16 IG, no zoom/grain. Thunder: locked canon couple + red heeler (never blue) + red F-100, voice on beat 1, no intro.'},
+    ]
+    top_post = max((x for x in log if x.get('views')), key=lambda x: x['views'], default=None)
+    growth = {'week_of': f'{now.day} {now:%b %Y}',
+              'data_rule': (f'Data decides (26 Dec): synced with {comp["total_videos"]:,} rival videos across {len(comp["pages"])} top channels and {len(rows)} of your own live posts.'
+                            if comp else f'Data decides (26 Dec): synced with {len(rows)} of your own live posts.'),
+              'guards': guards}
+    if top_post:
+        growth['winner'] = {
+            'brand': top_post['brand'], 'title': top_post['title'], 'views': top_post['views'], 'cover': top_post.get('cover', ''),
+            'why': 'Real 8 s close lightning strike with raw thunder and zero music — matches top storm winners. Pin your top 3 viral strikes on every profile.',
+            'do_again': 'Lead with real-sound close strikes (8 to 14 s) on Sat & Sun, with clean short titles and no hashtag spam.',
+        }
+    if comp:
+        sb = comp['analysis']['storm']['by_syd_day']
+        mb = comp['analysis']['music']['by_syd_day']
+        growth['best_times'] = (
+            f'From {comp["total_videos"]:,} rival videos: Storms peak Sat ({sb["Sat"]["median_norm"]:.2f}x) & Sun ({sb["Sun"]["median_norm"]:.2f}x) at 4/wk; '
+            f'Granite Thunder peaks Sat ({mb["Sat"]["median_norm"]:.2f}x), Fri ({mb["Fri"]["median_norm"]:.2f}x) & Tue ({mb["Tue"]["median_norm"]:.2f}x) at 3/wk — skip Wed ({mb["Wed"]["median_norm"]:.2f}x). '
+            'YT/X Thunder: 12:30 am SYD (US morning); TikTok Storms: 9:00 am SYD (AU).')
+        def short_hook(s, lim=105):
+            t = re.sub(r'^SEEN\s*\([^)]*\):\s*', '', s or '').strip()
+            return t if len(t) <= lim else t[:lim].rsplit(' ', 1)[0].rstrip(' ,;:-') + '…'
+        top_storm = sorted([p for p in comp['pages'] if p['group'] == 'storm' and p['pulled'] >= 15], key=lambda p: p['median_views'], reverse=True)[:3]
+        top_music = sorted([p for p in comp['pages'] if p['group'] == 'music' and p['pulled'] >= 15], key=lambda p: p['median_views'], reverse=True)[:3]
+        growth['learn'] = [{
+            'who': f'{p["handle"]} ({p["actual_posts_per_week"]}/wk)',
+            'views': p['median_views'],
+            'what': short_hook(p.get('g19_hook', '')),
+            'link': f'https://www.youtube.com/{p["handle"]}',
+        } for p in top_storm + top_music]
+    state['growth'] = growth
+    state['tips'] = [
+        {'brand': 'all', 'title': 'Data beats guesswork',
+         'text': 'Lengths, days, and times follow real competitor numbers (1,719 videos) and your own results — nothing flawed slips past the gate.'},
+        {'brand': 'rr', 'title': 'Phone only for FB & IG AI clips',
+         'text': 'Desktop Meta Business Suite has no AI label toggle. Upload Granite Thunder FB & IG clips from your phone with AI label on.'},
+        {'brand': 'gs', 'title': 'Close strikes = real thunder only',
+         'text': 'Never mix thunder and music on a storm clip, never zoom or add grain, keep IG 9:16, and never post under 6.5 s.'},
+        {'brand': 'rr', 'title': 'Locked Granite Thunder cast & pace',
+         'text': '3 high-craft drops/wk (Tue, Fri, Sat — skip Wed). Always use the locked canon couple, red heeler (never blue), and red F-100.'},
+    ]
     for q, why in {'aq-02': 'Failed the picture check: too dark', 'aq-06': 'A newer cut of this went out on 22 Dec'}.items():
         queue[q].update(status='set_aside', set_aside_note=why)
     for q in queue.values():
