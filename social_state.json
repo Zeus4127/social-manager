@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
-  "updated_at": "2026-12-27T01:18:00+11:00",
-  "updated_by": "Antigravity \u2014 8 clean unbroken v2 Storms clips (2 real thunder + 6 Granite Thunder music) replacing flashing cuts",
+  "updated_at": "2026-12-27 01:54 AEDT",
+  "updated_by": "Antigravity — 8 clean unbroken v2 Storms clips (2 real thunder + 6 Granite Thunder music) replacing flashing cuts",
   "brands": [
     {
       "id": "gs",
@@ -62,68 +62,6 @@
   "do_this_now": [],
   "approve_queue": [
     {
-      "id": "aq-gs_v2_01_rolling_storm_wall_thunder",
-      "clip_id": "gs_v2_01_rolling_storm_wall_thunder",
-      "brand": "gs",
-      "title": "Brooding Storm Wall & Real Thunder",
-      "cover": "media/sm_gs_v2_01_rolling_storm_wall_thunder.jpg",
-      "video_url": "media/sm_gs_v2_01_rolling_storm_wall_thunder.mp4",
-      "seconds": 12.0,
-      "platforms": [
-        "facebook",
-        "instagram",
-        "tiktok",
-        "youtube",
-        "x"
-      ],
-      "slot": "",
-      "caption": "Watch this brooding storm wall roll over the Granite Belt, QLD with a real close thunder crack. 100% real footage, No AI. Turn sound up for the raw boom. #GraniteBelt #Thunderstorm #QueenslandWeather",
-      "ai": false,
-      "gate_pass": true,
-      "sound": {
-        "mode": "real_sound_only"
-      },
-      "checks": {
-        "resolution": "HD 1080 x 1920",
-        "stability": "Single unbroken real-time shot (0 jump cuts)",
-        "audio": "Real thunder boom verified (<180Hz)",
-        "double_up": "Verified never posted",
-        "qa": "pass"
-      },
-      "status": "waiting"
-    },
-    {
-      "id": "aq-gs_v2_02_deep_shelf_rolling_thunder",
-      "clip_id": "gs_v2_02_deep_shelf_rolling_thunder",
-      "brand": "gs",
-      "title": "Dark Storm Shelf & Deep Thunder",
-      "cover": "media/sm_gs_v2_02_deep_shelf_rolling_thunder.jpg",
-      "video_url": "media/sm_gs_v2_02_deep_shelf_rolling_thunder.mp4",
-      "seconds": 12.1,
-      "platforms": [
-        "facebook",
-        "instagram",
-        "tiktok",
-        "youtube",
-        "x"
-      ],
-      "slot": "",
-      "caption": "Deep rolling thunder echoing across the Granite Belt, QLD hills as a dark storm deck moves in. 100% real footage, No AI. Real raw thunder, zero edits. #GraniteBelt #RealThunder #StormClouds",
-      "ai": false,
-      "gate_pass": true,
-      "sound": {
-        "mode": "real_sound_only"
-      },
-      "checks": {
-        "resolution": "HD 1080 x 1920",
-        "stability": "Single unbroken real-time shot (0 jump cuts)",
-        "audio": "Real thunder boom verified (<180Hz)",
-        "double_up": "Verified never posted",
-        "qa": "pass"
-      },
-      "status": "waiting"
-    },
-    {
       "id": "aq-gs_v2_03_pink_sunset_bolt_music",
       "clip_id": "gs_v2_03_pink_sunset_bolt_music",
       "brand": "gs",
@@ -172,7 +110,7 @@
         "x"
       ],
       "slot": "",
-      "caption": "Dark indigo storm shelf splitting open with twin horizon lightning strikes over the Granite Belt, QLD \u2014 single unbroken real-time shot. 100% real footage (No AI video). Track: Bottles in the Dust by Granite Thunder. #GraniteBelt #Lightning #AustralianSkies",
+      "caption": "Dark indigo storm shelf splitting open with twin horizon lightning strikes over the Granite Belt, QLD — single unbroken real-time shot. 100% real footage (No AI video). Track: Bottles in the Dust by Granite Thunder. #GraniteBelt #Lightning #AustralianSkies",
       "ai": false,
       "gate_pass": true,
       "sound": {
@@ -184,39 +122,6 @@
         "resolution": "HD 1080 x 1920",
         "stability": "Single unbroken real-time shot (0 jump cuts)",
         "audio": "Granite Thunder track: Bottles in the Dust from 0:29",
-        "double_up": "Verified never posted",
-        "qa": "pass"
-      },
-      "status": "waiting"
-    },
-    {
-      "id": "aq-gs_v2_05_twilight_cloud_burst_music",
-      "clip_id": "gs_v2_05_twilight_cloud_burst_music",
-      "brand": "gs",
-      "title": "Twilight Supercell Cloud Lightning Burst",
-      "cover": "media/sm_gs_v2_05_twilight_cloud_burst_music.jpg",
-      "video_url": "media/sm_gs_v2_05_twilight_cloud_burst_music.mp4",
-      "seconds": 11.0,
-      "platforms": [
-        "facebook",
-        "instagram",
-        "tiktok",
-        "youtube",
-        "x"
-      ],
-      "slot": "",
-      "caption": "Moody violet twilight storm deck exploding with light across the Granite Belt, QLD ridge in one continuous shot. 100% real footage (No AI video). Track: No Man's Leash by Granite Thunder. #GraniteBelt #StormChasing #QueenslandWeather",
-      "ai": false,
-      "gate_pass": true,
-      "sound": {
-        "mode": "music_only",
-        "song": "No Man's Leash",
-        "start_s": 148.0
-      },
-      "checks": {
-        "resolution": "HD 1080 x 1920",
-        "stability": "Single unbroken real-time shot (0 jump cuts)",
-        "audio": "Granite Thunder track: No Man's Leash from 2:28",
         "double_up": "Verified never posted",
         "qa": "pass"
       },
@@ -238,7 +143,7 @@
         "x"
       ],
       "slot": "",
-      "caption": "Pink dusk rain shafts glowing under a heavy Granite Belt, QLD storm deck as distant lightning fires across the ridge \u2014 one smooth unbroken shot. 100% real footage (No AI video). Track: Salt on the Collar by Granite Thunder. #GraniteBelt #SunsetStorm #QueenslandSkies",
+      "caption": "Pink dusk rain shafts glowing under a heavy Granite Belt, QLD storm deck as distant lightning fires across the ridge — one smooth unbroken shot. 100% real footage (No AI video). Track: Salt on the Collar by Granite Thunder. #GraniteBelt #SunsetStorm #QueenslandSkies",
       "ai": false,
       "gate_pass": true,
       "sound": {
@@ -289,43 +194,10 @@
       "status": "waiting"
     },
     {
-      "id": "aq-gs_v2_08_twin_twilight_strikes_music",
-      "clip_id": "gs_v2_08_twin_twilight_strikes_music",
-      "brand": "gs",
-      "title": "Twin Twilight Storm Deck Strikes",
-      "cover": "media/sm_gs_v2_08_twin_twilight_strikes_music.jpg",
-      "video_url": "media/sm_gs_v2_08_twin_twilight_strikes_music.mp4",
-      "seconds": 11.5,
-      "platforms": [
-        "facebook",
-        "instagram",
-        "tiktok",
-        "youtube",
-        "x"
-      ],
-      "slot": "",
-      "caption": "Twin twilight lightning flashes lighting up a heavy storm deck over the Granite Belt, QLD treeline \u2014 100% real footage (No AI video), single real-time shot. Track: The Outlaw King by Granite Thunder. #GraniteBelt #Lightning #QueenslandWeather",
-      "ai": false,
-      "gate_pass": true,
-      "sound": {
-        "mode": "music_only",
-        "song": "The Outlaw King",
-        "start_s": 183.0
-      },
-      "checks": {
-        "resolution": "HD 1080 x 1920",
-        "stability": "Single unbroken real-time shot (0 jump cuts)",
-        "audio": "Granite Thunder track: The Outlaw King from 3:03",
-        "double_up": "Verified never posted",
-        "qa": "pass"
-      },
-      "status": "waiting"
-    },
-    {
       "id": "aq-g15_t2_buildingtowers",
       "clip_id": "gs-g15_t2_buildingtowers",
       "brand": "gs",
-      "title": "Building Towers \u2014 Clean 7-Second Cut",
+      "title": "Building Towers — Clean 7-Second Cut",
       "cover": "media/sm_g15_t2_buildingtowers.jpg",
       "video_url": "media/sm_g15_t2_buildingtowers.mp4",
       "seconds": 7.1,
@@ -337,7 +209,7 @@
         "x"
       ],
       "slot": "",
-      "caption": "Towers building fast over the Granite Belt, QLD before the storm rolled in. 100% real footage \u2014 no AI. #GraniteBelt #StormWatching #QueenslandWeather",
+      "caption": "Towers building fast over the Granite Belt, QLD before the storm rolled in. 100% real footage — no AI. #GraniteBelt #StormWatching #QueenslandWeather",
       "ai": false,
       "gate_pass": true,
       "sound": {
@@ -368,7 +240,7 @@
         "x"
       ],
       "slot": "",
-      "caption": "Heavy evening storm clouds rolling across the Granite Belt, QLD before sunset. 100% real footage \u2014 no AI. #GraniteBelt #QueenslandWeather #StormClouds",
+      "caption": "Heavy evening storm clouds rolling across the Granite Belt, QLD before sunset. 100% real footage — no AI. #GraniteBelt #QueenslandWeather #StormClouds",
       "ai": false,
       "gate_pass": true,
       "sound": {
@@ -399,7 +271,7 @@
         "x"
       ],
       "slot": "",
-      "caption": "Light punching right through a dark storm deck over the Granite Belt, QLD. 100% real footage \u2014 no AI. #GraniteBelt #Cloudscape #AustralianSkies",
+      "caption": "Light punching right through a dark storm deck over the Granite Belt, QLD. 100% real footage — no AI. #GraniteBelt #Cloudscape #AustralianSkies",
       "ai": false,
       "gate_pass": true,
       "sound": {
@@ -430,7 +302,7 @@
         "x"
       ],
       "slot": "",
-      "caption": "That crisp moment the storm cleared into a golden late-afternoon sky on the Granite Belt, QLD. 100% real footage \u2014 no AI. #GraniteBelt #GoldenHour #QueenslandSkies",
+      "caption": "That crisp moment the storm cleared into a golden late-afternoon sky on the Granite Belt, QLD. 100% real footage — no AI. #GraniteBelt #GoldenHour #QueenslandSkies",
       "ai": false,
       "gate_pass": true,
       "sound": {
@@ -461,7 +333,7 @@
         "x"
       ],
       "slot": "",
-      "caption": "Sunset gold lighting up the storm clouds across the Granite Belt, QLD. 100% real footage \u2014 no AI. #GraniteBelt #SunsetSky #QueenslandWeather",
+      "caption": "Sunset gold lighting up the storm clouds across the Granite Belt, QLD. 100% real footage — no AI. #GraniteBelt #SunsetSky #QueenslandWeather",
       "ai": false,
       "gate_pass": true,
       "sound": {
@@ -492,7 +364,7 @@
         "x"
       ],
       "slot": "",
-      "caption": "32 minutes of a Granite Belt, QLD sunset sped up into 10 seconds \u2014 watch the gold turn fiery pink. 100% real footage \u2014 no AI. #GraniteBelt #Timelapse #SunsetClouds",
+      "caption": "32 minutes of a Granite Belt, QLD sunset sped up into 10 seconds — watch the gold turn fiery pink. 100% real footage — no AI. #GraniteBelt #Timelapse #SunsetClouds",
       "ai": false,
       "gate_pass": true,
       "sound": {
@@ -511,7 +383,7 @@
       "id": "aq-gt_album1_the_outlaw_king_full_album",
       "clip_id": "gt_album1_the_outlaw_king_full_album_1080p",
       "brand": "gt",
-      "title": "THE OUTLAW KING \u2014 Full Album 1 Visualizer (38:56, 10 Tracks)",
+      "title": "THE OUTLAW KING — Full Album 1 Visualizer (38:56, 10 Tracks)",
       "cover": "media/sm_gt_album1_the_outlaw_king_preview.jpg",
       "video_url": "media/sm_gt_album1_the_outlaw_king_preview.mp4",
       "seconds": 2335.9,
@@ -538,7 +410,7 @@
       "id": "aq-gt_full_lyric_glass_in_the_gravel",
       "clip_id": "gt_full_lyric_glass_in_the_gravel_1080p",
       "brand": "gt",
-      "title": "Glass in the Gravel \u2014 Official Full Lyric Video (4:07)",
+      "title": "Glass in the Gravel — Official Full Lyric Video (4:07)",
       "cover": "media/sm_gt_full_lyric_glass_in_the_gravel_preview.jpg",
       "video_url": "media/sm_gt_full_lyric_glass_in_the_gravel_preview.mp4",
       "seconds": 247.5,
@@ -546,7 +418,7 @@
         "youtube"
       ],
       "slot": "",
-      "caption": "Listen on Spotify & Apple Music: https://distrokid.com/hyperfollow/redgumrevival/still-standing | Glass in the Gravel \u2014 Granite Thunder (Official Lyric Video). Ever had to hold the line quietly while everybody else walked out when the storm hit? Honest AI Disclosure: Lyrics written & directed by hand; music and visuals built with AI. #GraniteThunder #GlassInTheGravel #DarkOutlawCountry",
+      "caption": "Listen on Spotify & Apple Music: https://distrokid.com/hyperfollow/redgumrevival/still-standing | Glass in the Gravel — Granite Thunder (Official Lyric Video). Ever had to hold the line quietly while everybody else walked out when the storm hit? Honest AI Disclosure: Lyrics written & directed by hand; music and visuals built with AI. #GraniteThunder #GlassInTheGravel #DarkOutlawCountry",
       "ai": true,
       "gate_pass": true,
       "sound": {
@@ -731,7 +603,7 @@
       "platforms": [
         "youtube"
       ],
-      "title": "Granite Belt Storm Clouds to Fiery Pink Sunset \u2014 Wide 1080p",
+      "title": "Granite Belt Storm Clouds to Fiery Pink Sunset — Wide 1080p",
       "status": "booked"
     },
     {
@@ -4634,13 +4506,13 @@
       "when_kind": "booked",
       "sound": "Music made with AI",
       "ai": true,
-      "status_note": "YouTube \u00b7 Mon 4 Jan, 1 pm"
+      "status_note": "YouTube · Mon 4 Jan, 1 pm"
     },
     {
       "id": "w_gt08",
       "status": "booked",
-      "caption": "Real storm, AI-made song.\n\nReal footage, Granite Belt, QLD. Music made with AI.\n#outlawcountry #countrymusic #granitethunder\n\nGranite Thunder \u2014 link in bio",
-      "status_note": "YouTube \u00b7 went out Wed 11 am\nX \u00b7 Thu 9 am",
+      "caption": "Real storm, AI-made song.\n\nReal footage, Granite Belt, QLD. Music made with AI.\n#outlawcountry #countrymusic #granitethunder\n\nGranite Thunder — link in bio",
+      "status_note": "YouTube · went out Wed 11 am\nX · Thu 9 am",
       "platforms": [
         "youtube",
         "x"
@@ -4652,7 +4524,7 @@
       "id": "w_t1",
       "status": "booked",
       "caption": "Watch a whole sky clear in 12 seconds.\n\nReal footage, Granite Belt, QLD. Music made with AI, by Granite Thunder.\n\n#granitebelt #stormchasing #queensland",
-      "status_note": "X \u00b7 Thu 12 pm\nYouTube \u00b7 Thu 10:45 pm\nTikTok \u00b7 Sat 12 pm",
+      "status_note": "X · Thu 12 pm\nYouTube · Thu 10:45 pm\nTikTok · Sat 12 pm",
       "platforms": [
         "x",
         "youtube",
@@ -4665,7 +4537,7 @@
       "id": "w_t2",
       "status": "booked",
       "caption": "Watch these towers go up.\n\nReal footage, Granite Belt, QLD. Music made with AI, by Granite Thunder.\n\n#granitebelt #stormchasing #queensland",
-      "status_note": "TikTok \u00b7 Mon 11:30 am\nX \u00b7 Mon 12 pm\nYouTube \u00b7 Mon 12:30 pm",
+      "status_note": "TikTok · Mon 11:30 am\nX · Mon 12 pm\nYouTube · Mon 12:30 pm",
       "platforms": [
         "tiktok",
         "x",
@@ -4678,7 +4550,7 @@
       "id": "w_t3",
       "status": "booked",
       "caption": "Storm clouds stacking over the hills.\n\nReal footage, Granite Belt, QLD. Music made with AI, by Granite Thunder.\n\n#granitebelt #stormchasing #queensland",
-      "status_note": "TikTok \u00b7 Thu 10:45 pm\nYouTube \u00b7 Sat 1 pm\nX \u00b7 Sat 10:30 pm",
+      "status_note": "TikTok · Thu 10:45 pm\nYouTube · Sat 1 pm\nX · Sat 10:30 pm",
       "platforms": [
         "tiktok",
         "youtube",
