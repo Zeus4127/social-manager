@@ -59,7 +59,16 @@
   "youtube": 3,
   "x": 7
  },
- "do_this_now": [],
+ "do_this_now": [
+  {
+   "id": "auto-move-w_flash-tiktok",
+   "brand": "gs",
+   "priority": "high",
+   "minutes": 2,
+   "title": "Move Flash to bang on TikTok",
+   "why": "It is still booked for Sunday 27 Dec, 7:30 pm, inside your no-post time. You picked Wednesday 30 Dec, 10:30 am. It can only be moved in TikTok, signed in."
+  }
+ ],
  "approve_queue": [
   {
    "id": "GT_PORCH_LIGHT_KLING_12S",
@@ -68,7 +77,7 @@
    "title": "The Porch Light's Still On, Misty Farmhouse Short",
    "cover": "media/q_gt_porch_light_kling_12s.jpg",
    "video_url": "media/q_gt_porch_light_kling_12s.mp4",
-   "seconds": 12,
+   "seconds": 10,
    "width": 1080,
    "height": 1920,
    "platforms": [
@@ -85,7 +94,7 @@
    "gate_pass": true,
    "sound": {
     "mode": "real_sound_only",
-    "label": "the song The Porch Lights Still On"
+    "label": "the song The Porch Light's Still On"
    },
    "checks": {
     "double_up": "Not posted before"
@@ -310,7 +319,7 @@
    "title": "Granite Belt Christmas Eve Sunset, Full Wide 1080p",
    "cover": "media/q_g11_yt.jpg",
    "video_url": "media/q_g11_yt.mp4",
-   "seconds": 140,
+   "seconds": 138,
    "width": 1920,
    "height": 1080,
    "platforms": [
@@ -411,7 +420,8 @@
     "double_up": "Not in the posted log",
     "qa": "pass"
    },
-   "status": "waiting"
+   "status": "waiting",
+   "hold_note": "No pass on record yet, so it is not ready to post."
   },
   {
    "id": "aq-04",
@@ -435,7 +445,8 @@
     "audio": "Granite Thunder music",
     "double_up": "Not in the posted log"
    },
-   "status": "waiting"
+   "status": "waiting",
+   "hold_note": "No pass on record yet, so it is not ready to post."
   },
   {
    "id": "aq-05",
@@ -459,7 +470,8 @@
     "audio": "Granite Thunder music",
     "double_up": "Not in the posted log"
    },
-   "status": "waiting"
+   "status": "waiting",
+   "hold_note": "No pass on record yet, so it is not ready to post."
   },
   {
    "id": "aq-06",
@@ -529,7 +541,8 @@
     "double_up": "Not in the posted log"
    },
    "clip_id": "gt-outlawking-heelerf100",
-   "status": "waiting"
+   "status": "waiting",
+   "hold_note": "No pass on record yet, so it is not ready to post."
   }
  ],
  "schedule": [
@@ -727,6 +740,19 @@
    ]
   },
   {
+   "date": "2026-12-14",
+   "time": "21:10",
+   "brand": "gs",
+   "title": "Puppy lightning",
+   "platforms": [
+    "youtube"
+   ],
+   "views": 1344,
+   "views_on": [
+    "youtube"
+   ]
+  },
+  {
    "date": "2026-12-15",
    "brand": "gs",
    "platforms": [
@@ -796,6 +822,21 @@
    ]
   },
   {
+   "date": "2026-12-18",
+   "time": "02:00",
+   "brand": "gs",
+   "title": "Puppy lightning",
+   "platforms": [
+    "tiktok",
+    "x"
+   ],
+   "views": 1160,
+   "views_on": [
+    "tiktok",
+    "x"
+   ]
+  },
+  {
    "date": "2026-12-19",
    "brand": "gs",
    "platforms": [
@@ -854,6 +895,34 @@
    ],
    "title": "Puppy lightning + Still Standing",
    "file": "Redgum_Launch_03_PuppyLightning_StillStanding_RealFootage.mp4"
+  },
+  {
+   "date": "2026-12-19",
+   "time": "00:17",
+   "brand": "gs",
+   "title": "Giant loop bolt, slow-mo thunder",
+   "platforms": [
+    "tiktok"
+   ],
+   "views": 1617,
+   "views_on": [
+    "tiktok"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "time": "02:00",
+   "brand": "gs",
+   "title": "Post, name not recorded",
+   "platforms": [
+    "tiktok",
+    "x"
+   ],
+   "views": 310,
+   "views_on": [
+    "tiktok",
+    "x"
+   ]
   },
   {
    "date": "2026-12-20",
@@ -918,6 +987,49 @@
    ]
   },
   {
+   "date": "2026-12-21",
+   "time": "07:30",
+   "brand": "rr",
+   "title": "Post, name not recorded",
+   "platforms": [
+    "facebook",
+    "x"
+   ],
+   "views": 69,
+   "views_on": [
+    "facebook",
+    "x"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "time": "12:31",
+   "brand": "gs",
+   "title": "Post, name not recorded",
+   "platforms": [
+    "facebook",
+    "instagram"
+   ],
+   "views": 766,
+   "views_on": [
+    "facebook",
+    "instagram"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "time": "22:12",
+   "brand": "gs",
+   "title": "4K storm build + The Outlaw King",
+   "platforms": [
+    "youtube"
+   ],
+   "views": 389,
+   "views_on": [
+    "youtube"
+   ]
+  },
+  {
    "date": "2026-12-22",
    "brand": "gs",
    "platforms": [
@@ -974,6 +1086,19 @@
    "views": 803,
    "views_on": [
     "youtube"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "time": "12:30",
+   "brand": "gs",
+   "title": "Post, name not recorded",
+   "platforms": [
+    "x"
+   ],
+   "views": 85,
+   "views_on": [
+    "x"
    ]
   },
   {
@@ -1851,7 +1976,7 @@
    "id": "w_b08",
    "code": "B08",
    "brand": "gs",
-   "title": "Storm wall building",
+   "title": "18 Dec storm cell 4 timelapse",
    "short": "Storm wall",
    "video_url": "media/w_b08.mp4",
    "cover": "media/w_b08.jpg",

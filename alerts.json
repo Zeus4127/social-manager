@@ -1,41 +1,18 @@
 {
- "id": "b864eec0dd68",
+ "id": "548ac94f5ada",
  "title": "Social Manager",
- "short": "9 clips waiting for your OK",
- "text": "9 clips waiting for your OK.\n• The Porch Light's Still On, Misty Farmhouse Short\n• Building Towers, Clean 7-Second Cut\n• Rolling Storm Clouds Over the Granite Belt\n• Sunbeams Breaking Through Dark Storm Clouds\n• Blazing Golden Hour on the Horizon\n(5 more clips still being checked)\nOpen the app to swipe.",
- "at": "2026-12-26T09:48:10Z",
- "made_at": "2026-12-26T09:48:10Z",
+ "short": "9 clips waiting for your OK and 1 top job",
+ "text": "9 clips waiting for your OK and 1 top job.\n• The Porch Light's Still On, Misty Farmhouse Short\n• Building Towers, Clean 7-Second Cut\n• Rolling Storm Clouds Over the Granite Belt\n• Sunbeams Breaking Through Dark Storm Clouds\n• Blazing Golden Hour on the Horizon\n• Job: Move Flash to bang on TikTok\n(5 more clips still being checked)\nOpen the app to swipe.",
+ "at": "2026-12-26T10:12:19Z",
+ "made_at": "2026-12-26T10:12:19Z",
  "history": [
   {
-   "id": "v34-updated-20261221",
-   "title": "Social Manager updated",
-   "short": "New: the 30-day plan, your songs and the faces test.",
-   "text": "Social Manager has been updated. Calendar shows the plan for the next 30 days, Library lists every song, and Growth has the faces or no faces test.",
-   "at": "2026-12-21T22:00:00+10:00",
+   "id": "b864eec0dd68",
+   "title": "Social Manager",
+   "short": "9 clips waiting for your OK",
+   "text": "9 clips waiting for your OK.\n• The Porch Light's Still On, Misty Farmhouse Short\n• Building Towers, Clean 7-Second Cut\n• Rolling Storm Clouds Over the Granite Belt\n• Sunbeams Breaking Through Dark Storm Clouds\n• Blazing Golden Hour on the Horizon\n(5 more clips still being checked)\nOpen the app to swipe.",
+   "at": "2026-12-26T09:48:10Z",
    "quiet": true
-  },
-  {
-   "id": "v34-plan-20261221",
-   "title": "30-day posting plan added",
-   "short": "See it in Calendar. Nothing is booked until you approve it.",
-   "text": "The posting plan for the next 30 days is in Calendar. A post is only booked after its clip passes the checks and you approve it.",
-   "at": "2026-12-21T21:00:00+10:00",
-   "quiet": true
-  },
-  {
-   "id": "v34-outlaw-songs-20261221",
-   "title": "All 10 outlaw songs passed the checks",
-   "short": "Scores 86 to 88 out of 100. They are ready for Suno.",
-   "text": "All ten songs on the outlaw album passed the song checks with scores from 86 to 88. See them in Library.",
-   "at": "2026-12-21T20:00:00+10:00",
-   "quiet": true
-  },
-  {
-   "id": "welcome-1",
-   "title": "Social Manager is live",
-   "short": "Your app now updates by itself.",
-   "text": "Your Social Manager website is live. New clips to approve will show up here.",
-   "at": "2026-12-20T13:45:00+11:00"
   }
  ]
 }

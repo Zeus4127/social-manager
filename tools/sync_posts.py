@@ -39,7 +39,15 @@ TELL = {
     'G15_T2_BuildingTowers': "Same clip as Monday's YouTube post, without the grey ending. Approve it to swap it in.",
     'G12_03': 'One big flash, then a dark screen while the thunder rolls.',
 }
+# New times Ryan picked for posts that still have to be moved by hand.
+MOVE = {('w_flash', 'tiktok', '2026-12-27'): 'Wednesday 30 Dec, 10:30 am'}
+PNAME = {'tiktok': 'TikTok', 'youtube': 'YouTube', 'facebook': 'Facebook', 'instagram': 'Instagram', 'x': 'X'}
 HOLD = {'G11_03': 'The title and caption say golden sunburst over a ridge, but the clip shows blue sky and palms.'}
+
+# Titles for clips in SKIP whose older posts still belong in the log.
+LOGGED = {'VIRAL_GIANT_LOOP': 'Giant loop bolt, slow-mo thunder', 'GS_4K_STORMBUILD_14DEC_OUTLAWKING_7S': '4K storm build + The Outlaw King',
+          'GS_PINKRAINCURTAIN_MUSICONLY_15S': 'Pink Rain Curtain'}
+plain = lambda t: re.sub(r'[^a-z0-9]', '', t.lower())
 
 
 def sydney(t):
@@ -112,6 +120,12 @@ def main():
     booked, log = [], state['posted']
     for m in master['clips']:
         waiting = 'Waiting in Social Manager' in m.get('approved_note', '')
+        if not waiting and m['id'] in queue:  # it waited for Ryan before; the record has moved on since
+            q = queue[m['id']]
+            KNOWN[m['id']] = (q['clip_id'], q['title'])
+            q['status'] = 'approved' if m['ryan_approved'] else q['status'] if q['status'] in ('binned', 'approved') else 'set_aside'
+            clips.setdefault(q['clip_id'], {'id': q['clip_id'], 'code': None, 'brand': q['brand'], 'title': q['title'], 'video_url': q['video_url'],
+                                            'cover': q['cover'], 'seconds': q['seconds']})
         if not waiting and m['id'] not in KNOWN:
             if SKIP.match(m['id']):
                 continue
@@ -127,6 +141,7 @@ def main():
                 p for p, r in times['platforms'].items() if r['storms' if brand == 'gs' else 'thunder']['min'] <= sec]
             snd = n.get('sound', '').lower()
             song = re.sub(r'^\d+_|\.\w+$', '', m.get('song') or '').replace('_', ' ')
+            song = next((x['title'] for x in state['songs'] if plain(x['title']) == plain(song)), song)
             hold = HOLD.get(m['id'], '') or ('The record does not say what sound this AI clip has.' if m['has_ai'] and not song else '')
             label = f'the song {song}' if song else 'not recorded' if m['has_ai'] else 'no sound yet, this one is a silent timelapse' if 'silent' in snd else \
                 'real thunder, no music' if 'thunder' in snd else 'real sound from the day, no music'
@@ -138,13 +153,13 @@ def main():
                 'sound': {'mode': 'real_sound_only', 'label': label},
                 'checks': {} if m['id'] == 'G15_T2_BuildingTowers' else {'double_up': 'Not posted before'},
                 'status': 'waiting' if not r else 'approved' if r['approved'] else 'binned'}
-            if r and not r['approved'] and cid not in state['binned_clip_ids']:
-                state['binned_clip_ids'].append(cid)
+            state['binned_clip_ids'] = [x for x in state['binned_clip_ids'] if x != cid] + ([cid] if r and not r['approved'] else [])
             continue
         cid, title = KNOWN[m['id']]
         if cid not in clips or not (ROOT / clips[cid]['cover']).exists():
             v, c = media(cid, m['file'], None, wide, a.make_media)
             clips[cid] = {'id': cid, 'code': None, 'brand': brand, 'title': title, 'video_url': v, 'cover': c, 'seconds': round(sec)}
+        clips[cid]['title'] = title
         for p, text in m['platforms'].items():
             t, plat = when(text), FULL[p]
             if not t:
@@ -158,8 +173,27 @@ def main():
             if t <= now and seen:
                 if not any(x['title'] == title and plat in x['platforms'] for x in log):
                     log.append({**{k: row[k] for k in ('date', 'time', 'brand', 'title')}, 'platforms': [plat], 'cover': clips[cid]['cover']})
-            elif t > now - timedelta(days=2):
+            elif t > now - timedelta(days=7):
                 booked.append(row)
+                if t <= now:
+                    print(f'NOT CONFIRMED: {title} on {plat}, {t:%d %b %H:%M}. No sign of it in the views file.')
+            else:
+                print(f'DROPPED after 7 days with no proof it went out: {title} on {plat}, {t:%d %b %H:%M}')
+
+    # real posts the log never had: account, app and day with a counted clip but nothing logged
+    logged = {(x['brand'], p, x['date']) for x in log for p in x['platforms']}
+    for r in sorted(rows, key=lambda r: r['posted_time_syd']):
+        b, (date, clock) = BRAND[r['brand']], r['posted_time_syd'].split()
+        if (b, r['platform'], date) in logged or not r['seconds'] and r['platform'] != 'x' or r['seconds'].isdigit() and int(r['seconds']) <= 2:
+            continue
+        code = next(x for x in reversed(re.split(r'[/?&=]', r['link'])) if x)
+        name = next((LOGGED.get(m['id']) or KNOWN.get(m['id'], (0, None))[1] for m in master['clips'] if any(code in t for t in m['platforms'].values())), None)
+        name = name or 'Post, name not recorded'
+        same = next((x for x in log if (x['brand'], x['date'], x.get('time'), x['title']) == (b, date, clock, name)), None)
+        if same:
+            same['platforms'].append(r['platform'])
+        else:
+            log.append({'date': date, 'time': clock, 'brand': b, 'title': name, 'platforms': [r['platform']]})
 
     # view counts: only where one logged post and one counted post share the account, app and day
     group = lambda f, xs: (lambda d: [d[f(x)].append(x) for x in xs] and d or d)(defaultdict(list))
@@ -221,6 +255,20 @@ def main():
     state['cadence_by_brand'] = {b: {p: len(d.split()) for p, d in x.items()} for b, x in days.items()}
     for q, why in {'aq-02': 'Failed the picture check: too dark', 'aq-06': 'A newer cut of this went out on 22 Dec'}.items():
         queue[q].update(status='set_aside', set_aside_note=why)
+    for q in queue.values():
+        if q['status'] == 'waiting' and q.get('gate_pass') is not True and not q.get('hold_note'):
+            q['hold_note'] = 'No pass on record yet, so it is not ready to post.'
+    # jobs that only go away when the record shows them done
+    jobs = [j for j in state['do_this_now'] if not j['id'].startswith('auto-')]
+    for r in booked:
+        if times['never_between'][0] <= r['time'] < times['never_between'][1] and f'{r["date"]}T{r["time"]}' > f'{now:%Y-%m-%dT%H:%M}':
+            d = datetime.fromisoformat(r['date'])
+            pick = MOVE.get((r['clip_id'], r['platform'], r['date']))
+            jobs.append({'id': f'auto-move-{r["clip_id"]}-{r["platform"]}', 'brand': r['brand'], 'priority': 'high', 'minutes': 2,
+                         'title': f'Move {r["title"]} on {PNAME[r["platform"]]}',
+                         'why': f'It is still booked for {d:%A} {d.day} {d:%b}, {int(r["time"][:2]) - 12}:{r["time"][3:]} pm, inside your no-post time. '
+                                + (f'You picked {pick}. ' if pick else '') + f'It can only be moved in {PNAME[r["platform"]]}, signed in.'})
+    state['do_this_now'] = jobs
     note = {'w_l01': 'Same strike as Flash to bang, do not post', 'w_b07': 'Same footage as the cloud timelapse, do not post'}
     up = {r['clip_id'] for r in booked}
     for c in clips.values():

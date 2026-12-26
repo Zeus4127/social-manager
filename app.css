@@ -652,3 +652,9 @@ dialog#player{border:0;margin:0;max-width:none;max-height:none;width:100%;height
 .tmr{align-items:flex-start}.tmr .grow>div+div{margin-top:4px}
 
 .day .li .tm{min-width:64px;padding-right:6px;white-space:nowrap}
+
+/* v3.8: tablet uses its width; on the phone the approve buttons sit on the first screen */
+.gl .gbin{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 16px;border:1px solid #cfc6b2;border-radius:12px;background:#fff;color:#8f2f22;font-style:normal;font-weight:600}
+@media(min-width:720px) and (max-width:999px){main{max-width:940px}}
+@media(max-width:699px){body:has(.hero.desk.hasdeck) #banner{display:none}.hero.desk.hasdeck{display:flex;flex-direction:column}.hero.desk.hasdeck>.nums{order:3}.hero.desk.hasdeck>.rest{order:4}.hero.desk.hasdeck .say{display:none}
+ .hero.desk.hasdeck .deckbig .stack,.hero.desk.hasdeck .deckbig .cd{height:clamp(250px,calc(100svh - 520px),440px)!important}}
