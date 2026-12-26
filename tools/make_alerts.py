@@ -26,7 +26,7 @@ def passed(a):
 s = json.load(open('social_state.json', encoding='utf-8'))
 binned = set(s.get('binned_clip_ids') or [])
 live = [a for a in s.get('approve_queue', [])
-        if a.get('status') not in ('posted', 'approved', 'binned') and a.get('clip_id') not in binned]
+        if a.get('status') not in ('posted', 'approved', 'binned', 'set_aside') and a.get('clip_id') not in binned]
 ready = [a for a in live if passed(a)]
 checking = len(live) - len(ready)
 jobs = [t for t in s.get('do_this_now', []) if t.get('status') != 'done' and t.get('priority') == 'high']
@@ -61,6 +61,10 @@ try:
     old = json.load(open('alerts.json', encoding='utf-8'))
 except Exception:
     pass
+past = old.pop('history', [])
+if old.get('id') and old['id'] not in (out['id'], 'clear'):
+    past.insert(0, {**{k: old[k] for k in ('id', 'title', 'short', 'text', 'at') if k in old}, 'quiet': True})
+out['history'] = past[:20]
 if old.get('id') != out['id'] or old.get('text') != out['text']:
     json.dump(out, open('alerts.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('alerts.json updated:', out['short'], '|', out['text'].splitlines()[0])

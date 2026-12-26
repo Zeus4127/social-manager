@@ -1,10 +1,19 @@
 {
- "id": "v34-updated-20261221",
- "title": "Social Manager updated",
- "short": "New: the 30-day plan, your songs and the faces test.",
- "text": "Social Manager has been updated. Calendar shows the plan for the next 30 days, Library lists every song, and Growth has the faces or no faces test.",
- "at": "2026-12-21T22:00:00+10:00",
+ "id": "b864eec0dd68",
+ "title": "Social Manager",
+ "short": "9 clips waiting for your OK",
+ "text": "9 clips waiting for your OK.\n• The Porch Light's Still On, Misty Farmhouse Short\n• Building Towers, Clean 7-Second Cut\n• Rolling Storm Clouds Over the Granite Belt\n• Sunbeams Breaking Through Dark Storm Clouds\n• Blazing Golden Hour on the Horizon\n(5 more clips still being checked)\nOpen the app to swipe.",
+ "at": "2026-12-26T09:48:10Z",
+ "made_at": "2026-12-26T09:48:10Z",
  "history": [
+  {
+   "id": "v34-updated-20261221",
+   "title": "Social Manager updated",
+   "short": "New: the 30-day plan, your songs and the faces test.",
+   "text": "Social Manager has been updated. Calendar shows the plan for the next 30 days, Library lists every song, and Growth has the faces or no faces test.",
+   "at": "2026-12-21T22:00:00+10:00",
+   "quiet": true
+  },
   {
    "id": "v34-plan-20261221",
    "title": "30-day posting plan added",
