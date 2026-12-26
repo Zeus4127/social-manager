@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
-  "updated_at": "2026-12-27 01:54 AEDT",
-  "updated_by": "Antigravity — 8 clean unbroken v2 Storms clips (2 real thunder + 6 Granite Thunder music) replacing flashing cuts",
+  "updated_at": "2026-12-27T02:56:00+11:00",
+  "updated_by": "Bookings and posts from Antigravity's record",
   "brands": [
     {
       "id": "gs",
@@ -189,37 +189,6 @@
         "stability": "Single unbroken real-time shot (0 jump cuts)",
         "audio": "Granite Thunder track: Blood on the Wire from 1:05",
         "double_up": "Verified never posted",
-        "qa": "pass"
-      },
-      "status": "waiting"
-    },
-    {
-      "id": "aq-g15_t2_buildingtowers",
-      "clip_id": "gs-g15_t2_buildingtowers",
-      "brand": "gs",
-      "title": "Building Towers — Clean 7-Second Cut",
-      "cover": "media/sm_g15_t2_buildingtowers.jpg",
-      "video_url": "media/sm_g15_t2_buildingtowers.mp4",
-      "seconds": 7.1,
-      "platforms": [
-        "facebook",
-        "instagram",
-        "tiktok",
-        "youtube",
-        "x"
-      ],
-      "slot": "",
-      "caption": "Towers building fast over the Granite Belt, QLD before the storm rolled in. 100% real footage — no AI. #GraniteBelt #StormWatching #QueenslandWeather",
-      "ai": false,
-      "gate_pass": true,
-      "sound": {
-        "mode": "real_sound_only"
-      },
-      "checks": {
-        "resolution": "HD 1080 x 1920",
-        "stability": "Zero freezes or black frames",
-        "audio": "Real thunder / natural sound",
-        "double_up": "Not in the posted log",
         "qa": "pass"
       },
       "status": "waiting"
@@ -437,142 +406,12 @@
   "schedule": [
     {
       "brand": "rr",
-      "date": "2026-12-23",
-      "time": "09:00",
+      "date": "2026-12-27",
+      "time": "11:30",
       "platforms": [
-        "youtube"
-      ],
-      "title": "The Outlaw King: heeler in the tray",
-      "status": "booked"
-    },
-    {
-      "brand": "rr",
-      "date": "2026-12-24",
-      "time": "09:00",
-      "platforms": [
-        "x"
-      ],
-      "title": "Your real Giant Loop bolt, muted",
-      "status": "booked"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-24",
-      "time": "12:00",
-      "platforms": [
-        "x"
-      ],
-      "title": "Cloud timelapse, boiling towers",
-      "status": "booked"
-    },
-    {
-      "brand": "rr",
-      "date": "2026-12-24",
-      "time": "19:00",
-      "platforms": [
-        "youtube"
+        "tiktok"
       ],
       "title": "No Man's Leash: red F-100",
-      "status": "booked"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-24",
-      "time": "21:30",
-      "platforms": [
-        "youtube"
-      ],
-      "title": "Flash to bang",
-      "status": "booked"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-24",
-      "time": "22:45",
-      "platforms": [
-        "youtube"
-      ],
-      "title": "Cloud timelapse, boiling towers",
-      "status": "booked"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-24",
-      "time": "22:45",
-      "platforms": [
-        "tiktok"
-      ],
-      "title": "14 Dec storm build timelapse",
-      "status": "booked"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-25",
-      "time": "11:30",
-      "platforms": [
-        "youtube"
-      ],
-      "title": "Close violet bolt",
-      "status": "booked"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-25",
-      "time": "11:30",
-      "platforms": [
-        "x"
-      ],
-      "title": "Flash to bang",
-      "status": "booked"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-25",
-      "time": "20:30",
-      "platforms": [
-        "tiktok"
-      ],
-      "title": "Close violet bolt",
-      "status": "booked"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-26",
-      "time": "12:00",
-      "platforms": [
-        "tiktok"
-      ],
-      "title": "Cloud timelapse, boiling towers",
-      "status": "booked"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-26",
-      "time": "13:00",
-      "platforms": [
-        "youtube"
-      ],
-      "title": "14 Dec storm build timelapse",
-      "status": "booked"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-26",
-      "time": "22:30",
-      "platforms": [
-        "x"
-      ],
-      "title": "14 Dec storm build timelapse",
-      "status": "booked"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-26",
-      "time": "23:30",
-      "platforms": [
-        "youtube"
-      ],
-      "title": "Close lightning compilation",
       "status": "booked"
     },
     {
@@ -580,10 +419,19 @@
       "date": "2026-12-27",
       "time": "11:30",
       "platforms": [
-        "facebook",
+        "facebook"
+      ],
+      "title": "Fiery Pink Sunset Afterglow",
+      "status": "booked"
+    },
+    {
+      "brand": "gs",
+      "date": "2026-12-27",
+      "time": "11:30",
+      "platforms": [
         "instagram"
       ],
-      "title": "Fiery Pink Sunset Afterglow (Granite Belt, QLD)",
+      "title": "Fiery Pink Sunset Afterglow",
       "status": "booked"
     },
     {
@@ -603,7 +451,7 @@
       "platforms": [
         "youtube"
       ],
-      "title": "Granite Belt Storm Clouds to Fiery Pink Sunset — Wide 1080p",
+      "title": "Granite Belt Christmas Eve Sunset — Full Wide 1080p",
       "status": "booked"
     },
     {
@@ -1165,14 +1013,6 @@
       "code": "GT-03"
     },
     {
-      "brand": "rr",
-      "date": "2026-12-23",
-      "time": "09:00",
-      "title": "The Outlaw King: heeler in the tray",
-      "status": "booked",
-      "platform": "youtube"
-    },
-    {
       "id": "pl-009",
       "date": "2026-12-23",
       "time": "09:30",
@@ -1265,14 +1105,6 @@
       "code": "GT-01"
     },
     {
-      "brand": "rr",
-      "date": "2026-12-24",
-      "time": "09:00",
-      "title": "Your real Giant Loop bolt, muted",
-      "status": "booked",
-      "platform": "x"
-    },
-    {
       "id": "pl-016",
       "date": "2026-12-24",
       "time": "09:30",
@@ -1351,30 +1183,6 @@
       "code": "GS-01"
     },
     {
-      "brand": "gs",
-      "date": "2026-12-24",
-      "time": "12:00",
-      "title": "Cloud timelapse, boiling towers",
-      "status": "booked",
-      "platform": "x"
-    },
-    {
-      "brand": "rr",
-      "date": "2026-12-24",
-      "time": "19:00",
-      "title": "No Man's Leash: red F-100",
-      "status": "booked",
-      "platform": "youtube"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-24",
-      "time": "21:30",
-      "title": "Flash to bang",
-      "status": "booked",
-      "platform": "youtube"
-    },
-    {
       "id": "pl-022",
       "date": "2026-12-24",
       "time": "21:45",
@@ -1401,54 +1209,6 @@
       "code": "GT-02"
     },
     {
-      "brand": "gs",
-      "date": "2026-12-24",
-      "time": "22:45",
-      "title": "Cloud timelapse, boiling towers",
-      "status": "booked",
-      "platform": "youtube"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-24",
-      "time": "22:45",
-      "title": "14 Dec storm build timelapse",
-      "status": "booked",
-      "platform": "tiktok"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-25",
-      "time": "11:30",
-      "title": "Close violet bolt",
-      "status": "booked",
-      "platform": "youtube"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-25",
-      "time": "11:30",
-      "title": "Flash to bang",
-      "status": "booked",
-      "platform": "x"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-25",
-      "time": "11:30",
-      "title": "Real bolt over the hills (L05)",
-      "status": "booked",
-      "platform": "facebook"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-25",
-      "time": "11:30",
-      "title": "Real bolt over the hills (L05)",
-      "status": "booked",
-      "platform": "instagram"
-    },
-    {
       "id": "pl-024",
       "date": "2026-12-25",
       "time": "12:00",
@@ -1459,14 +1219,6 @@
       "section": "",
       "sound": "none",
       "status": "planned"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-25",
-      "time": "20:30",
-      "title": "Close violet bolt",
-      "status": "booked",
-      "platform": "tiktok"
     },
     {
       "id": "pl-025",
@@ -1560,38 +1312,6 @@
       "code": "GS-03"
     },
     {
-      "brand": "gs",
-      "date": "2026-12-26",
-      "time": "11:30",
-      "title": "Real bolt (L06)",
-      "status": "booked",
-      "platform": "facebook"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-26",
-      "time": "11:30",
-      "title": "Real bolt (L06)",
-      "status": "booked",
-      "platform": "instagram"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-26",
-      "time": "12:00",
-      "title": "Cloud timelapse, boiling towers",
-      "status": "booked",
-      "platform": "tiktok"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-26",
-      "time": "13:00",
-      "title": "14 Dec storm build timelapse",
-      "status": "booked",
-      "platform": "youtube"
-    },
-    {
       "id": "pl-032",
       "date": "2026-12-26",
       "time": "21:30",
@@ -1616,22 +1336,6 @@
       "sound": "music_only",
       "status": "planned",
       "code": "GT-04"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-26",
-      "time": "22:30",
-      "title": "14 Dec storm build timelapse",
-      "status": "booked",
-      "platform": "x"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-26",
-      "time": "23:30",
-      "title": "Close lightning compilation",
-      "status": "booked",
-      "platform": "youtube"
     },
     {
       "id": "pl-034",
@@ -1673,6 +1377,30 @@
       "code": "GT-02"
     },
     {
+      "brand": "rr",
+      "date": "2026-12-27",
+      "time": "11:30",
+      "title": "No Man's Leash: red F-100",
+      "status": "booked",
+      "platform": "tiktok"
+    },
+    {
+      "brand": "gs",
+      "date": "2026-12-27",
+      "time": "11:30",
+      "title": "Fiery Pink Sunset Afterglow",
+      "status": "booked",
+      "platform": "facebook"
+    },
+    {
+      "brand": "gs",
+      "date": "2026-12-27",
+      "time": "11:30",
+      "title": "Fiery Pink Sunset Afterglow",
+      "status": "booked",
+      "platform": "instagram"
+    },
+    {
       "id": "pl-037",
       "date": "2026-12-27",
       "time": "12:00",
@@ -1708,10 +1436,10 @@
     {
       "brand": "gs",
       "date": "2026-12-27",
-      "time": "19:30",
-      "title": "Flash to bang",
+      "time": "12:30",
+      "title": "Granite Belt Christmas Eve Sunset — Full Wide 1080p",
       "status": "booked",
-      "platform": "tiktok"
+      "platform": "youtube"
     },
     {
       "id": "pl-039",
@@ -1978,6 +1706,14 @@
       "code": "GT-04"
     },
     {
+      "brand": "gs",
+      "date": "2026-12-30",
+      "time": "10:30",
+      "title": "Flash to bang",
+      "status": "booked",
+      "platform": "tiktok"
+    },
+    {
       "id": "pl-057",
       "date": "2026-12-30",
       "time": "10:45",
@@ -1989,14 +1725,6 @@
       "sound": "music_only",
       "status": "planned",
       "code": "GS-07"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-30",
-      "time": "11:30",
-      "title": "Real bolt over the hills (L05)",
-      "status": "booked",
-      "platform": "x"
     },
     {
       "id": "pl-058",
@@ -2030,14 +1758,6 @@
       "title": "18 Dec storm cell 1 timelapse",
       "status": "booked",
       "platform": "youtube"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-30",
-      "time": "19:30",
-      "title": "Real bolt over the hills (L05)",
-      "status": "booked",
-      "platform": "tiktok"
     },
     {
       "id": "pl-060",
@@ -2129,14 +1849,6 @@
       "code": "GS-06"
     },
     {
-      "brand": "gs",
-      "date": "2026-12-31",
-      "time": "11:30",
-      "title": "Real bolt (L06)",
-      "status": "booked",
-      "platform": "x"
-    },
-    {
       "id": "pl-067",
       "date": "2026-12-31",
       "time": "12:00",
@@ -2156,14 +1868,6 @@
       "title": "18 Dec storm cell 2 timelapse",
       "status": "booked",
       "platform": "youtube"
-    },
-    {
-      "brand": "gs",
-      "date": "2026-12-31",
-      "time": "19:30",
-      "title": "Real bolt (L06)",
-      "status": "booked",
-      "platform": "tiktok"
     },
     {
       "id": "pl-068",
@@ -2305,14 +2009,6 @@
     {
       "brand": "gs",
       "date": "2027-01-02",
-      "time": "11:30",
-      "title": "Real bolt over the hills (L05)",
-      "status": "booked",
-      "platform": "youtube"
-    },
-    {
-      "brand": "gs",
-      "date": "2027-01-02",
       "time": "13:00",
       "title": "18 Dec storm cell 3 timelapse",
       "status": "booked",
@@ -2394,14 +2090,6 @@
       "sound": "music_only",
       "status": "made",
       "code": "GT-08"
-    },
-    {
-      "brand": "gs",
-      "date": "2027-01-03",
-      "time": "11:30",
-      "title": "Real bolt (L06)",
-      "status": "booked",
-      "platform": "youtube"
     },
     {
       "id": "pl-084",
