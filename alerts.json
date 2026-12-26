@@ -1,32 +1,6 @@
 {
- "id": "v34-updated-20261221",
- "title": "Social Manager updated",
- "short": "New: the 30-day plan, your songs and the faces test.",
- "text": "Social Manager has been updated. Calendar shows the plan for the next 30 days, Library lists every song, and Growth has the faces or no faces test.",
- "at": "2026-12-21T22:00:00+10:00",
- "history": [
-  {
-   "id": "v34-plan-20261221",
-   "title": "30-day posting plan added",
-   "short": "See it in Calendar. Nothing is booked until you approve it.",
-   "text": "The posting plan for the next 30 days is in Calendar. A post is only booked after its clip passes the checks and you approve it.",
-   "at": "2026-12-21T21:00:00+10:00",
-   "quiet": true
-  },
-  {
-   "id": "v34-outlaw-songs-20261221",
-   "title": "All 10 outlaw songs passed the checks",
-   "short": "Scores 86 to 88 out of 100. They are ready for Suno.",
-   "text": "All ten songs on the outlaw album passed the song checks with scores from 86 to 88. See them in Library.",
-   "at": "2026-12-21T20:00:00+10:00",
-   "quiet": true
-  },
-  {
-   "id": "welcome-1",
-   "title": "Social Manager is live",
-   "short": "Your app now updates by itself.",
-   "text": "Your Social Manager website is live. New clips to approve will show up here.",
-   "at": "2026-12-20T13:45:00+11:00"
-  }
- ]
+  "updated_at": "2026-12-27T00:46:00+11:00",
+  "waiting_count": 16,
+  "headline": "16 checked clips ready to approve (8 new raw lightning bolts + 6 storm clips + 2 full Album 1 YouTube videos)",
+  "next_booked": "Today 11:30 am: Granite Storms Fiery Pink Sunset (Facebook & Instagram)"
 }
