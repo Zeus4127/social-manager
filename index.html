@@ -4,25 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1a434b">
+<meta name="theme-color" content="#11161a">
 <title>Social Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=JetBrains+Mono:wght@500;700&family=Public+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <header class="hd">
   <div class="hd-in">
-    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17V7l8 5-8 5zM13 17V7l8 5-8 5z"/></svg></div>
+    <button class="logo" id="homeLogo" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M5 17V7l7 5-7 5zM13 17V7l7 5-7 5z"/></svg></button>
     <div class="brand">Social Manager</div>
-        <button class="rb" id="accBtn" aria-label="Accounts"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.3-.3 4.2 1.3 5 4.8"/></svg></button>
+    <button class="rb" id="designBtn" aria-label="Design options" title="Design options"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></button>
+    <button class="rb" id="accBtn" aria-label="Accounts"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.3-.3 4.2 1.3 5 4.8"/></svg></button>
     <button class="next" id="nextBtn">Next <span aria-hidden="true">→</span></button>
   </div>
   <div class="segwrap"><div class="seg" id="seg"></div></div>
 </header>
 <div id="banner" class="banner" hidden></div>
-<main id="view"><section class="hero sk"><i></i><i class="w"></i><i class="h"></i></section><div class="sk"><i class="c"></i><i class="c"></i></div></main><div id="splash"><div class="sp-logo"><svg viewBox="0 0 24 24"><path d="M4 5l8 7-8 7zM12 5l8 7-8 7z"/></svg></div><b>Social Manager</b><span>Granite Storms · Granite Thunder · v3.7</span></div>
+<main id="view"><section class="hero sk"><i></i><i class="w"></i><i class="h"></i></section><div class="sk"><i class="c"></i><i class="c"></i></div></main>
+<div id="splash"><div class="sp-logo"><svg viewBox="0 0 24 24"><path d="M5 6l7 6-7 6zM13 6l7 6-7 6z"/></svg></div><b>Social Manager</b><span>Granite Storms · Granite Thunder · Dark Deck</span></div>
 <nav class="tabbar" id="tabbar" aria-label="sections"></nav>
 <div class="ovl" id="ovl" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
-<div id="ptr">Pull to refresh</div><div id="toast" role="status"></div>
+<div id="ptr">Pull to refresh</div>
+<div id="toast" role="status"></div>
 <script src="app.js"></script>
 </body>
 </html>
