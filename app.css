@@ -284,7 +284,7 @@ h3{font:700 16px/1.3 var(--body);color:var(--ink);margin:0}
   display:inline-grid;place-items:center;min-width:32px;height:26px;
   border-radius:7px;font:700 12px var(--mono);color:#fff;padding:0 7px;
 }
-.pf.facebook{background:#1b5fb3}.pf.instagram{background:#a3426b}.pf.tiktok{background:#23282e;border:1px solid var(--line2)}.pf.youtube{background:#c4302b}.pf.x{background:#2b3137;border:1px solid var(--line2)}
+.pf.facebook{background:#1b5fb3}.pf.instagram{background:#b85a26}.pf.tiktok{background:#23282e;border:1px solid var(--line2)}.pf.youtube{background:#c4302b}.pf.x{background:#2b3137;border:1px solid var(--line2)}
 .pf.off{background:var(--deep);color:#9fb2be;border:1px solid var(--line)}
 
 .btn{
@@ -299,6 +299,8 @@ h3{font:700 16px/1.3 var(--body);color:var(--ink);margin:0}
 .btn.ghost{background:var(--deep);color:var(--ink);border:1.5px solid var(--line2)}
 .btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
 .btn.danger{background:var(--badbg);color:var(--bad);border:1.5px solid color-mix(in srgb,var(--bad) 45%,transparent)}
+.btn.holdbtn{background:var(--midbg);color:var(--mid);border:1.5px solid color-mix(in srgb,var(--mid) 45%,transparent)}
+.btn.holdbtn:hover{border-color:var(--mid);color:#fff}
 .btn.okbtn{background:linear-gradient(100deg,#39c97b,#7df0d2);color:#091a12}
 .btn.full{width:100%}
 .more{
@@ -464,10 +466,11 @@ h3{font:700 16px/1.3 var(--body);color:var(--ink);margin:0}
   display:inline-flex;align-items:center;
   color:var(--acc2);font:600 13.5px var(--body);text-decoration:underline;text-underline-offset:3px;
 }
-.aq .acts{display:flex;gap:8px;margin-top:8px}
-.aq .acts .btn{min-height:44px;font-size:15px}
-.aq .acts .btn:first-child{flex:1}
-.aq .acts .btn:last-child{flex:2}
+.aq .acts{display:flex;gap:12px;margin-top:10px}
+.aq .acts .btn{min-height:48px;font-size:15px;padding:0 12px}
+.aq .acts .btn[data-bin]{flex:1}
+.aq .acts .btn[data-hold]{flex:1}
+.aq .acts .btn[data-ok]{flex:1.6}
 .note{
   width:100%;min-height:48px;border:1.5px solid var(--line2);
   border-radius:12px;padding:10px 14px;font:16px var(--body);
@@ -1047,3 +1050,184 @@ div.sk i.c{height:150px;width:100%;border-radius:20px;margin:14px 0}
   .mob-body .card:last-child{margin-bottom:0}
   .home-lower{margin-top:0}
 }
+
+
+/* =======================================================================
+   WAVE 14M: TABULAR-NUMS, PRE-FLIGHT DRAWER, PHONE PACK, STICKY DOCK, HEATMAP
+   (STRICTLY ZERO OVERLAYS ON VIDEO — ALL UI LIVES CLEANLY BELOW VIDEO)
+   ======================================================================= */
+.mini b,.big,.tile b,.bar b,.pf-slot,.hm-cell,.hm-day-v,.td-count{font-variant-numeric:tabular-nums}
+
+/* 1) Pre-Flight Window & Quality Inspector Drawer (strictly below video) */
+.pf-drawer,.pack-card{
+  margin-top:10px;
+  border-radius:14px;
+  border:1px solid var(--line2);
+  background:var(--deep);
+  overflow:hidden;
+}
+.pf-sum,.pack-sum{
+  list-style:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:48px;padding:10px 12px;
+  font:700 14px/1.25 var(--body);color:var(--ink);
+  user-select:none;
+}
+.pf-sum::-webkit-details-marker,.pack-sum::-webkit-details-marker{display:none}
+.pf-sum-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1}
+.pf-chev{
+  flex:none;width:8px;height:8px;
+  border-right:2px solid var(--acc2);border-bottom:2px solid var(--acc2);
+  transform:rotate(45deg);transition:transform .16s;margin-right:2px;
+}
+.pf-drawer[open] .pf-chev,.pack-card[open] .pf-chev{transform:rotate(225deg)}
+.pf-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  font:700 12px/1.1 var(--mono);letter-spacing:.03em;text-transform:uppercase;
+  border-radius:999px;padding:4px 9px;white-space:nowrap;
+}
+.pf-badge.viral{background:var(--okbg);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
+.pf-badge.dead{background:var(--badbg);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 55%,transparent)}
+.pf-badge.std{background:var(--panel);color:var(--ink2);border:1px solid var(--line2)}
+.pf-body,.pack-body{
+  padding:10px 12px 12px;
+  border-top:1px solid var(--line);
+  background:color-mix(in srgb,var(--panel) 55%,var(--deep));
+}
+.pf-warn-box{
+  margin:0 0 10px;padding:9px 11px;border-radius:10px;
+  background:var(--badbg);border:1px solid color-mix(in srgb,var(--bad) 55%,transparent);
+  color:var(--bad);font:600 13.5px/1.35 var(--body);
+}
+.pf-grid{display:grid;grid-template-columns:1fr;gap:7px}
+.pf-kv{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  padding:7px 9px;border-radius:10px;background:var(--deep);border:1px solid var(--line);
+  font-size:13.5px;line-height:1.35;
+}
+.pf-kv b{color:var(--ink2);font-weight:600;flex:none}
+.pf-kv span{color:var(--ink);text-align:right;font-weight:600}
+.pf-kv span.ok{color:var(--ok)}
+.pf-kv span.warn{color:var(--mid)}
+.pf-kv span.bad{color:var(--bad)}
+.pf-slots-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pf-slot{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 8px;border-radius:8px;font:600 12px/1.2 var(--mono);
+  background:var(--deep);border:1px solid var(--line2);color:var(--ink2);
+}
+.pf-slot.viral{border-color:color-mix(in srgb,var(--ok) 50%,transparent);color:var(--ok);background:var(--okbg)}
+.pf-slot.dead{border-color:color-mix(in srgb,var(--bad) 55%,transparent);color:var(--bad);background:var(--badbg)}
+.pf-rule-foot{margin:8px 0 0;font-size:12.5px;line-height:1.35;color:var(--ink2)}
+
+/* 2) 1-Tap Phone Pack Card (TikTok Drafts & X Post-Kit, >=48px buttons) */
+.pack-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.pack-btn{
+  min-height:48px;border-radius:12px;padding:8px 10px;
+  border:1.5px solid var(--line2);background:var(--panel);color:var(--ink);
+  font:700 13.5px/1.2 var(--body);text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;
+}
+.pack-btn.primary{
+  background:color-mix(in srgb,var(--acc) 16%,var(--panel));
+  border-color:color-mix(in srgb,var(--acc) 55%,transparent);
+  color:var(--acc);
+}
+.pack-btn:hover{border-color:var(--acc);color:var(--acc)}
+.pack-checks{display:grid;gap:6px;margin-top:6px}
+.pack-check{
+  display:flex;align-items:center;gap:10px;
+  min-height:48px;padding:6px 10px;border-radius:10px;
+  background:var(--deep);border:1px solid var(--line);
+  font-size:13.5px;line-height:1.3;color:var(--ink2);cursor:pointer;
+}
+.pack-check input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+.pack-check.done{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+
+/* 3) Sticky Thumb-Zone Approve / Hold / Bin Dock (scoped strictly inside .aq .body BELOW video; >=48px, 12px gap, safe-area) */
+.aq .acts.thumb-dock{
+  position:sticky;
+  bottom:calc(74px + env(safe-area-inset-bottom));
+  z-index:20;
+  display:grid;
+  grid-template-columns:1fr 1fr 1.45fr;
+  gap:12px;
+  margin:12px -12px -12px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top:1px solid color-mix(in srgb,var(--acc) 35%,var(--line2));
+  background:color-mix(in srgb,var(--deep) 95%,var(--panel));
+  border-radius:0 0 calc(var(--r) - 1px) calc(var(--r) - 1px);
+}
+@media(min-width:1000px){
+  .aq .acts.thumb-dock{position:static;padding:10px 12px 12px}
+}
+.aq .acts.thumb-dock .btn{min-height:48px;font-size:15px;padding:0 10px}
+.stamp.hold{background:var(--midbg);color:var(--mid);border:1px solid color-mix(in srgb,var(--mid) 45%,transparent)}
+
+/* 4) Growth Tab 7-Day x Time-Window Best-Time Viral Heatmap */
+.hm-banner{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 12px;border-radius:12px;margin-bottom:12px;
+  background:color-mix(in srgb,var(--acc2) 10%,var(--deep));
+  border:1px solid color-mix(in srgb,var(--acc2) 38%,transparent);
+  font-size:13.5px;line-height:1.38;color:var(--ink);
+}
+.hm-banner b{color:var(--acc2)}
+.hm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.hm-table{
+  width:100%;border-collapse:separate;border-spacing:4px;
+  table-layout:fixed;min-width:300px;
+}
+.hm-table th{
+  font:700 11.5px/1.2 var(--mono);color:var(--ink2);text-align:center;padding:4px 2px;
+}
+.hm-table th.hm-row-lbl{
+  text-align:left;width:96px;padding:4px 6px 4px 2px;font-family:var(--body);font-size:12px;color:var(--ink);
+}
+.hm-table th.hm-row-lbl small{display:block;font:600 10.5px var(--mono);color:var(--ink2)}
+.hm-cell{
+  height:34px;border-radius:8px;text-align:center;vertical-align:middle;
+  font:700 11px/1 var(--mono);color:var(--ink);
+  border:1px solid var(--line);background:var(--deep);
+}
+.hm-cell.is-viral{
+  background:color-mix(in srgb,var(--ok) 22%,var(--deep));
+  border-color:color-mix(in srgb,var(--ok) 55%,transparent);
+  color:var(--ok);
+}
+.hm-cell.is-dead{
+  background:repeating-linear-gradient(-45deg,rgba(255,130,104,.18),rgba(255,130,104,.18) 5px,rgba(11,15,18,.75) 5px,rgba(11,15,18,.75) 10px);
+  border-color:color-mix(in srgb,var(--bad) 50%,transparent);
+  color:var(--bad);
+}
+.hm-legend{
+  display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px;
+  font-size:12.5px;color:var(--ink2);
+}
+.hm-legend span{display:inline-flex;align-items:center;gap:6px}
+.hm-sw{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid var(--line2)}
+.hm-sw.viral{background:color-mix(in srgb,var(--ok) 35%,var(--deep));border-color:var(--ok)}
+.hm-sw.dead{background:repeating-linear-gradient(-45deg,rgba(255,130,104,.35),rgba(255,130,104,.35) 3px,#0b0f12 3px,#0b0f12 6px);border-color:var(--bad)}
+.hm-sw.std{background:var(--panel2)}
+.hm-daystrip{
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
+}
+.hm-day-box{
+  text-align:center;padding:6px 2px;border-radius:10px;
+  background:var(--deep);border:1px solid var(--line);
+}
+.hm-day-box b{display:block;font:700 11.5px var(--mono);color:var(--ink2)}
+.hm-day-v{display:block;margin-top:3px;font:700 12.5px var(--mono);color:var(--acc)}
+.hm-day-p{display:block;font:500 10.5px var(--mono);color:var(--ink2)}
+
+/* ---------- 14M-R2: clean stand-in when a clip file is not stored, heatmap post counts ---------- */
+.nopic{display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line2);color:var(--mid);flex:none}
+.nopic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.vthumb .nopic{width:100%;height:100%;border:0}
+.vthumb .nopic svg{width:40px;height:40px}
+.vtile .vthumb.is-gone{cursor:default}
+.vtile .nofile{margin-top:auto;font:500 13.5px/1.35 var(--body);color:var(--ink2);min-height:48px;display:flex;align-items:center}
+.win .nopic{width:72px;height:106px;border-radius:12px}
+.hm-cell small{display:block;font:600 10.5px/1.2 var(--mono)}
+.vtile .fs-mini,.pack-btn{min-height:48px}

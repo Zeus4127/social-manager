@@ -21,6 +21,8 @@ function t12(t){if(!t)return '';var h=+t.slice(0,2),m=t.slice(3);return (h%12||1
 var filt=S('brand','all');
 function mine(x){return filt==='all'||x.brand===filt}
 function dec(){return S('decisions',{})}
+/* Holds stay on this phone: they are never sent, so they never count as a decision to sync. */
+function sentIds(){var d=dec();return Object.keys(d).filter(function(k){return !d[k].hold})}
 function setDec(id,v){var d=dec();if(v)d[id]=v;else delete d[id];W('decisions',d)}
 function doneTasks(){return S('done',{})}
 
@@ -36,7 +38,7 @@ function soundLine(a){var s=a.sound;if(!s||typeof s!=='object')return '';
   if(s.mode==='music_only'){if(!s.song||isNaN(parseFloat(s.start_s)))return '';return 'Sound: music only, '+s.song+' from '+mmss(s.start_s)}
   if(s.mode==='real_sound_only')return 'Sound: real thunder, no music';return ''}
 function passed(a){return a.gate_pass===true&&(a.kind==='still'||!!soundLine(a))}
-function pic(a){return a.cover||a.image_url||''}
+function pic(a){var u=(a&&(a.cover||a.image_url))||'';return hasValidThumb(u)?u:''}
 function whenTxt(w){var m=String(w||'').match(/^(\d{4}-\d\d-\d\d)[T ](\d\d:\d\d)/);if(m)return dlabel(m[1])+', '+t12(m[2]);m=String(w||'').match(/^(\d{4}-\d\d-\d\d)$/);if(m)return dlabel(m[1]);return w?String(w):'Day and time not set yet'}
 function resBadge(a){var w=+a.width,h=+a.height;if(!(w&&h)){var m=String((a.checks||{}).resolution||'').match(/(\d{3,4})\s*[x×]\s*(\d{3,4})/i);if(m){w=+m[1];h=+m[2]}}
   if(!(w&&h))return '';var big=Math.max(w,h),sm=Math.min(w,h);return big>=3000||sm>=2000?'4K':sm>=700?'HD':''}
@@ -103,7 +105,7 @@ window.addEventListener('hashchange',function(){var o=document.getElementById('p
 
 /* ---------- SHARED HELPERS ---------- */
 var UNDO=[];
-function clipFor(r){var t=String(r.title||'').toLowerCase().trim();return (D.clips||[]).filter(function(c){return (r.code&&c.code===r.code)||String(c.title||'').toLowerCase().trim()===t})[0]||(D.approve_queue||[]).filter(function(a){return a.video_url&&((r.clip_id&&a.clip_id===r.clip_id)||String(a.title||'').toLowerCase().trim()===t)})[0]||null}
+function clipFor(r){var t=String(r.title||'').toLowerCase().trim();return (D.clips||[]).filter(function(c){return hasVideo(c)&&((r.code&&c.code===r.code)||String(c.title||'').toLowerCase().trim()===t)})[0]||(D.approve_queue||[]).filter(function(a){return hasVideo(a)&&((r.clip_id&&a.clip_id===r.clip_id)||String(a.title||'').toLowerCase().trim()===t)})[0]||null}
 function bookedAhead(){var now=new Date();return planRows().filter(function(r){return r.status==='booked'&&r.time&&new Date(r.date+'T'+r.time)>now})}
 function when(r){return (r.date===today()?'Today':r.date===addDays(today(),1)?'Tomorrow':dow(r.date)+' '+(+r.date.slice(8)))+', '+t12(r.time)}
 function platName(r){var k=pk(r.platform);return PN[k]||r.platform}
@@ -165,8 +167,22 @@ function kpi(wq){var wp=weekPosts(),v=weekViews(),bp=topViews(),fx=fixingN();
   return '<div class="mini"><div><b>'+wp.length+'</b><span>posted this week</span></div><div><b>'+(v==null?(bp?n(bp):'–'):n(v))+'</b><span>'+(v==null?(bp?'best post views':'views, none yet'):'views this week')+'</span></div><div class="'+(wq?'amber':'')+'"><b>'+wq+'</b><span>to approve'+(fx?' · '+fx+' checking':'')+'</span></div></div>'}
 function cadence(){var by=weekByPlat(),nb=brandsIn().length||1;
   return PL.map(function(p){var c=by[p]||0,t=target(p)*nb;return '<div class="bar"><span>'+PN[p]+'</span><span class="tr'+(c<t?' lo':'')+'"><i style="width:'+Math.min(100,c/t*100)+'%"></i></span><b>'+c+' of '+t+'</b></div>'}).join('')+'<div class="small muted" style="margin-top:8px">'+plural(PL.reduce(function(a,p){return a+(by[p]||0)},0),'post')+' from '+plural(weekPosts().length,'clip')+' this week (Mon–Sun) against goal.</div>'}
+/* Clip files the feed still names but which are no longer in media/ (cover + video). Never requested, so no 404s.
+   Anything else that turns out to be missing is caught once by the image error handler below and remembered for a day. */
+var NOT_IN_REPO=["q_g11_01","q_g11_02","q_g11_03","q_g11_04","q_g11_05","q_g11_06","q_g11_yt","q_g12_03","q_g15_t2_buildingtowers","w_b01","w_b02","w_b04","w_b06","w_comp","w_dog","w_flash","w_red","w_violet"];
+var GONE_FOR=864e5;
+function mediaKey(u){return String(u||'').replace(/[?#].*$/,'').replace(/^\.?\//,'')}
+function fileGone(u){var k=mediaKey(u),m=k.match(/^media\/([\w-]+)\.\w+$/);if(m&&NOT_IN_REPO.indexOf(m[1])>=0)return true;var t=S('gone',{})[k];return !!t&&Date.now()-t<GONE_FOR}
+function hasValidThumb(u){return !!u&&!fileGone(u)}
+function hasVideo(c){return !!(c&&c.video_url)&&!fileGone(c.video_url)}
+var NOPIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 15l4-4 4 4 3-3 5 5"/></svg>';
+function noPic(cls){return '<span class="nopic'+(cls?' '+cls:'')+'">'+NOPIC+'</span>'}
+function thumb(u,cls,alt){return hasValidThumb(u)?'<img'+(cls?' class="'+cls+'"':'')+' src="'+esc(u)+'" alt="'+esc(alt||'')+'">':noPic(cls)}
+document.addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG'||!navigator.onLine)return;
+  var k=mediaKey(i.getAttribute('src'));if(!/^media\//.test(k))return;
+  var g=S('gone',{});g[k]=Date.now();W('gone',g);var t=document.createElement('template');t.innerHTML=noPic(i.className);i.replaceWith(t.content)},true);
 function item(s){var st=(s.status==='approved'||s.status==='booked')&&late(s)?'<span class="stt nc">Not confirmed</span>':s.status==='posted'?'<span class="stt tick">Posted ✓</span>':s.status==='held'?'<span class="stt" style="color:var(--mid)">Waiting for OK</span>':s.status==='approved'?'<span class="stt tick">Approved</span>':s.status==='booked'?'<span class="stt tick">Booked</span>':'<span class="stt muted">Planned</span>';
-  return '<div class="li"><div class="tm">'+(s.date===today()?esc(t12(s.time)):esc(dow(s.date))+'<br>'+esc(t12(s.time)))+'</div>'+(s.cover?'<img class="th" src="'+esc(s.cover)+'" alt="">':'')+'<div class="grow"><div class="bl">'+bpill(s.brand)+st+'</div><h3 style="margin:6px 0">'+esc(s.title)+'</h3>'+plats(s.platforms)+'</div></div>'}
+  return '<div class="li"><div class="tm">'+(s.date===today()?esc(t12(s.time)):esc(dow(s.date))+'<br>'+esc(t12(s.time)))+'</div>'+(s.cover?thumb(s.cover,'th'):'')+'<div class="grow"><div class="bl">'+bpill(s.brand)+st+'</div><h3 style="margin:6px 0">'+esc(s.title)+'</h3>'+plats(s.platforms)+'</div></div>'}
 
 /* ---------- TODAY (Dark Card + Crisp NOW/NEXT + Clean Video Deck) ---------- */
 function deckCard(a){
@@ -190,7 +206,7 @@ function deckCard(a){
 
 function stageBigClean(){
   var r=bookedAhead().filter(clipFor)[0],c=r&&clipFor(r);
-  if(!c)c=(D.clips||[]).filter(mine)[0];
+  if(!c)c=(D.clips||[]).filter(function(x){return mine(x)&&hasVideo(x)})[0];
   if(!c)return '';
   var w=r?when(r):'Latest clip';
   return '<div class="nextup-clean"><div class="nt"><span>'+(r?'Next booked clip':'From your library')+'</span>'+(r?'<i>'+esc(platName(r))+'</i>':'')+'</div>'+
@@ -200,9 +216,10 @@ function stageBigClean(){
 }
 
 function vTile(c,sub){
+  var play=hasVideo(c),at=' data-play-url="'+esc(c.video_url)+'" data-poster="'+esc(pic(c))+'"',im=pic(c)?thumb(pic(c),'',c.title):noPic();
   return '<div class="vtile">'+
-    '<button type="button" class="vthumb" data-play-url="'+esc(c.video_url)+'" data-poster="'+esc(pic(c))+'" aria-label="Watch '+esc(c.title)+' full screen"><img src="'+esc(pic(c))+'" alt="'+esc(c.title)+'"></button>'+
-    '<div class="vinfo"><b>'+esc(clean(c.title))+'</b><i>'+esc(sub)+'</i><button type="button" class="fs-mini" data-play-url="'+esc(c.video_url)+'" data-poster="'+esc(pic(c))+'">⛶ Full Screen</button></div>'+
+    (play?'<button type="button" class="vthumb"'+at+' aria-label="Watch '+esc(c.title)+' full screen">'+im+'</button>':'<div class="vthumb is-gone">'+im+'</div>')+
+    '<div class="vinfo"><b>'+esc(clean(c.title))+'</b><i>'+esc(sub)+'</i>'+(play?'<button type="button" class="fs-mini"'+at+'>⛶ Full Screen</button>':'<span class="nofile">Preview no longer stored here</span>')+'</div>'+
   '</div>';
 }
 
@@ -218,7 +235,7 @@ function weekBand(){
     ds.map(function(d){var r=wk.filter(function(x){return x.date===d});
       return '<div class="dc'+(r.length?'':' nil')+'"><div class="dh"><b>'+(d===td?'Today':esc(dow(d)))+'</b><span>'+(+d.slice(8))+' '+MON[+d.slice(5,7)-1]+'</span></div>'+
         (r.length?r.map(function(x){var c=clipFor(x),t='<span><b>'+esc(t12(x.time)+' · '+platName(x))+'</b><em>'+esc(x.title)+'</em></span>';
-          return c?'<button class="dr" data-play-url="'+esc(c.video_url)+'" data-poster="'+esc(pic(c))+'"><img src="'+esc(pic(c))+'" alt="">'+t+'</button>':'<div class="dr"><i class="noimg">'+esc(PA[pk(x.platform)]||'')+'</i>'+t+'</div>'}).join(''):'<p class="small muted">Nothing booked</p>')+'</div>'}).join('')+
+          return (c&&pic(c))?'<button class="dr" data-play-url="'+esc(c.video_url)+'" data-poster="'+esc(pic(c))+'"><img src="'+esc(pic(c))+'" alt="">'+t+'</button>':'<div class="dr"><i class="noimg">'+esc(PA[pk(x.platform)]||'')+'</i>'+t+'</div>'}).join(''):'<p class="small muted">Nothing booked</p>')+'</div>'}).join('')+
     '</div><button class="wall" data-go="calendar">'+(bk.length?'See all '+bk.length+' in Calendar':'Open Calendar')+'</button></section>';
   return '<details class="mob-drawer mob-week" data-mob-drawer'+(isPhoneHome()?'':' open')+'><summary class="mob-sum"><span class="ms-main"><b>Next 7 days</b><small>'+esc(sub)+'</small></span><span class="ms-badge">'+(wk.length?wk.length+' booked':'0 booked')+'</span><i class="ms-chev" aria-hidden="true"></i></summary><div class="mob-body">'+inner+'</div></details>';
 }
@@ -243,7 +260,7 @@ function taskCard(t){var k=taskKind(t),btn='',tick='';
   else if(k==='copy')btn='<button class="btn brass" data-copy="'+esc(t.caption)+'">Copy caption</button>';
   else btn='<button class="btn brass" data-done="'+esc(t.id)+'">Done</button>';
   if(k!=='done')tick='<button class="tick44" data-done="'+esc(t.id)+'" aria-label="Mark as done">✓<span>Done</span></button>';
-  return '<div class="card task" id="t-'+esc(t.id)+'"><div class="body"><div class="tmeta">'+bpill(t.brand)+'<span class="mins">⏱ '+(t.minutes||5)+' min</span>'+newPill(t.id)+(t.priority==='high'?'<span class="hp">Top job</span>':'')+'</div><h2>'+esc(t.title)+'</h2><div class="muted small">'+esc(t.why)+'</div>'+(t.cover&&k==='save'?'<img class="tcov" src="'+esc(t.cover)+'" alt="">':'')+'<div class="acts">'+btn+tick+'</div></div></div>'}
+  return '<div class="card task" id="t-'+esc(t.id)+'"><div class="body"><div class="tmeta">'+bpill(t.brand)+'<span class="mins">⏱ '+(t.minutes||5)+' min</span>'+newPill(t.id)+(t.priority==='high'?'<span class="hp">Top job</span>':'')+'</div><h2>'+esc(t.title)+'</h2><div class="muted small">'+esc(t.why)+'</div>'+(t.cover&&k==='save'?thumb(t.cover,'tcov'):'')+'<div class="acts">'+btn+tick+'</div></div></div>'}
 
 function pillars(up){
   var reels=up.filter(function(s){return (s.platforms||[]).some(function(p){return p!=='x'})}).length,ai=(D.ai_videos||[]).filter(mine).length,songs=songCount();
@@ -290,7 +307,7 @@ function vToday(){
   h+='</div>';
   h+=doors(wq.length)+'</div>';
 
-  var dn=Object.keys(dc).filter(function(k){return allq.some(function(a){return a.id===k})}).length;
+  var dn=sentIds().filter(function(k){return allq.some(function(a){return a.id===k})}).length;
   if(dn)h+='<div class="sendline">'+(D.write_url?(S('sent_at','')?'✓ '+dn+' decision'+(dn>1?'s':'')+' synced':'Syncing your decisions…'):'<button class="btn brass full" id="sendDec2">Send '+dn+' decision'+(dn>1?'s':'')+'</button>')+'</div>';
 
   h+=weekBand();
@@ -315,7 +332,7 @@ function vToday(){
 
   h+='<details class="mob-drawer" data-mob-drawer'+(mob?'':' open')+'><summary class="mob-sum"><span class="ms-main"><b>Content, best post &amp; tips</b><small>'+esc(secSum)+'</small></span><span class="ms-badge">'+(tips.length?tips.length+' tips':'Overview')+'</span><i class="ms-chev" aria-hidden="true"></i></summary><div class="mob-body">';
   h+='<div class="sec"><span class="stitle">Your content</span><small>today</small></div>'+pillars(up);
-  if(best)h+='<div class="sec"><span class="stitle">Best post so far</span></div><div class="card"><div class="body"><div class="li">'+(best.cover?'<img class="th" src="'+esc(best.cover)+'" alt="">':'')+'<div class="grow">'+bpill(best.brand)+'<h3 style="margin-top:6px">'+esc(best.title)+'</h3><div class="small muted">'+esc(dlabel(best.date))+'</div></div><b class="big">'+n(best.views)+'<small>views</small></b></div></div></div>';
+  if(best)h+='<div class="sec"><span class="stitle">Best post so far</span></div><div class="card"><div class="body"><div class="li">'+(best.cover?thumb(best.cover,'th'):'')+'<div class="grow">'+bpill(best.brand)+'<h3 style="margin-top:6px">'+esc(best.title)+'</h3><div class="small muted">'+esc(dlabel(best.date))+'</div></div><b class="big">'+n(best.views)+'<small>views</small></b></div></div></div>';
   if(tips.length)h+='<div class="sec"><span class="stitle">Good to know</span><small>'+tips.length+'</small></div><div class="card"><div class="body">'+tips.map(function(t){return '<div class="tip"><b>'+esc(t.title)+'</b><div class="small muted">'+esc(t.text)+'</div></div>'}).join('')+'</div></div>';
   h+='</div></details>';
   h+='</div></div>';
@@ -354,7 +371,7 @@ function postsHtml(a){
   var ps=(Array.isArray(a.posts)?a.posts:[]).filter(function(p){return p&&p.platform});
   if(!ps.length){
     var cap=String(a.caption||'').trim(),long=cap.length>95;
-    return '<div class="meta-inline">'+plats(a.platforms)+'<span class="nodt">Day &amp; time not set yet</span></div>'+
+    return '<div class="meta-inline">'+plats(a.platforms)+'<span class="nodt">'+slotDayLine(a)+'</span></div>'+
       (cap?'<div class="cap-wrap"><div class="cap'+(long?' clamp':'')+'" id="cap-'+esc(a.id)+'">'+esc(cap)+'</div>'+(long?'<button type="button" class="cap-tog" data-cap="'+esc(a.id)+'" aria-expanded="false">Show full caption</button>':'')+'</div>':'');
   }
   return '<div class="plst">'+ps.map(function(p,i){var k=pk(p.platform),id=esc(a.id)+'-'+i;
@@ -370,11 +387,149 @@ function checks(a){var c=a.checks||{},d=dup(a),rows=[],q=qualTxt(a);
   return rows.length?'<div class="chk">'+rows.join('')+'</div>':''}
 function dup(a){if(!a.clip_id)return '';var hit=(D.posted||[]).filter(function(p){return p.clip_id===a.clip_id&&p.brand===a.brand});return hit.length?hit.map(function(p){return dlabel(p.date)+' '+p.platforms.map(function(x){return PA[x]}).join('/')}).join(', '):''}
 
+/* ---------- PRE-FLIGHT WINDOW INSPECTOR, PHONE PACK & HEATMAP HELPERS (WAVE 14M) ---------- */
+function getClipById(id){
+  var all=(D.approve_queue||[]).concat(D.joined_hidden||[]);
+  for(var i=0;i<all.length;i++)if(all[i]&&all[i].id===id)return all[i];
+  return null;
+}
+function parseSydMinutes(str){
+  if(!str)return null;
+  var iso=String(str).match(/T(\d{2}):(\d{2})/);
+  if(iso)return (+iso[1])*60+(+iso[2]);
+  var ampm=String(str).match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i);
+  if(ampm){
+    var h=+ampm[1],m=+(ampm[2]||0),ap=ampm[3].toLowerCase();
+    if(ap==='pm'&&h<12)h+=12;
+    if(ap==='am'&&h===12)h=0;
+    return h*60+m;
+  }
+  var hm=String(str).match(/\b(\d{1,2}):(\d{2})\b/);
+  if(hm)return (+hm[1])*60+(+hm[2]);
+  return null;
+}
+function classifySydWindow(mins){
+  if(mins==null||!isFinite(mins))return 'std';
+  if(mins>=1080&&mins<1260)return 'dead'; // 6:00 PM - 9:00 PM SYD hard dead zone
+  if(mins>=1380||mins<60)return 'viral';  // 11:00 PM - 1:00 AM SYD viral window
+  if(mins>=630&&mins<=780)return 'viral'; // 10:30 AM - 1:00 PM SYD viral window
+  return 'std';
+}
+function slotChipsFor(a){
+  var out=[],syd=a.scheduled_slots_syd;
+  if(syd&&typeof syd==='object'){
+    Object.keys(syd).forEach(function(k){
+      var v=syd[k],mins=parseSydMinutes(v),cls=classifySydWindow(mins),iso=String(v||'').match(/T(\d{2}:\d{2})/);
+      out.push({plat:k,time:iso?t12(iso[1]):String(v),cls:cls,at:Date.parse(v),raw:String(v||'')});
+    });
+  }
+  if(!out.length){
+    planFor(a).forEach(function(r){
+      var mins=parseSydMinutes(r.time),cls=classifySydWindow(mins);
+      out.push({plat:pk(r.platform),time:t12(r.time),cls:cls,at:new Date(r.date+'T'+r.time).getTime(),raw:r.date+'T'+r.time});
+    });
+  }
+  return out;
+}
+/* Badge wording. "Locked viral slot" needs a real slot for EVERY platform inside a viral window, and still ahead of us. */
+function slotSummary(chips){
+  if(!chips.length)return {cls:'std',lbl:'No time set yet'};
+  if(chips.some(function(c){return c.cls==='dead'}))return {cls:'dead',lbl:'⚠ 6–9 PM SYD Dead Zone'};
+  if(chips.some(function(c){return isFinite(c.at)&&c.at<=Date.now()}))return {cls:'std',lbl:chips.every(function(c){return isFinite(c.at)&&c.at<=Date.now()})?'Slot has passed':'Some slots have passed'};
+  var v=chips.filter(function(c){return c.cls==='viral'}).length;
+  if(v===chips.length)return {cls:'viral',lbl:'✓ Locked Viral Slot'};
+  return {cls:'std',lbl:v?v+' of '+chips.length+' in viral window':'Outside viral window'};
+}
+function slotDayLine(a){
+  var c=slotChipsFor(a).filter(function(x){return /^\d{4}-\d\d-\d\dT/.test(x.raw)}).sort(function(x,y){return x.at-y.at});
+  if(!c.length)return 'Day &amp; time not set yet';
+  return 'Planned from '+esc(whenTxt(c[0].raw))+' SYD'+(c[c.length-1].at<=Date.now()?' (time has passed)':'');
+}
+function preflightDrawer(a){
+  var chips=slotChipsFor(a),hasDead=chips.some(function(c){return c.cls==='dead'}),sum=slotSummary(chips);
+  var gateOk=a.gate_pass===true;
+  var aiTxt=a.ai?'AI Label ON (mandatory)':'No AI (100% real camera footage)';
+  var s=a.sound||{},hookTxt=s.mode==='music_only'?(esc(s.song||'Song')+' @ '+mmss(s.start_s||0)):(s.label?esc(s.label):s.mode==='real_sound_only'?'Real camera thunder':'Not confirmed yet');
+  var c=a.checks||{};
+  return '<details class="pf-drawer" data-pf="'+esc(a.id)+'">'+
+    '<summary class="pf-sum"><span class="pf-sum-left"><span>Pre-Flight Inspector</span><span class="pf-badge '+sum.cls+'">'+sum.lbl+'</span>'+(gateOk?'<span class="pf-badge viral">✓ zero_flaw_gate</span>':'<span class="pf-badge dead">Gate pending</span>')+'</span><i class="pf-chev" aria-hidden="true"></i></summary>'+
+    '<div class="pf-body">'+
+      (hasDead?'<div class="pf-warn-box">⚠ HARD WARNING: At least one scheduled slot falls inside the 6:00 PM–9:00 PM SYD dead zone. Hold or reschedule into 11:00 PM–1:00 AM or 10:30 AM–1:00 PM SYD before approving.</div>':'')+
+      '<div class="pf-grid">'+
+        '<div class="pf-kv"><b>zero_flaw_gate</b><span class="'+(gateOk?'ok':'bad')+'">'+(gateOk?'PASS (1080p + audio + Eyes/Ears)':'Not passed yet')+'</span></div>'+
+        '<div class="pf-kv"><b>AI Compliance</b><span class="'+(a.ai?'warn':'ok')+'">'+esc(aiTxt)+'</span></div>'+
+        '<div class="pf-kv"><b>Audio / Hook</b><span>'+hookTxt+'</span></div>'+
+        (c.double_up?'<div class="pf-kv"><b>Duplicate Guard</b><span class="ok">'+esc(c.double_up)+'</span></div>':'')+
+      '</div>'+
+      (chips.length?'<div class="pf-slots-list">'+chips.map(function(x){return '<span class="pf-slot '+x.cls+'">'+esc((PA[x.plat]||x.plat).toUpperCase())+' '+esc(x.time)+' SYD'+(x.cls==='dead'?' ⚠':x.cls==='viral'?' ★':'')+'</span>'}).join('')+'</div>':'')+
+      '<p class="pf-rule-foot">Locked green viral windows: <b>11:00 PM–1:00 AM</b> &amp; <b>10:30 AM–1:00 PM SYD</b>. Hard avoid: <b>6:00 PM–9:00 PM SYD</b>.</p>'+
+    '</div></details>';
+}
+function packChecksState(){return S('packchk',{})}
+function phonePackCard(a){
+  var st=packChecksState()[a.id]||{};
+  /* What the clip itself says decides the sound step, never the brand: Storms clips can carry an AI song too. */
+  var s=a.sound||{},snd=s.mode==='music_only'
+    ?'AI song only'+(s.song?': '+s.song+' from '+mmss(s.start_s):'')+'. Attach the DistroKid sound in TikTok Drafts'
+    :s.mode==='real_sound_only'?'Real camera thunder intact (no music added)':'Sound not confirmed yet. Check it before posting';
+  var items=[
+    ['cap','Caption & hashtags copied'],
+    ['snd',snd],
+    ['ai',a.ai?'Native AI-generated content toggle switched ON':'Native AI toggle kept OFF (real storm footage)'],
+    ['win','Post time confirmed outside 6–9 PM SYD dead zone']
+  ];
+  var doneN=items.filter(function(x){return !!st[x[0]]}).length;
+  return '<details class="pack-card" data-pack="'+esc(a.id)+'">'+
+    '<summary class="pack-sum"><span class="pf-sum-left"><span>1-Tap Phone Pack · TikTok Drafts &amp; X</span><span class="pf-badge '+(doneN===items.length?'viral':'std')+'">'+doneN+'/'+items.length+' ready</span></span><i class="pf-chev" aria-hidden="true"></i></summary>'+
+    '<div class="pack-body">'+
+      '<div class="pack-acts">'+
+        '<button type="button" class="pack-btn primary" data-pack-copy="tiktok" data-clip-id="'+esc(a.id)+'">Copy TikTok Caption + Tags</button>'+
+        '<button type="button" class="pack-btn primary" data-pack-copy="x" data-clip-id="'+esc(a.id)+'">Copy X Post-Kit</button>'+
+        '<a class="pack-btn" href="https://www.tiktok.com/upload" target="_blank" rel="noopener noreferrer">TikTok Drafts ↗</a>'+
+        '<a class="pack-btn" href="https://x.com/compose/post" target="_blank" rel="noopener noreferrer">X Composer ↗</a>'+
+      '</div>'+
+      '<div class="pack-checks">'+items.map(function(x){
+        var ck=!!st[x[0]];
+        return '<label class="pack-check'+(ck?' done':'')+'"><input type="checkbox" data-pchk-clip="'+esc(a.id)+'" data-pchk-key="'+x[0]+'"'+(ck?' checked':'')+'><span>'+esc(x[1])+'</span></label>';
+      }).join('')+'</div>'+
+    '</div></details>';
+}
+function wirePackAndPreflight(){
+  view.querySelectorAll('[data-pack-copy]').forEach(function(b){
+    b.onclick=function(){
+      var id=b.getAttribute('data-clip-id'),plat=b.getAttribute('data-pack-copy'),a=getClipById(id);
+      if(!a)return;
+      var txt=(a.captions&&a.captions[plat])||a.caption||a.title||'';
+      copyTxt(txt,(plat==='x'?'X Post-Kit':'TikTok caption + hashtags')+' copied');
+      var st=packChecksState();st[id]=st[id]||{};st[id].cap=true;W('packchk',st);
+      var cb=view.querySelector('input[data-pchk-clip="'+id+'"][data-pchk-key="cap"]');
+      if(cb){cb.checked=true;cb.closest('.pack-check').classList.add('done')}
+    };
+  });
+  view.querySelectorAll('[data-pchk-clip]').forEach(function(cb){
+    cb.onchange=function(){
+      var id=cb.getAttribute('data-pchk-clip'),k=cb.getAttribute('data-pchk-key');
+      var st=packChecksState();st[id]=st[id]||{};st[id][k]=!!cb.checked;W('packchk',st);
+      cb.closest('.pack-check').classList.toggle('done',!!cb.checked);
+      var card=cb.closest('.pack-card');
+      if(card){
+        var all=card.querySelectorAll('[data-pchk-clip]'),dn=0;
+        all.forEach(function(x){if(x.checked)dn++});
+        var badge=card.querySelector('.pack-sum .pf-badge');
+        if(badge){badge.textContent=dn+'/'+all.length+' ready';badge.className='pf-badge '+(dn===all.length?'viral':'std')}
+      }
+    };
+  });
+}
+
+var activeApproveId='';
 function vApprove(){
   var d=dec(),all=(D.approve_queue||[]).filter(mine),w=waiting().filter(mine),dn=all.filter(function(a){return d[a.id]});
+  if(w.length&&!w.some(function(a){return a.id===activeApproveId}))activeApproveId=w[0].id;
+  if(!w.length)activeApproveId='';
   var ai=w.filter(function(a){return a.ai}).length,nw=w.filter(function(a){return isNew(a.id)}).length,fx=fixingN();
   var h='<section class="hero"><div class="eye">Approve queue</div><h1>'+(w.length?w.length+' ready <em>for your OK</em>':fx?'Nothing to approve <em>yet</em>':'Queue clear. <em>All checked.</em>')+'</h1>'+
-    (w.length?'<div class="mini"><div><b>'+w.length+'</b><span>passed checks</span></div><div class="'+(nw?'amber':'')+'"><b>'+nw+'</b><span>new clips</span></div><div><b>'+ai+' of '+w.length+'</b><span>AI label on</span></div></div><div class="sub">Tap <b>Full Screen</b> on any clip to watch edge-to-edge. Binned clips stay hidden; Undo brings them back straight away.</div>':'')+
+    (w.length?'<div class="mini"><div><b>'+w.length+'</b><span>passed checks</span></div><div class="'+(nw?'amber':'')+'"><b>'+nw+'</b><span>new clips</span></div><div><b>'+ai+' of '+w.length+'</b><span>AI label on</span></div></div><div class="sub">Tap <b>Full Screen</b> on any clip to watch edge-to-edge — zero overlays over video. Use the sticky Approve / Hold / Bin dock below for one-handed review.</div>':'')+
     '<div style="margin-top:10px"><span class="syn'+(OFF||stale()?' off':'')+'"><i></i>'+updTxt()+'</span></div>'+fixNote()+'</section>';
 
   h+='<div id="rcptSlot"></div>';
@@ -382,8 +537,8 @@ function vApprove(){
   if(w.length){
     h+='<div class="sec"><span class="stitle">Clips to decide</span><small>'+w.length+' ready</small></div><div class="aq-grid">';
     h+=w.map(function(a){
-      var rb=resBadge(a),still=a.kind==='still'||!a.video_url,sl=soundLine(a);
-      return '<div class="card aq" id="c-'+esc(a.id)+'">'+
+      var rb=resBadge(a),still=a.kind==='still'||!a.video_url,sl=soundLine(a),isAct=a.id===activeApproveId;
+      return '<div class="card aq'+(isAct?' is-active-clip':'')+'" id="c-'+esc(a.id)+'" data-aq-card="'+esc(a.id)+'">'+
         '<div class="media"><div '+vFrameAttrs(a)+'>'+(still?'<img src="'+esc(pic(a))+'" alt="'+esc(a.title)+'">':'<video src="'+esc(a.video_url)+'" poster="'+esc(pic(a))+'" controls playsinline preload="metadata"></video>')+'</div></div>'+
         (still?'':'<div class="vbar-row"><button type="button" class="fs-btn" data-play-url="'+esc(a.video_url)+'" data-poster="'+esc(pic(a))+'">⛶ Watch Full Screen</button></div>')+
         '<div class="body">'+
@@ -393,8 +548,10 @@ function vApprove(){
           (sl?'<div class="snd">'+esc(sl)+'</div>':'')+
           plannedLine(a)+checks(a)+
           (a.slot?'<div class="small muted" style="margin-top:6px">'+esc(a.slot)+'</div>':'')+
+          preflightDrawer(a)+
+          phonePackCard(a)+
           postsHtml(a)+
-          '<div class="acts"><button class="btn danger" data-bin="'+esc(a.id)+'">Bin</button><button class="btn okbtn" data-ok="'+esc(a.id)+'">Approve &amp; send</button></div>'+
+          '<div class="acts thumb-dock" role="group" aria-label="Clip decision dock"><button type="button" class="btn danger" data-bin="'+esc(a.id)+'">Bin</button><button type="button" class="btn holdbtn" data-hold="'+esc(a.id)+'">Hold</button><button type="button" class="btn okbtn" data-ok="'+esc(a.id)+'">Approve</button></div>'+
           '<input class="note" id="n-'+esc(a.id)+'" placeholder="One line: why bin it? (then tap Bin again)">'+
         '</div></div>';
     }).join('');
@@ -405,14 +562,20 @@ function vApprove(){
 
   if(dn.length){
     h+='<div class="sec"><span class="stitle">You decided</span><small>'+dn.length+'</small></div><div class="card"><div class="body">'+
-      dn.map(function(a){var x=d[a.id];return '<div class="li dec">'+(pic(a)?'<img class="th" src="'+esc(pic(a))+'" alt="">':'')+'<div class="grow"><h3>'+esc(a.title)+'</h3><div class="stamp '+(x.ok?'ok':'bin')+'" style="margin-top:6px">'+(x.ok?'Approved to send':'Binned'+(x.note?': '+esc(x.note):''))+'</div>'+(x.ok?postKit(a):'<div class="nrow"><input class="note show" id="dn-'+esc(a.id)+'" value="'+esc(x.note||'')+'" placeholder="Add a reason (optional)"><button class="btn ghost" data-savenote="'+esc(a.id)+'">Save reason</button></div>')+'</div><button class="btn ghost" style="min-height:44px;padding:0 12px" data-undo="'+esc(a.id)+'">Undo</button></div>'}).join('')+
-    '</div></div><button class="more" id="sendDec">Sync my decisions now</button>';
+      dn.map(function(a){
+        var x=d[a.id],isHold=!!x.hold;
+        var stCls=x.ok?'ok':isHold?'hold':'bin';
+        var stTxt=x.ok?'Approved to send':isHold?'Held for later':('Binned'+(x.note?': '+esc(x.note):''));
+        return '<div class="li dec">'+(pic(a)?'<img class="th" src="'+esc(pic(a))+'" alt="">':'')+'<div class="grow"><h3>'+esc(a.title)+'</h3><div class="stamp '+stCls+'" style="margin-top:6px">'+stTxt+'</div>'+(x.ok?postKit(a)+phonePackCard(a):isHold?'<div class="small muted" style="margin-top:6px">No post scheduled until you Approve.</div>':'<div class="nrow"><input class="note show" id="dn-'+esc(a.id)+'" value="'+esc(x.note||'')+'" placeholder="Add a reason (optional)"><button class="btn ghost" data-savenote="'+esc(a.id)+'">Save reason</button></div>')+'</div><button class="btn ghost" style="min-height:48px;padding:0 12px" data-undo="'+esc(a.id)+'">Undo</button></div>';
+      }).join('')+
+    '</div></div>'+(sentIds().length?'<button class="more" id="sendDec">Sync my decisions now</button>':'');
   }
 
   var chk=liveQ().filter(function(x){return !passed(x)&&mine(x)&&x.video_url});
   if(chk.length){
-    h+='<div class="sec"><span class="stitle">Being checked now</span><small>'+chk.length+'</small></div><div class="gal-grid">'+
-      chk.map(function(c){return vTile(c,brand(c.brand).name+(c.seconds?' · '+c.seconds+' s':''))}).join('')+'</div>';
+    h+='<div class="sec"><span class="stitle">Being checked now</span><small>'+chk.length+' · preview locked until gate pass</small></div><div class="card"><div class="body">'+
+      chk.map(function(c){return '<div class="li"><div class="grow"><div class="bl">'+bpill(c.brand)+'<span class="pill dur">'+(c.seconds?c.seconds+' s':'Clip')+'</span></div><h3 style="margin:6px 0 2px">'+esc(clean(c.title))+'</h3><div class="small muted">Running Quality Gate v2 + Eyes/Ears QA — preview unlocks after pass.</div></div></div>'}).join('')+
+    '</div></div>';
   }
 
   h+=weekBand();
@@ -420,10 +583,15 @@ function vApprove(){
   view.innerHTML=h;
   fitLoadedVideos();
   receipt();
+  wirePackAndPreflight();
+  function doApprove(id){setDec(id,{ok:true,hold:false,ryan_approved:true,note:'',at:new Date().toISOString()});if(D.write_url)sendDecisions();else toast('Approved');render()}
+  function doHold(id){setDec(id,{ok:false,hold:true,ryan_approved:false,note:'Held for later',at:new Date().toISOString()});toast('Held — nothing will post');render()}
+  function doBin(id){var nt=$('n-'+id);if(nt&&!nt.classList.contains('show')){nt.classList.add('show');nt.focus();return}setDec(id,{ok:false,hold:false,ryan_approved:false,note:nt?nt.value.trim():'',at:new Date().toISOString()});addBinned(id);if(D.write_url)sendDecisions();else toast('Binned');render()}
   view.querySelectorAll('[data-cap]').forEach(function(b){b.onclick=function(){var el=$('cap-'+b.getAttribute('data-cap'));if(!el)return;var open=el.classList.toggle('clamp');b.setAttribute('aria-expanded',open?'false':'true');b.textContent=open?'Show full caption':'Hide caption'}});
   view.querySelectorAll('[data-showcap]').forEach(function(b){b.onclick=function(){var el=$('pc-'+b.getAttribute('data-showcap')),o=el.hidden;el.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Hide caption':'Show caption'}});
-  view.querySelectorAll('[data-ok]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-ok');setDec(id,{ok:true,note:'',at:new Date().toISOString()});if(D.write_url)sendDecisions();else toast('Approved');render()}});
-  view.querySelectorAll('[data-bin]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-bin'),nt=$('n-'+id);if(!nt.classList.contains('show')){nt.classList.add('show');nt.focus();return}setDec(id,{ok:false,note:nt.value.trim(),at:new Date().toISOString()});addBinned(id);if(D.write_url)sendDecisions();else toast('Binned');render()}});
+  view.querySelectorAll('[data-ok]').forEach(function(b){b.onclick=function(){doApprove(b.getAttribute('data-ok'))}});
+  view.querySelectorAll('[data-hold]').forEach(function(b){b.onclick=function(){doHold(b.getAttribute('data-hold'))}});
+  view.querySelectorAll('[data-bin]').forEach(function(b){b.onclick=function(){doBin(b.getAttribute('data-bin'))}});
   view.querySelectorAll('[data-undo]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-undo');setDec(id,null);delBinned(id);if(D.write_url)sendDecisions();render()}});
   view.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){copyTxt(b.getAttribute('data-copy'),'Caption copied')}});
   view.querySelectorAll('[data-savenote]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-savenote'),x=dec()[id];if(!x)return;x.note=$('dn-'+id).value.trim();setDec(id,x);if(D.write_url)sendDecisions();else toast('Reason saved');render()}});
@@ -435,8 +603,8 @@ function receipt(){if(!D.write_url)return;var slot=$('rcptSlot');if(!slot)return
   var el=document.createElement('div');el.className='rcpt';el.textContent='Checking your decisions arrived…';slot.appendChild(el);
   if(needPass()){el.className='rcpt warn';el.innerHTML='Approve and Bin need your passcode once on this device. <button type="button" class="plk" data-pass>Type it in</button>';return}
   fetch(D.write_url+'?t='+Date.now(),{cache:'no-store',headers:passHead()}).then(function(r){return r.json()}).then(function(j){var n=(j.decisions||[]).length,t=j.received_at?new Date(j.received_at):null;
-    if(!t){el.textContent=Object.keys(dec()).length?'Your taps are not sent yet.':'Nothing from you waiting to send.';return}
-    var m=Object.keys(dec()).length,ok=n>=m;if(!m){el.className='rcpt ok';el.textContent='✓ Synced — nothing waiting to send.';return}
+    if(!t){el.textContent=sentIds().length?'Your taps are not sent yet.':'Nothing from you waiting to send.';return}
+    var m=sentIds().length,ok=n>=m;if(!m){el.className='rcpt ok';el.textContent='✓ Synced — nothing waiting to send.';return}
     el.className='rcpt '+(ok?'ok':'warn');
     el.textContent=(ok?'✓ Your '+plural(m,'decision')+' arrived':n+' of your '+plural(m,'decision')+' arrived')+' · last one '+t.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'})+' '+t.toLocaleDateString('en-AU',{weekday:'short'})+(ok?'':'. Tap Sync to resend.')}).catch(function(){el.className='rcpt warn';el.textContent='Offline right now. Your decisions are saved and will send automatically when back online.'})}
 
@@ -457,10 +625,10 @@ function askPass(bad){if(document.querySelector('#passIn')&&!$('ovl').hidden)ret
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-pass]'))askPass()});
 function buildPayload(){var d=dec(),tk=doneTasks(),bn=binned();
   return {from:'ryan-phone',sent_at:new Date().toISOString(),
-    decisions:Object.keys(d).map(function(k){var o={id:k,clip_id:clipOf(k),approved:!!d[k].ok,note:d[k].note||'',at:d[k].at};if(!d[k].ok)o.binned_forever=true;return o}),
+    decisions:sentIds().map(function(k){var ok=d[k].ok===true;var o={id:k,clip_id:clipOf(k),approved:ok,ryan_approved:ok,note:d[k].note||'',at:d[k].at};if(!ok)o.binned_forever=true;return o}),
     tasks_done:Object.keys(tk).map(function(k){return {id:k,at:tk[k]}}),
     binned_ids:bn.ids,binned_clip_ids:bn.clip_ids}}
-function sendDecisions(){var d=dec(),q=(D.approve_queue||[]).concat(D.joined_hidden||[]),lines=q.filter(function(a){return d[a.id]}).map(function(a){var x=d[a.id];return (x.ok?'SEND: ':'BIN: ')+a.title+' ['+a.id+']'+(x.note?' - '+x.note:'')});
+function sendDecisions(){var d=dec(),q=(D.approve_queue||[]).concat(D.joined_hidden||[]),lines=q.filter(function(a){return d[a.id]&&!d[a.id].hold}).map(function(a){var x=d[a.id];return (x.ok?'SEND: ':'BIN: ')+a.title+' ['+a.id+']'+(x.note?' - '+x.note:'')});
   var payload=buildPayload();
   if(D.write_url){W('pending',1);if(needPass()){askPass();return}fetch(D.write_url,{method:'POST',headers:passHead(),body:JSON.stringify(payload)}).then(function(r){if(r.status===403&&outside()){W('pass','');askPass(1);return}if(!r.ok)throw 0;W('sent_at',payload.sent_at);W('pending',0);toast('Sent')}).catch(function(){toast('No signal. Choices saved and will send when online.')});return}
   var txt='Ryan\'s decisions '+new Date().toLocaleString('en-AU')+'\n'+lines.join('\n')+'\n\n'+JSON.stringify(payload);
@@ -529,7 +697,7 @@ function songsHtml(){var l=songList(),names=[],by={};
 function vLib(){
   var m=D.music||{},av=D.ai_videos||[],nsongs=songCount(),nal=albumCount(),nrn=(D.ready_not_posted||[]).filter(mine).length;
   var names=songList().map(function(s){return s.album}).filter(function(x,i,a){return a.indexOf(x)===i}).sort(function(a,b){return (/^Parked/.test(a)?1:0)-(/^Parked/.test(b)?1:0)});
-  var h='<section class="hero"><div class="eye">Library</div><h1>Videos made, <em>music ready</em></h1><div class="mini"><div><b>'+((D.clips||[]).filter(mine).length)+'</b><span>playable clips</span></div><div><b>'+nal+'</b><span>albums</span></div><div><b>'+nsongs+'</b><span>songs</span></div></div></section>';
+  var h='<section class="hero"><div class="eye">Library</div><h1>Videos made, <em>music ready</em></h1><div class="mini"><div><b>'+((D.clips||[]).filter(function(x){return mine(x)&&hasVideo(x)}).length)+'</b><span>playable clips</span></div><div><b>'+nal+'</b><span>albums</span></div><div><b>'+nsongs+'</b><span>songs</span></div></div></section>';
 
   var clips=(D.clips||[]).filter(function(x){return mine(x)&&x.video_url});
   if(clips.length){
@@ -539,7 +707,7 @@ function vLib(){
 
   if(filt!=='gs'){
     if(av.length){
-      h+='<div class="sec"><span class="stitle">AI videos</span><small>'+av.length+'</small></div><div class="card"><div class="body">'+av.map(function(v){return '<div class="li">'+(v.cover?'<img class="th" src="'+esc(v.cover)+'" alt="">':'')+'<div class="grow"><h3>'+esc(v.title)+'</h3><div class="small muted">AI clip'+(v.seconds?' · '+esc(v.seconds)+' s':'')+'</div></div></div>'}).join('')+'</div></div>';
+      h+='<div class="sec"><span class="stitle">AI videos</span><small>'+av.length+'</small></div><div class="card"><div class="body">'+av.map(function(v){return '<div class="li">'+(v.cover?thumb(v.cover,'th'):'')+'<div class="grow"><h3>'+esc(v.title)+'</h3><div class="small muted">AI clip'+(v.seconds?' · '+esc(v.seconds)+' s':'')+'</div></div></div>'}).join('')+'</div></div>';
     }
     if((m.albums||[]).length){
       h+='<div class="sec"><span class="stitle">Albums</span><small>'+m.albums.length+'</small></div>'+(m.albums||[]).map(function(a){return '<div class="card"><div class="body"><h2>'+esc(a.name)+'</h2><div class="muted small">'+albumSongs(a)+' songs · '+esc(a.status)+'</div><div class="small" style="margin-top:8px"><b>Next:</b> '+esc(a.next)+'</div></div></div>'}).join('');
@@ -570,6 +738,76 @@ function faceCard(){var f=D.face_test,hd='<div class="sec"><span class="stitle">
   if(faceAll)h+='<table class="ft"><thead><tr><th>Day</th><th>Arm</th><th>Reach</th><th>3s</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><th>Day '+esc(r.day)+'</th><td class="l">'+(r.arm==='face'?'Faces':'No faces')+'</td><td>'+(isNum(r.reach)?n(+r.reach):'–')+'</td><td>'+(isNum(r.hold_3s_pct)?f1(r.hold_3s_pct)+'%':'–')+'</td></tr>'}).join('')+'</tbody></table>';
   return h+'<button class="btn ghost full fbtn" id="faceAll">'+(faceAll?'Hide clips':'See '+rows.length+' planned clips')+'</button></div></div>'}
 
+function buildHeatmapHtml(){
+  var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  var WINDOWS=[
+    {id:'late',lbl:'Late Viral',sub:'11 PM–1 AM',kind:'viral',match:function(m){return m>=1380||m<60}},
+    {id:'morn',lbl:'Morning',sub:'7 AM–10:30 AM',kind:'std',match:function(m){return m>=420&&m<630}},
+    {id:'mid',lbl:'Midday Viral',sub:'10:30 AM–1 PM',kind:'viral',match:function(m){return m>=630&&m<=780}},
+    {id:'aft',lbl:'Afternoon',sub:'1 PM–6 PM',kind:'std',match:function(m){return m>780&&m<1080}},
+    {id:'dead',lbl:'Dead Zone',sub:'6 PM–9 PM',kind:'dead',match:function(m){return m>=1080&&m<1260}},
+    {id:'off',lbl:'Off-hours',sub:'9–11 PM, 1–7 AM',kind:'std',match:function(){return true}} /* everything left over, so no logged post is dropped */
+  ];
+  /* Collect real hourly metrics from performance_ledger or timestamped posted items (ZERO invented numbers!) */
+  var buckets={},hasHourly=false,maxAvg=1,placed=0;
+  var ledger=Array.isArray(D.performance_ledger)?D.performance_ledger:(D.performance_ledger&&Array.isArray(D.performance_ledger.entries)?D.performance_ledger.entries:[]);
+  var srcRows=ledger.filter(mine).concat((D.posted||[]).filter(function(p){return mine(p)&&(p.posted_at||p.time)&&isNum(p.views)}));
+  srcRows.forEach(function(r){
+    var ts=r.posted_at||(r.date&&r.time?r.date+'T'+r.time:'');
+    var mins=parseSydMinutes(ts);
+    if(mins==null||!isNum(r.views))return;
+    var dtStr=String(r.date||ts.slice(0,10));
+    var jsDay=new Date(dtStr+'T12:00:00').getDay();
+    if(isNaN(jsDay))return;
+    var monIdx=(jsDay+6)%7;
+    for(var wi=0;wi<WINDOWS.length;wi++){
+      if(WINDOWS[wi].match(mins)){
+        var key=wi+'-'+monIdx;
+        buckets[key]=buckets[key]||{sum:0,cnt:0};
+        buckets[key].sum+=+r.views;buckets[key].cnt++;placed++;
+        hasHourly=true;
+        break;
+      }
+    }
+  });
+  if(hasHourly){
+    Object.keys(buckets).forEach(function(k){var avg=buckets[k].sum/buckets[k].cnt;if(avg>maxAvg)maxAvg=avg});
+  }
+  /* Real day-of-week totals strictly from real D.posted records */
+  var dv=[0,0,0,0,0,0,0],dc=[0,0,0,0,0,0,0];
+  (D.posted||[]).filter(mine).forEach(function(p){
+    if(!p.date)return;
+    var jsDay=new Date(p.date+'T12:00:00').getDay();
+    if(isNaN(jsDay))return;
+    var monIdx=(jsDay+6)%7;
+    dc[monIdx]++;dv[monIdx]+=(+p.views||0);
+  });
+  var hasLedger=ledger.filter(mine).length>0;
+  var banner=hasLedger
+    ?'<div class="hm-banner"><div><b>Live API metrics active</b> — cells show real average views per Sydney window from your performance ledger.</div></div>'
+    :'<div class="hm-banner"><div><b>Awaiting first live API pull</b> (<code>performance_ledger.json</code>) — showing locked Sydney viral windows, 6–9 PM dead zone'+(hasHourly?', and all '+placed+' logged posts that have both a time and a view count':'')+'. No invented numbers.'+(hasHourly?' Each cell shows average views, then how many posts (p).':'')+'</div></div>';
+  var tbl='<div class="hm-scroll"><table class="hm-table" aria-label="Best-time Sydney viral heatmap"><thead><tr><th class="hm-row-lbl">SYD Window</th>'+DAYS.map(function(d){return '<th scope="col">'+d+'</th>'}).join('')+'</tr></thead><tbody>'+
+    WINDOWS.map(function(w,wi){
+      return '<tr><th scope="row" class="hm-row-lbl">'+esc(w.lbl)+'<small>'+esc(w.sub)+'</small></th>'+DAYS.map(function(d,di){
+        var b=buckets[wi+'-'+di];
+        if(hasHourly&&b){
+          var avg=Math.round(b.sum/b.cnt),alpha=+(0.18+(avg/maxAvg)*0.72).toFixed(2);
+          var rgb=w.kind==='dead'?[255,130,104]:w.kind==='viral'?[141,245,181]:[168,200,216],bg='rgba('+rgb.join(',')+','+alpha+')';
+          var lum=rgb.reduce(function(t,c,i){c=(c*alpha+[11,15,18][i]*(1-alpha))/255;return t+[0.2126,0.7152,0.0722][i]*(c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4))},0),fg=lum>0.18?'#000000':'#ffffff';
+          return '<td class="hm-cell '+(w.kind==='dead'?'is-dead':w.kind==='viral'?'is-viral':'is-std')+'" data-posts="'+b.cnt+'" style="background:'+bg+';color:'+fg+'" title="'+esc(d+' '+w.sub+': '+n(avg)+' avg views ('+b.cnt+' posts)')+'">'+n(avg)+'<small>'+b.cnt+'p</small></td>';
+        }
+        var cls=w.kind==='viral'?'is-viral':w.kind==='dead'?'is-dead':'';
+        var txt=w.kind==='viral'?'★':w.kind==='dead'?'⊘':'–';
+        return '<td class="hm-cell '+cls+'" title="'+esc(d+' '+w.sub+(w.kind==='viral'?' — Locked viral slot':w.kind==='dead'?' — Dead zone, do not post':' — Off-peak'))+'">'+txt+'</td>';
+      }).join('')+'</tr>';
+    }).join('')+'</tbody></table></div>';
+  var legend='<div class="hm-legend"><span><i class="hm-sw viral"></i>Locked viral slot (11 PM–1 AM / 10:30 AM–1 PM SYD)</span><span><i class="hm-sw dead"></i>Dead zone — avoid (6–9 PM SYD)</span><span><i class="hm-sw std"></i>Off-peak</span></div>';
+  var dayStrip='<div class="small muted" style="margin-top:12px;font-weight:600">Real posted history by day (all logged posts)</div><div class="hm-daystrip">'+DAYS.map(function(d,i){
+    return '<div class="hm-day-box"><b>'+d+'</b><span class="hm-day-v">'+(dv[i]?n(dv[i]):'–')+'</span><span class="hm-day-p">'+dc[i]+'p</span></div>';
+  }).join('')+'</div>';
+  return '<div class="sec"><span class="stitle">Best-time viral heatmap</span><small>SYD time · $0/mo</small></div><div class="card"><div class="body">'+banner+tbl+legend+dayStrip+'</div></div>';
+}
+
 function vStats(){
   var st=D.stats||{},rows=(st.by_account||[]).filter(mine),cm=(D.comments_inbox||[]).filter(mine);
   var top=(D.posted||[]).filter(function(p){return mine(p)&&p.views}).sort(function(a,b){return b.views-a.views});
@@ -578,11 +816,9 @@ function vStats(){
   var h='<section class="hero"><div class="eye">Growth coach</div><h1>What\'s working, <em>and what\'s next</em></h1><div class="mini"><div><b>'+(wv==null?(top[0]?n(top[0].views):'–'):n(wv))+'</b><span>'+(wv==null?(top[0]?'best post views':'views, none yet'):'views this week')+'</span></div><div><b>'+wkp.length+'</b><span>posted this week</span></div><div><b>'+(hasF?n(fs):(D.posted||[]).filter(mine).length)+'</b><span>'+(hasF?'followers':'total posts')+'</span></div></div></section>';
 
   var win=g.winner||{},wp=top[0],wc=win.cover||(wp&&wp.cover);
-  if(wp||win.title)h+='<div class="sec"><span class="stitle">Your winner</span></div><div class="card"><div class="body"><div class="win">'+(wc?'<img src="'+esc(wc)+'" alt="">':'')+'<div class="grow">'+bpill((wp||win).brand||'gs')+'<h3 style="margin:6px 0 4px">'+esc(win.title||wp.title)+'</h3><div class="small"><b>'+n(win.views||(wp&&wp.views))+' views.</b> '+esc(win.why||'Breakdown updates Mondays.')+'</div></div></div></div></div>';
+  if(wp||win.title)h+='<div class="sec"><span class="stitle">Your winner</span></div><div class="card"><div class="body"><div class="win">'+(wc?thumb(wc):'')+'<div class="grow">'+bpill((wp||win).brand||'gs')+'<h3 style="margin:6px 0 4px">'+esc(win.title||wp.title)+'</h3><div class="small"><b>'+n(win.views||(wp&&wp.views))+' views.</b> '+esc(win.why||'Breakdown updates Mondays.')+'</div></div></div></div></div>';
 
-  var dv=[0,0,0,0,0,0,0],dc=[0,0,0,0,0,0,0];(D.posted||[]).filter(mine).forEach(function(p){var d=new Date(p.date+'T12:00:00').getDay();dc[d]++;dv[d]+=(+p.views||0)});
-  var sc=dv.some(Boolean)?dv:dc,mx=Math.max.apply(null,sc.concat([1])),DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  h+='<div class="two-col"><div><div class="sec"><span class="stitle">Best days to post</span></div><div class="card"><div class="body"><div class="heat">'+DN.map(function(d,i){var a=sc[i]/mx;return '<div><i style="background:rgba(226,242,92,'+(0.14+a*0.82).toFixed(2)+')"></i>'+d+'</div>'}).join('')+'</div><div class="small muted" style="margin-top:8px">Gets sharper as more view counts come in.</div></div></div>';
+  h+='<div class="two-col"><div>'+buildHeatmapHtml();
   h+=faceCard()+'</div><div>';
 
   h+='<div class="sec"><span class="stitle">Views by account</span></div><div class="card"><div class="body">'+((D.brands||[]).filter(function(b){return filt==='all'||b.id===filt}).map(function(b){return '<div style="margin-bottom:12px">'+bpill(b.id)+(rows.some(function(x){return x.brand===b.id})?'<div class="tiles">'+PL.map(function(p){var r=rows.filter(function(x){return x.brand===b.id&&x.platform===p})[0];return '<div class="tile"><span class="pf '+p+'">'+PA[p]+'</span><b>'+n(r&&r.views_7d)+'</b></div>'}).join('')+'</div>':'<div class="small muted" style="margin-top:6px">'+plural((D.posted||[]).filter(function(p){return p.brand===b.id}).length,'post')+' out, no 7-day views yet</div>')+'</div>'}).join(''))+'</div></div>';
@@ -774,6 +1010,7 @@ function checkAlerts(cb){fetch('alerts.json?t='+Date.now(),{cache:'no-store'}).t
   fresh.slice().reverse().forEach(showNotice);
   l.forEach(function(a){if(seen.indexOf(String(a.id))<0)seen.push(String(a.id))});W('alerts_seen',seen.slice(-200));if(cb)cb(fresh.length)}).catch(function(){if(cb)cb(0)})}
 
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){})}
 window.addEventListener('online',function(){load();checkAlerts()});
 drawBanner();$('banner').onclick=function(e){if(e.target.id!=='bnX')location.hash='approve'};
 load();checkAlerts();setInterval(load,5*60*1000);setInterval(checkAlerts,15*60*1000);
