@@ -1,8 +1,14 @@
 [
  {
-  "id": "waveA-14day-queue-2026-12-28",
-  "at": "2026-12-28T20:30:00+11:00",
-  "title": "14-day queue ready to approve (6 Storms + 8 Thunder)",
-  "short": "All 14 clips passed 1080p NVENC, Gate v2, and Eyes/Ears QA. Staggered 29 Dec – 11 Jan Sydney slots ready for your tap."
+  "id": "wave16-6day-lock-2026-12-29",
+  "at": "2026-12-29T16:15:00+11:00",
+  "title": "6-day queue cleaned & gate-locked (6 ready + 1 standby)",
+  "short": "29 Dec – 4 Jan SYD slots locked (0 YT 13:00 collisions, Storms TikTok 10:30, GS_W4C_05 set aside for caption rewrite). Nothing publishes without your Approve tap."
+ },
+ {
+  "id": "channel-health-2026-12-29",
+  "at": "2026-12-29T16:10:00+11:00",
+  "title": "Channel status: 3/10 API live (FB/IG Storms + FB Thunder)",
+  "short": "LIVE: Storms FB (1,075), Storms IG (87), Thunder FB (55). Setup pending: YouTube OAuth refresh (both), Thunder IG link, TikTok & X on Phone Pack."
  }
 ]
