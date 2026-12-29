@@ -1,7 +1,7 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-29T16:15:00+11:00",
- "updated_by": "Wave 16 Permanent Feed Fix + Integrity Gate (Staged for Lenovo)",
+ "updated_at": "2026-12-29T17:33:18+11:00",
+ "updated_by": "Queue fault fixes 29 Dec",
  "brands": [
   {
    "id": "gs",
@@ -103,22 +103,22 @@
     "youtube",
     "x"
    ],
-   "slot": "Day 1 (Tue 29/12): FB 23:00 · IG 23:15 · YT 23:30 · X 23:45 · TT Wed 10:30 SYD",
+   "slot": "Tue 29 Dec: FB 23:00 · IG 23:15 · YT 23:30 · X 23:45 · TikTok Thu 31 Dec 10:30 SYD",
    "scheduled_slots_syd": {
     "facebook": "2026-12-29T23:00:00+11:00",
     "instagram": "2026-12-29T23:15:00+11:00",
     "youtube": "2026-12-29T23:30:00+11:00",
     "x": "2026-12-29T23:45:00+11:00",
-    "tiktok": "2026-12-30T10:30:00+11:00"
+    "tiktok": "2026-12-31T10:30:00+11:00"
    },
    "hold_note": "",
-   "caption": "Massive branching daytime lightning bolt tearing straight across the Granite Belt, QLD ridge — wait for the real thunder crack five seconds later. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #GraniteBelt #Lightning #QueenslandStorms #RealThunder",
+   "caption": "Massive branching daytime lightning bolt tearing straight across a Queensland hillside — wait for the real thunder crack about five seconds later. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #RealThunder",
    "captions": {
-    "facebook": "Massive branching daytime lightning bolt tearing straight across the Granite Belt, QLD ridge — wait for the real thunder crack five seconds later. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #GraniteBelt #Lightning #QueenslandStorms #RealThunder",
-    "instagram": "Massive branching daytime lightning bolt tearing straight across the Granite Belt, QLD ridge — wait for the real thunder crack five seconds later. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #GraniteBelt #Lightning #QueenslandStorms #RealThunder",
-    "youtube": "Massive branching daytime lightning bolt tearing straight across the Granite Belt, QLD ridge — wait for the real thunder crack five seconds later. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #GraniteBelt #Lightning #QueenslandStorms #RealThunder",
-    "tiktok": "Massive branching daytime lightning bolt tearing straight across the Granite Belt, QLD ridge — wait for the real thunder crack five seconds later. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #GraniteBelt #Lightning #QueenslandStorms #RealThunder",
-    "x": "Massive branching daytime lightning bolt over the Granite Belt, QLD ridge + real thunder 5s later. 100% real unbroken storm footage, real camera sound. Filmed from cover. For warnings, see bom.gov.au. #GraniteBelt #Lightning"
+    "facebook": "Massive branching daytime lightning bolt tearing straight across a Queensland hillside — wait for the real thunder crack about five seconds later. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #RealThunder",
+    "instagram": "Massive branching daytime lightning bolt tearing straight across a Queensland hillside — wait for the real thunder crack about five seconds later. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #RealThunder",
+    "youtube": "Massive branching daytime lightning bolt tearing straight across a Queensland hillside — wait for the real thunder crack about five seconds later. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #RealThunder",
+    "tiktok": "Massive branching daytime lightning bolt tearing straight across a Queensland hillside — wait for the real thunder crack about five seconds later. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #RealThunder",
+    "x": "Massive branching daytime lightning bolt over a Queensland hillside + real thunder about 5s later. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms"
    },
    "ai": false,
    "gate_pass": true,
@@ -164,7 +164,7 @@
     "x": "2026-12-30T12:00:00+11:00",
     "youtube": "2026-12-30T23:30:00+11:00"
    },
-   "hold_note": "",
+   "hold_note": "On hold: Facebook and Instagram already had this cloud on 18 Dec. Being re-planned.",
    "caption": "Massive glowing dusk storm anvil spreading wide across the Granite Belt, QLD hills as the sun dropped behind the range. Real Granite Belt storm video. Song made with AI. Track: My Name on the Gate by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #GraniteBelt #StormAnvil #QueenslandSkies #Weather",
    "captions": {
     "facebook": "Massive glowing dusk storm anvil spreading wide across the Granite Belt, QLD hills as the sun dropped behind the range. Real Granite Belt storm video. Song made with AI. Track: My Name on the Gate by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #GraniteBelt #StormAnvil #QueenslandSkies #Weather",
@@ -174,7 +174,7 @@
     "x": "Glowing dusk storm anvil spreading wide across the Granite Belt, QLD hills. Real Granite Belt storm video. Song made with AI. Track: My Name on the Gate by Granite Thunder. For warnings, see bom.gov.au. #GraniteBelt #StormAnvil"
    },
    "ai": true,
-   "gate_pass": true,
+   "gate_pass": false,
    "sound": {
     "mode": "music_only",
     "song": "My Name on the Gate",
@@ -190,7 +190,7 @@
     "eyes_ears_sha256": "a54150acc219",
     "pro_editor_score": "91/100 PASS"
    },
-   "status": "waiting"
+   "status": "set_aside"
   },
   {
    "id": "W13_GT_01",
@@ -210,7 +210,7 @@
     "x"
    ],
    "slot": "Day 3 (Thu 31/12): YT/X 00:30 · FB/IG/TT 11:30 SYD",
-   "hold_note": "",
+   "hold_note": "On hold: this version mixes AI pictures with real storm video, which is not allowed. All-real version is being made.",
    "caption": "4:45 AM before anyone is awake. What got you through the hardest morning you never talked about?\n\nCold Iron Morning — Granite Thunder (Coming soon).\nSong and some visuals made with AI. Real Granite Belt video too.\n\n#GraniteThunder #CountryMusic #WorkingClass #OutlawCountry",
    "captions": {
     "youtube": "4:45 AM before anyone is awake. Cold Iron Morning — Granite Thunder (Coming soon).\nSong and some visuals made with AI. Real Granite Belt video too.\n#GraniteThunder #CountryMusic #Shorts",
@@ -220,7 +220,7 @@
     "x": "Nobody claps when you get up anyway. Cold Iron Morning — Granite Thunder (Coming soon). Song and some visuals made with AI. Real Granite Belt video too. #GraniteThunder"
    },
    "ai": true,
-   "gate_pass": true,
+   "gate_pass": false,
    "sound": {
     "mode": "music_only",
     "song": "Cold Iron Morning",
@@ -235,7 +235,7 @@
     "qa": "PASS · Gate v2 (0 failures) · Pro Editor Brain (hook_motion 0.731)",
     "length_split": "Wave 13 Hook 12.5s"
    },
-   "status": "waiting",
+   "status": "set_aside",
    "scheduled_slots_syd": {
     "youtube": "2026-12-31T00:30:00+11:00",
     "x": "2026-12-31T00:30:00+11:00",
@@ -262,7 +262,7 @@
     "x"
    ],
    "slot": "Day 4 (Fri 01/01): YT/X 00:30 · FB/IG/TT 11:30 SYD",
-   "hold_note": "",
+   "hold_note": "On hold: this version mixes AI pictures with real storm video, which is not allowed. All-real version is being made.",
    "caption": "Who left the porch light on for you when you needed it most?\n\nThe Porch Light's Still On — Granite Thunder (Coming soon).\nSong and some visuals made with AI. Real Granite Belt video too.\n\n#GraniteThunder #CountryMusic #ComingHome #RedHeeler",
    "captions": {
     "youtube": "Who left the porch light on for you when you needed it most? The Porch Light's Still On — Granite Thunder (Coming soon).\nSong and some visuals made with AI. Real Granite Belt video too.\n#GraniteThunder #CountryMusic #Shorts",
@@ -272,7 +272,7 @@
     "x": "Someone left the light on for you once. The Porch Light's Still On — Granite Thunder (Coming soon). Song and some visuals made with AI. Real Granite Belt video too. #GraniteThunder"
    },
    "ai": true,
-   "gate_pass": true,
+   "gate_pass": false,
    "sound": {
     "mode": "music_only",
     "song": "The Porch Light's Still On",
@@ -287,7 +287,7 @@
     "qa": "PASS · Gate v2 (0 failures) · Pro Editor Brain (hook_motion 1.158)",
     "length_split": "Wave 13 Hook 14.8s"
    },
-   "status": "waiting",
+   "status": "set_aside",
    "scheduled_slots_syd": {
     "youtube": "2027-01-01T00:30:00+11:00",
     "x": "2027-01-01T00:30:00+11:00",
@@ -321,7 +321,7 @@
     "instagram": "2027-01-02T23:15:00+11:00",
     "youtube": "2027-01-02T23:30:00+11:00"
    },
-   "hold_note": "",
+   "hold_note": "Taken out 29 Dec: the thunder could not be proven and the pink sky look has run too often.",
    "caption": "Glowing pink sunset cloud-to-ground lightning strike lighting up the Granite Belt, QLD hills followed by rolling real thunder across the paddock. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #GraniteBelt #SunsetLightning #AustralianSkies #RealThunder",
    "captions": {
     "facebook": "Glowing pink sunset cloud-to-ground lightning strike lighting up the Granite Belt, QLD hills followed by rolling real thunder across the paddock. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #GraniteBelt #SunsetLightning #AustralianSkies #RealThunder",
@@ -331,7 +331,7 @@
     "x": "Pink sunset cloud-to-ground lightning strike over the Granite Belt, QLD hills + real thunder. 100% real unbroken storm footage, real camera sound. Filmed from cover. For warnings, see bom.gov.au. #GraniteBelt #SunsetLightning"
    },
    "ai": false,
-   "gate_pass": true,
+   "gate_pass": false,
    "sound": {
     "mode": "real_sound_only",
     "song": null,
@@ -347,7 +347,7 @@
     "pro_editor_score": "96/100 PASS",
     "eyes_ears_sha256": "c0d3b5e85b2e"
    },
-   "status": "waiting"
+   "status": "set_aside"
   },
   {
    "id": "GS_W4C_03",
@@ -374,7 +374,7 @@
     "x": "2027-01-03T12:00:00+11:00",
     "youtube": "2027-01-03T12:30:00+11:00"
    },
-   "hold_note": "",
+   "hold_note": "Taken out 29 Dec: repeats the 14 Dec clouds already posted.",
    "caption": "Massive white storm cumulus rolling fast across the Granite Belt, QLD high country — one unbroken real 4K shot. Real Granite Belt storm video. Song made with AI. Track: Paper Men by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #GraniteBelt #StormClouds #QueenslandWeather #Cloudscape",
    "captions": {
     "facebook": "Massive white storm cumulus rolling fast across the Granite Belt, QLD high country — one unbroken real 4K shot. Real Granite Belt storm video. Song made with AI. Track: Paper Men by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #GraniteBelt #StormClouds #QueenslandWeather #Cloudscape",
@@ -384,7 +384,7 @@
     "x": "Massive white storm cumulus rolling across the Granite Belt, QLD high country. Real Granite Belt storm video. Song made with AI. Track: Paper Men by Granite Thunder. For warnings, see bom.gov.au. #GraniteBelt #StormClouds"
    },
    "ai": true,
-   "gate_pass": true,
+   "gate_pass": false,
    "sound": {
     "mode": "music_only",
     "song": "Paper Men",
@@ -400,7 +400,7 @@
     "pro_editor_score": "95/100 PASS",
     "eyes_ears_sha256": "db7dbd50ac31"
    },
-   "status": "waiting"
+   "status": "set_aside"
   },
   {
    "id": "GS_W4C_04",
@@ -427,7 +427,7 @@
     "x": "2027-01-04T12:00:00+11:00",
     "youtube": "2027-01-04T23:30:00+11:00"
    },
-   "hold_note": "Day 7 standby fallback (Mon 4 Jan) if W13_GT_07 is not rendered yet.",
+   "hold_note": "Taken out 29 Dec: repeats the 15 Dec clouds already posted.",
    "caption": "Sweeping afternoon storm clouds pushing across the Granite Belt, QLD hills in crisp unbroken 4K. Real Granite Belt storm video. Song made with AI. Track: Boots by the Door by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #GraniteBelt #StormClouds #AustralianSkies #QueenslandWeather",
    "captions": {
     "facebook": "Sweeping afternoon storm clouds pushing across the Granite Belt, QLD hills in crisp unbroken 4K. Real Granite Belt storm video. Song made with AI. Track: Boots by the Door by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #GraniteBelt #StormClouds #AustralianSkies #QueenslandWeather",
@@ -437,7 +437,7 @@
     "x": "Sweeping afternoon storm clouds pushing across the Granite Belt, QLD hills in unbroken 4K. Real Granite Belt storm video. Song made with AI. Track: Boots by the Door by Granite Thunder. For warnings, see bom.gov.au. #GraniteBelt #StormClouds"
    },
    "ai": true,
-   "gate_pass": true,
+   "gate_pass": false,
    "sound": {
     "mode": "music_only",
     "song": "Boots by the Door",
@@ -453,7 +453,7 @@
     "pro_editor_score": "94/100 PASS",
     "eyes_ears_sha256": "1bfa95658f1a"
    },
-   "status": "waiting",
+   "status": "set_aside",
    "standby_for_day": 7
   },
   {
@@ -1696,6 +1696,18 @@
   {
    "brand": "gs",
    "date": "2026-12-30",
+   "time": "10:30",
+   "title": "Flash to bang",
+   "clip_id": "w_flash",
+   "platforms": [
+    "tiktok"
+   ],
+   "status": "booked",
+   "cover": "media/w_flash.jpg"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-30",
    "time": "13:00",
    "title": "18 Dec storm cell 1 timelapse",
    "clip_id": "w_b02",
@@ -2554,68 +2566,14 @@
    "sound": "real_sound_only"
   },
   {
-   "id": "w16-d01-tt",
-   "source_id": "GS_W4C_01",
+   "id": "bk-flash-tt",
    "brand": "gs",
    "date": "2026-12-30",
    "time": "10:30",
    "platform": "tiktok",
-   "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
-   "clip_id": "q_gs_w4c_01",
-   "status": "passed checks",
-   "sound": "real_sound_only"
-  },
-  {
-   "id": "w16-d02-tt",
-   "source_id": "GS_TOP30_09",
-   "brand": "gs",
-   "date": "2026-12-30",
-   "time": "10:30",
-   "platform": "tiktok",
-   "title": "Dusk Storm Anvil Sweeping Across the Hills (11 Dec)",
-   "clip_id": "q_gs_top30_09",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "My Name on the Gate"
-  },
-  {
-   "id": "w16-d02-fb",
-   "source_id": "GS_TOP30_09",
-   "brand": "gs",
-   "date": "2026-12-30",
-   "time": "11:30",
-   "platform": "facebook",
-   "title": "Dusk Storm Anvil Sweeping Across the Hills (11 Dec)",
-   "clip_id": "q_gs_top30_09",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "My Name on the Gate"
-  },
-  {
-   "id": "w16-d02-ig",
-   "source_id": "GS_TOP30_09",
-   "brand": "gs",
-   "date": "2026-12-30",
-   "time": "11:30",
-   "platform": "instagram",
-   "title": "Dusk Storm Anvil Sweeping Across the Hills (11 Dec)",
-   "clip_id": "q_gs_top30_09",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "My Name on the Gate"
-  },
-  {
-   "id": "w16-d02-x",
-   "source_id": "GS_TOP30_09",
-   "brand": "gs",
-   "date": "2026-12-30",
-   "time": "12:00",
-   "platform": "x",
-   "title": "Dusk Storm Anvil Sweeping Across the Hills (11 Dec)",
-   "clip_id": "q_gs_top30_09",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "My Name on the Gate"
+   "title": "Flash to bang",
+   "clip_id": "w_flash",
+   "status": "booked"
   },
   {
    "id": "bk-009",
@@ -2628,82 +2586,25 @@
    "status": "booked"
   },
   {
-   "id": "w16-d02-yt",
-   "source_id": "GS_TOP30_09",
+   "id": "w16-d01-tt",
+   "source_id": "GS_W4C_01",
    "brand": "gs",
-   "date": "2026-12-30",
-   "time": "23:30",
-   "platform": "youtube",
-   "title": "Dusk Storm Anvil Sweeping Across the Hills (11 Dec)",
-   "clip_id": "q_gs_top30_09",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "My Name on the Gate"
-  },
-  {
-   "id": "w16-d03-x",
-   "source_id": "W13_GT_01",
-   "brand": "rr",
    "date": "2026-12-31",
-   "time": "00:30",
-   "platform": "x",
-   "title": "Cold Iron Morning — Wave 13 Pilot (Pure Quote · No Waveform)",
-   "clip_id": "w13_gt_01",
+   "time": "10:30",
+   "platform": "tiktok",
+   "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
+   "clip_id": "q_gs_w4c_01",
    "status": "passed checks",
-   "sound": "music_only",
-   "song": "Cold Iron Morning"
+   "sound": "real_sound_only"
   },
   {
-   "id": "w16-d03-yt",
-   "source_id": "W13_GT_01",
-   "brand": "rr",
-   "date": "2026-12-31",
-   "time": "00:30",
-   "platform": "youtube",
-   "title": "Cold Iron Morning — Wave 13 Pilot (Pure Quote · No Waveform)",
-   "clip_id": "w13_gt_01",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "Cold Iron Morning"
-  },
-  {
-   "id": "w16-d03-fb",
-   "source_id": "W13_GT_01",
+   "id": "hold-2026-12-31",
    "brand": "rr",
    "date": "2026-12-31",
    "time": "11:30",
    "platform": "facebook",
-   "title": "Cold Iron Morning — Wave 13 Pilot (Pure Quote · No Waveform)",
-   "clip_id": "w13_gt_01",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "Cold Iron Morning"
-  },
-  {
-   "id": "w16-d03-ig",
-   "source_id": "W13_GT_01",
-   "brand": "rr",
-   "date": "2026-12-31",
-   "time": "11:30",
-   "platform": "instagram",
-   "title": "Cold Iron Morning — Wave 13 Pilot (Pure Quote · No Waveform)",
-   "clip_id": "w13_gt_01",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "Cold Iron Morning"
-  },
-  {
-   "id": "w16-d03-tt",
-   "source_id": "W13_GT_01",
-   "brand": "rr",
-   "date": "2026-12-31",
-   "time": "11:30",
-   "platform": "tiktok",
-   "title": "Cold Iron Morning — Wave 13 Pilot (Pure Quote · No Waveform)",
-   "clip_id": "w13_gt_01",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "Cold Iron Morning"
+   "title": "Granite Thunder: Cold Iron Morning, on hold until the all-real version is ready",
+   "status": "planned"
   },
   {
    "id": "bk-010",
@@ -2716,93 +2617,13 @@
    "status": "booked"
   },
   {
-   "id": "w16-d04-x",
-   "source_id": "W13_GT_03",
-   "brand": "rr",
-   "date": "2027-01-01",
-   "time": "00:30",
-   "platform": "x",
-   "title": "The Porch Light's Still On — Wave 13 Pilot (Pure Quote · No Waveform)",
-   "clip_id": "w13_gt_03",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "The Porch Light's Still On"
-  },
-  {
-   "id": "w16-d04-yt",
-   "source_id": "W13_GT_03",
-   "brand": "rr",
-   "date": "2027-01-01",
-   "time": "00:30",
-   "platform": "youtube",
-   "title": "The Porch Light's Still On — Wave 13 Pilot (Pure Quote · No Waveform)",
-   "clip_id": "w13_gt_03",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "The Porch Light's Still On"
-  },
-  {
-   "id": "w16-d04-fb",
-   "source_id": "W13_GT_03",
+   "id": "hold-2027-01-01",
    "brand": "rr",
    "date": "2027-01-01",
    "time": "11:30",
    "platform": "facebook",
-   "title": "The Porch Light's Still On — Wave 13 Pilot (Pure Quote · No Waveform)",
-   "clip_id": "w13_gt_03",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "The Porch Light's Still On"
-  },
-  {
-   "id": "w16-d04-ig",
-   "source_id": "W13_GT_03",
-   "brand": "rr",
-   "date": "2027-01-01",
-   "time": "11:30",
-   "platform": "instagram",
-   "title": "The Porch Light's Still On — Wave 13 Pilot (Pure Quote · No Waveform)",
-   "clip_id": "w13_gt_03",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "The Porch Light's Still On"
-  },
-  {
-   "id": "w16-d04-tt",
-   "source_id": "W13_GT_03",
-   "brand": "rr",
-   "date": "2027-01-01",
-   "time": "11:30",
-   "platform": "tiktok",
-   "title": "The Porch Light's Still On — Wave 13 Pilot (Pure Quote · No Waveform)",
-   "clip_id": "w13_gt_03",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "The Porch Light's Still On"
-  },
-  {
-   "id": "w16-d05-tt",
-   "source_id": "GS_W4C_02",
-   "brand": "gs",
-   "date": "2027-01-02",
-   "time": "10:30",
-   "platform": "tiktok",
-   "title": "Pink Sunset Cloud-to-Ground Bolt & Real Thunder (12 Dec)",
-   "clip_id": "q_gs_w4c_02",
-   "status": "passed checks",
-   "sound": "real_sound_only"
-  },
-  {
-   "id": "w16-d05-x",
-   "source_id": "GS_W4C_02",
-   "brand": "gs",
-   "date": "2027-01-02",
-   "time": "12:00",
-   "platform": "x",
-   "title": "Pink Sunset Cloud-to-Ground Bolt & Real Thunder (12 Dec)",
-   "clip_id": "q_gs_w4c_02",
-   "status": "passed checks",
-   "sound": "real_sound_only"
+   "title": "Granite Thunder: The Porch Light's Still On, on hold until the all-real version is ready",
+   "status": "planned"
   },
   {
    "id": "bk-011",
@@ -2815,163 +2636,6 @@
    "status": "booked"
   },
   {
-   "id": "w16-d05-fb",
-   "source_id": "GS_W4C_02",
-   "brand": "gs",
-   "date": "2027-01-02",
-   "time": "23:00",
-   "platform": "facebook",
-   "title": "Pink Sunset Cloud-to-Ground Bolt & Real Thunder (12 Dec)",
-   "clip_id": "q_gs_w4c_02",
-   "status": "passed checks",
-   "sound": "real_sound_only"
-  },
-  {
-   "id": "w16-d05-ig",
-   "source_id": "GS_W4C_02",
-   "brand": "gs",
-   "date": "2027-01-02",
-   "time": "23:15",
-   "platform": "instagram",
-   "title": "Pink Sunset Cloud-to-Ground Bolt & Real Thunder (12 Dec)",
-   "clip_id": "q_gs_w4c_02",
-   "status": "passed checks",
-   "sound": "real_sound_only"
-  },
-  {
-   "id": "w16-d05-yt",
-   "source_id": "GS_W4C_02",
-   "brand": "gs",
-   "date": "2027-01-02",
-   "time": "23:30",
-   "platform": "youtube",
-   "title": "Pink Sunset Cloud-to-Ground Bolt & Real Thunder (12 Dec)",
-   "clip_id": "q_gs_w4c_02",
-   "status": "passed checks",
-   "sound": "real_sound_only"
-  },
-  {
-   "id": "w16-d06-tt",
-   "source_id": "GS_W4C_03",
-   "brand": "gs",
-   "date": "2027-01-03",
-   "time": "10:30",
-   "platform": "tiktok",
-   "title": "Towering Storm Cumulus Rolling Over the Valley (14 Dec)",
-   "clip_id": "q_gs_w4c_03",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "Paper Men"
-  },
-  {
-   "id": "w16-d06-fb",
-   "source_id": "GS_W4C_03",
-   "brand": "gs",
-   "date": "2027-01-03",
-   "time": "11:30",
-   "platform": "facebook",
-   "title": "Towering Storm Cumulus Rolling Over the Valley (14 Dec)",
-   "clip_id": "q_gs_w4c_03",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "Paper Men"
-  },
-  {
-   "id": "w16-d06-ig",
-   "source_id": "GS_W4C_03",
-   "brand": "gs",
-   "date": "2027-01-03",
-   "time": "11:30",
-   "platform": "instagram",
-   "title": "Towering Storm Cumulus Rolling Over the Valley (14 Dec)",
-   "clip_id": "q_gs_w4c_03",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "Paper Men"
-  },
-  {
-   "id": "w16-d06-x",
-   "source_id": "GS_W4C_03",
-   "brand": "gs",
-   "date": "2027-01-03",
-   "time": "12:00",
-   "platform": "x",
-   "title": "Towering Storm Cumulus Rolling Over the Valley (14 Dec)",
-   "clip_id": "q_gs_w4c_03",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "Paper Men"
-  },
-  {
-   "id": "w16-d06-yt",
-   "source_id": "GS_W4C_03",
-   "brand": "gs",
-   "date": "2027-01-03",
-   "time": "12:30",
-   "platform": "youtube",
-   "title": "Towering Storm Cumulus Rolling Over the Valley (14 Dec)",
-   "clip_id": "q_gs_w4c_03",
-   "status": "passed checks",
-   "sound": "music_only",
-   "song": "Paper Men"
-  },
-  {
-   "id": "w16-d07-tt",
-   "source_id": "GS_W4C_04",
-   "brand": "gs",
-   "date": "2027-01-04",
-   "time": "10:30",
-   "platform": "tiktok",
-   "title": "Afternoon Storm Deck Sweeping Over the Belt (15 Dec)",
-   "clip_id": "q_gs_w4c_04",
-   "status": "proposed",
-   "sound": "music_only",
-   "song": "Boots by the Door",
-   "standby": true
-  },
-  {
-   "id": "w16-d07-fb",
-   "source_id": "GS_W4C_04",
-   "brand": "gs",
-   "date": "2027-01-04",
-   "time": "11:30",
-   "platform": "facebook",
-   "title": "Afternoon Storm Deck Sweeping Over the Belt (15 Dec)",
-   "clip_id": "q_gs_w4c_04",
-   "status": "proposed",
-   "sound": "music_only",
-   "song": "Boots by the Door",
-   "standby": true
-  },
-  {
-   "id": "w16-d07-ig",
-   "source_id": "GS_W4C_04",
-   "brand": "gs",
-   "date": "2027-01-04",
-   "time": "11:30",
-   "platform": "instagram",
-   "title": "Afternoon Storm Deck Sweeping Over the Belt (15 Dec)",
-   "clip_id": "q_gs_w4c_04",
-   "status": "proposed",
-   "sound": "music_only",
-   "song": "Boots by the Door",
-   "standby": true
-  },
-  {
-   "id": "w16-d07-x",
-   "source_id": "GS_W4C_04",
-   "brand": "gs",
-   "date": "2027-01-04",
-   "time": "12:00",
-   "platform": "x",
-   "title": "Afternoon Storm Deck Sweeping Over the Belt (15 Dec)",
-   "clip_id": "q_gs_w4c_04",
-   "status": "proposed",
-   "sound": "music_only",
-   "song": "Boots by the Door",
-   "standby": true
-  },
-  {
    "id": "bk-012",
    "brand": "gs",
    "date": "2027-01-04",
@@ -2980,20 +2644,6 @@
    "title": "18 Dec storm cell 4 timelapse",
    "clip_id": "w_b08",
    "status": "booked"
-  },
-  {
-   "id": "w16-d07-yt",
-   "source_id": "GS_W4C_04",
-   "brand": "gs",
-   "date": "2027-01-04",
-   "time": "23:30",
-   "platform": "youtube",
-   "title": "Afternoon Storm Deck Sweeping Over the Belt (15 Dec)",
-   "clip_id": "q_gs_w4c_04",
-   "status": "proposed",
-   "sound": "music_only",
-   "song": "Boots by the Door",
-   "standby": true
   }
  ],
  "songs": [
@@ -3731,7 +3381,7 @@
   "gt-outlawking-heelerf100": "Taken out 23 Dec: the dog moves at the wrong speed",
   "gt-outlawking-redf100-v2": "A newer red truck cut went live 22 Dec"
  },
- "plan_note": "6-day gate-locked queue (29 Dec 2026 – 4 Jan 2027 SYD, plus Day 7 standby GS_W4C_04) ready in Approve. Zero 13:00 YouTube collisions, zero stale held waveform rows — nothing publishes until Ryan taps Approve.",
+ "plan_note": "Tonight is ready to approve with the corrected location. The other clips are on hold while repeats and mixed videos are replaced. Nothing posts until you tap Approve.",
  "times": {
   "never": [
    "18:00",
