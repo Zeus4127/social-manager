@@ -42,7 +42,7 @@ function pic(a){var u=(a&&(a.cover||a.image_url))||'';return hasValidThumb(u)?u:
 function whenTxt(w){var m=String(w||'').match(/^(\d{4}-\d\d-\d\d)[T ](\d\d:\d\d)/);if(m)return dlabel(m[1])+', '+t12(m[2]);m=String(w||'').match(/^(\d{4}-\d\d-\d\d)$/);if(m)return dlabel(m[1]);return w?String(w):'Day and time not set yet'}
 function resBadge(a){var w=+a.width,h=+a.height;if(!(w&&h)){var m=String((a.checks||{}).resolution||'').match(/(\d{3,4})\s*[x×]\s*(\d{3,4})/i);if(m){w=+m[1];h=+m[2]}}
   if(!(w&&h))return '';var big=Math.max(w,h),sm=Math.min(w,h);return big>=3000||sm>=2000?'4K':sm>=700?'HD':''}
-function liveQ(){var d=dec();return (D.approve_queue||[]).filter(function(a){return !d[a.id]&&['posted','approved','binned'].indexOf(a.status)<0&&!isBinned(a)})}
+function liveQ(){var d=dec();return (D.approve_queue||[]).filter(function(a){return !d[a.id]&&['posted','approved','binned','set_aside'].indexOf(a.status)<0&&!isBinned(a)})}
 function waiting(){return liveQ().filter(passed)}
 function aiChk(){return liveQ().filter(function(a){return !passed(a)&&mine(a)&&a.ai&&a.video_url}).length}
 function fixingN(){return liveQ().filter(function(a){return !passed(a)&&mine(a)}).length}

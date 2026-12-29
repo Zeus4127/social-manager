@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
-  "updated_at": "2026-12-29T01:01:37+11:00",
-  "updated_by": "horizon-os-s1-live-history-70-30-sync",
+  "updated_at": "2026-12-29T00:37:35Z",
+  "updated_by": "Wave 13 Granite Thunder Pilot Upgrade (Lenovo)",
   "brands": [
     {
       "id": "gs",
@@ -70,6 +70,96 @@
     }
   ],
   "approve_queue": [
+    {
+      "id": "W13_GT_01",
+      "clip_id": "w13_gt_01",
+      "brand": "rr",
+      "title": "Cold Iron Morning — Wave 13 Pilot (Pure Quote · No Waveform)",
+      "cover": "media/w13_gt_01.jpg",
+      "video_url": "media/w13_gt_01.mp4",
+      "seconds": 13,
+      "width": 1080,
+      "height": 1920,
+      "platforms": [
+        "youtube",
+        "instagram",
+        "facebook",
+        "tiktok",
+        "x"
+      ],
+      "slot": "Wave 13 Pilot #1 · Ready for your green-light",
+      "hold_note": "",
+      "caption": "4:45 AM before anyone is awake. What got you through the hardest morning you never talked about?\n\nCold Iron Morning — Granite Thunder (Coming soon).\nSong and some visuals made with AI. Real Granite Belt video too.\n\n#GraniteThunder #CountryMusic #WorkingClass #OutlawCountry",
+      "captions": {
+        "youtube": "4:45 AM before anyone is awake. Cold Iron Morning — Granite Thunder (Coming soon).\nSong and some visuals made with AI. Real Granite Belt video too.\n#GraniteThunder #CountryMusic #Shorts",
+        "instagram": "4:45 AM before anyone is awake. What got you through the hardest morning you never talked about?\n\nCold Iron Morning — Granite Thunder (Coming soon).\nSong and some visuals made with AI. Real Granite Belt video too.\n#GraniteThunder #CountryMusic #WorkingClass",
+        "facebook": "4:45 AM before anyone is awake. What got you through the hardest morning you never talked about?\n\nCold Iron Morning — Granite Thunder (Coming soon).\nSong and some visuals made with AI. Real Granite Belt video too.\n#GraniteThunder #CountryMusic #WorkingClass",
+        "tiktok": "4:45 AM before anyone is awake. Cold Iron Morning — Granite Thunder (Coming soon). Song and some visuals made with AI. Real Granite Belt video too. #GraniteThunder #CountryMusic",
+        "x": "Nobody claps when you get up anyway. Cold Iron Morning — Granite Thunder (Coming soon). Song and some visuals made with AI. Real Granite Belt video too. #GraniteThunder"
+      },
+      "ai": true,
+      "gate_pass": true,
+      "sound": {
+        "mode": "music_only",
+        "song": "Cold Iron Morning",
+        "start_s": 0.0,
+        "label": "Cold Iron Morning (12.5s clean chorus hook, -14 LUFS)"
+      },
+      "checks": {
+        "resolution": "1080x1920 · BT.709 tv · 7.6 Mbps · 0% stretch",
+        "audio": "48 kHz stereo -14.0 LUFS · pure 3-beat quote on screen (0 karaoke lyrics)",
+        "double_up": "Verified never posted · 0 watermark · 0 waveform bar",
+        "ai_meta": "IPTC AI tagged + honest mixed-media disclosure",
+        "qa": "PASS · Gate v2 (0 failures) · Pro Editor Brain (hook_motion 0.731)",
+        "length_split": "Wave 13 Hook 12.5s"
+      },
+      "status": "waiting"
+    },
+    {
+      "id": "W13_GT_03",
+      "clip_id": "w13_gt_03",
+      "brand": "rr",
+      "title": "The Porch Light's Still On — Wave 13 Pilot (Pure Quote · No Waveform)",
+      "cover": "media/w13_gt_03.jpg",
+      "video_url": "media/w13_gt_03.mp4",
+      "seconds": 15,
+      "width": 1080,
+      "height": 1920,
+      "platforms": [
+        "youtube",
+        "instagram",
+        "facebook",
+        "tiktok",
+        "x"
+      ],
+      "slot": "Wave 13 Pilot #2 · Ready for your green-light",
+      "hold_note": "",
+      "caption": "Who left the porch light on for you when you needed it most?\n\nThe Porch Light's Still On — Granite Thunder (Coming soon).\nSong and some visuals made with AI. Real Granite Belt video too.\n\n#GraniteThunder #CountryMusic #ComingHome #RedHeeler",
+      "captions": {
+        "youtube": "Who left the porch light on for you when you needed it most? The Porch Light's Still On — Granite Thunder (Coming soon).\nSong and some visuals made with AI. Real Granite Belt video too.\n#GraniteThunder #CountryMusic #Shorts",
+        "instagram": "Who left the porch light on for you when you needed it most?\n\nThe Porch Light's Still On — Granite Thunder (Coming soon).\nSong and some visuals made with AI. Real Granite Belt video too.\n#GraniteThunder #CountryMusic #ComingHome",
+        "facebook": "Who left the porch light on for you when you needed it most?\n\nThe Porch Light's Still On — Granite Thunder (Coming soon).\nSong and some visuals made with AI. Real Granite Belt video too.\n#GraniteThunder #CountryMusic #ComingHome",
+        "tiktok": "Who left the porch light on for you? The Porch Light's Still On — Granite Thunder (Coming soon). Song and some visuals made with AI. Real Granite Belt video too. #GraniteThunder #CountryMusic",
+        "x": "Someone left the light on for you once. The Porch Light's Still On — Granite Thunder (Coming soon). Song and some visuals made with AI. Real Granite Belt video too. #GraniteThunder"
+      },
+      "ai": true,
+      "gate_pass": true,
+      "sound": {
+        "mode": "music_only",
+        "song": "The Porch Light's Still On",
+        "start_s": 0.0,
+        "label": "The Porch Light's Still On (14.8s clean chorus hook, -14 LUFS)"
+      },
+      "checks": {
+        "resolution": "1080x1920 · BT.709 tv · 7.6 Mbps · 0% stretch",
+        "audio": "48 kHz stereo -14.0 LUFS · pure 3-beat quote on screen (0 karaoke lyrics)",
+        "double_up": "Verified never posted · 0 watermark · 0 waveform bar",
+        "ai_meta": "IPTC AI tagged + honest mixed-media disclosure",
+        "qa": "PASS · Gate v2 (0 failures) · Pro Editor Brain (hook_motion 1.158)",
+        "length_split": "Wave 13 Hook 14.8s"
+      },
+      "status": "waiting"
+    },
     {
       "id": "GS_W4C_01",
       "clip_id": "q_gs_w4c_01",
@@ -148,7 +238,7 @@
         "instagram": "2026-12-30T11:30:00+11:00",
         "tiktok": "2026-12-30T11:30:00+11:00"
       },
-      "hold_note": "",
+      "hold_note": "Parked for Wave 13 upgrade (no waveform bar, character-first truth hook + real Granite Belt 4K).",
       "caption": "You can't buy mercy at the corner store — you find it the morning you finally walk away clean.\n\n\"Leave the bottles in the dust, leave the smoke in the past / Every false escape never built to last.\"\nBottles in the Dust — from 'The Outlaw King' (Coming soon). Songs, music and visuals made with AI.\n\n#GraniteThunder #OutlawCountry #Redemption #CountryMusic",
       "captions": {
         "youtube": "About pouring out the last drop and walking into your first honest morning.\n\n\"Leave the bottles in the dust, leave the smoke in the past / Every false escape never built to last.\"\nTrack 02 preview from Granite Thunder's debut album 'The Outlaw King' — Coming soon.\nSongs, music and visuals made with AI.\n\n#GraniteThunder #OutlawCountry #Redemption #CountryMusic #Shorts",
@@ -174,7 +264,7 @@
         "eyes_ears_sha256": "8a92b00ccd98",
         "length_split": "Hook 12-16s"
       },
-      "status": "waiting"
+      "status": "set_aside"
     },
     {
       "id": "GS_W4C_03",
@@ -254,7 +344,7 @@
         "instagram": "2027-01-01T11:30:00+11:00",
         "tiktok": "2027-01-01T11:30:00+11:00"
       },
-      "hold_note": "",
+      "hold_note": "Parked for Wave 13 upgrade (no waveform bar, character-first truth hook + real Granite Belt 4K).",
       "caption": "You can't buy a man who doesn't worship gold — only bends the knee to the Lord on high.\n\n\"No crown of gold, no silver ring / Just dirt and grace on the Outlaw King.\"\nFlagship preview from 'The Outlaw King' (Coming soon). Songs, music and visuals made with AI.\n\n#GraniteThunder #TheOutlawKing #OutlawCountry #CountryMusic",
       "captions": {
         "youtube": "Flagship title track hook preview from Granite Thunder.\n\n\"No crown of gold, no silver ring / Just dirt and grace on the Outlaw King.\"\nDebut album 'The Outlaw King' — Coming soon.\nSongs, music and visuals made with AI.\n\n#GraniteThunder #TheOutlawKing #OutlawCountry #DarkCountry #Shorts",
@@ -280,7 +370,7 @@
         "eyes_ears_sha256": "5cb3319b1118",
         "length_split": "Flagship 28-35s"
       },
-      "status": "waiting"
+      "status": "set_aside"
     },
     {
       "id": "GS_W4C_02",
@@ -360,7 +450,7 @@
         "instagram": "2027-01-03T11:30:00+11:00",
         "tiktok": "2027-01-03T11:30:00+11:00"
       },
-      "hold_note": "",
+      "hold_note": "Parked for Wave 13 upgrade (no waveform bar, character-first truth hook + real Granite Belt 4K).",
       "caption": "Some nights you realize the greatest miracle in life is seeing a warm light still waiting at the end of the driveway.\n\n\"Thank God the porch light's still on at the end of this road / Thank God she didn't lock the door when I was half-way gone.\"\nFrom 'The Outlaw King' (Coming soon). Songs, music and visuals made with AI.\n\n#GraniteThunder #OutlawCountry #FamilyFirst #CountryMusic",
       "captions": {
         "youtube": "A homecoming song about mercy, family, and making it back before it's too late.\n\n\"Thank God the porch light's still on at the end of this road.\"\nTrack 03 preview from Granite Thunder's debut album 'The Outlaw King' — Coming soon.\nSongs, music and visuals made with AI.\n\n#GraniteThunder #OutlawCountry #FamilyFirst #CountryMusic #Shorts",
@@ -386,7 +476,7 @@
         "eyes_ears_sha256": "79dfbf58c148",
         "length_split": "Hook 12-16s"
       },
-      "status": "waiting"
+      "status": "set_aside"
     },
     {
       "id": "GT_SHORT_04",
@@ -413,7 +503,7 @@
         "instagram": "2027-01-04T11:30:00+11:00",
         "tiktok": "2027-01-04T11:30:00+11:00"
       },
-      "hold_note": "",
+      "hold_note": "Parked for Wave 13 upgrade (no waveform bar, character-first truth hook + real Granite Belt 4K).",
       "caption": "Keep your velvet cage and your hollow throne — we'd rather build a fortress out of dirt and stone.\n\n\"I don't wear no man's leash, I don't answer to fear / I've stood my own ground every single year.\"\nFrom 'The Outlaw King' (Coming soon). Songs, music and visuals made with AI.\n\n#GraniteThunder #OutlawCountry #Freedom #CountryMusic",
       "captions": {
         "youtube": "I render my taxes, I work for my bread — nobody owns the soul in my head.\n\n\"I don't wear no man's leash, I don't answer to fear.\"\nTrack 04 preview from Granite Thunder's debut album 'The Outlaw King' — Coming soon.\nSongs, music and visuals made with AI.\n\n#GraniteThunder #OutlawCountry #Freedom #DarkCountry #Shorts",
@@ -439,7 +529,7 @@
         "eyes_ears_sha256": "6266e088224d",
         "length_split": "Hook 12-16s"
       },
-      "status": "waiting"
+      "status": "set_aside"
     },
     {
       "id": "GS_W4C_04",
@@ -519,7 +609,7 @@
         "instagram": "2027-01-06T11:30:00+11:00",
         "tiktok": "2027-01-06T11:30:00+11:00"
       },
-      "hold_note": "",
+      "hold_note": "Parked for Wave 13 upgrade (no waveform bar, character-first truth hook + real Granite Belt 4K).",
       "caption": "Little boots lined up on the verandah mat — that's the whole reason a protector stands in the gap.\n\n\"There's blood on the wire and mud on my sleeve / I'll stand in the gap so they never have to leave.\"\nFrom 'The Outlaw King' (Coming soon). Songs, music and visuals made with AI.\n\n#GraniteThunder #BloodOnTheWire #OutlawCountry #CountryMusic",
       "captions": {
         "youtube": "A protector's oath about standing watch when the storm rolls over the ridge.\n\n\"There's blood on the wire and mud on my sleeve / I'll stand in the gap so they never have to leave.\"\nTrack 08 preview from 'The Outlaw King' — Coming soon.\nSongs, music and visuals made with AI.\n\n#GraniteThunder #BloodOnTheWire #OutlawCountry #DarkCountry #Shorts",
@@ -545,7 +635,7 @@
         "eyes_ears_sha256": "b2cec5798758",
         "length_split": "Hook 12-16s"
       },
-      "status": "waiting"
+      "status": "set_aside"
     },
     {
       "id": "GS_TOP30_09",
@@ -625,7 +715,7 @@
         "instagram": "2027-01-08T11:30:00+11:00",
         "tiktok": "2027-01-08T11:30:00+11:00"
       },
-      "hold_note": "",
+      "hold_note": "Parked for Wave 13 upgrade (no waveform bar, character-first truth hook + real Granite Belt 4K).",
       "caption": "Ten hard winters carved into red clay dirt — knowing everything you stand on was earned honestly.\n\n\"Yeah, there's salt on the collar and there's gold in the ground / We earned every acre on the winning side.\"\nFrom 'The Outlaw King' (Coming soon). Songs, music and visuals made with AI.\n\n#GraniteThunder #SaltOnTheCollar #OutlawCountry #CountryMusic",
       "captions": {
         "youtube": "For the ones who kept digging when the sky came down and built a life from faith and a spark.\n\n\"Yeah, there's salt on the collar and there's gold in the ground.\"\nTrack 09 preview from 'The Outlaw King' — Coming soon.\nSongs, music and visuals made with AI.\n\n#GraniteThunder #SaltOnTheCollar #OutlawCountry #HardWork #Shorts",
@@ -651,7 +741,7 @@
         "eyes_ears_sha256": "e6537b53f2f5",
         "length_split": "Hook 12-16s"
       },
-      "status": "waiting"
+      "status": "set_aside"
     },
     {
       "id": "GS_W4C_05",
@@ -731,7 +821,7 @@
         "instagram": "2027-01-10T11:30:00+11:00",
         "tiktok": "2027-01-10T11:30:00+11:00"
       },
-      "hold_note": "",
+      "hold_note": "Parked for Wave 13 upgrade (no waveform bar, character-first truth hook + real Granite Belt 4K).",
       "caption": "When the floodwater climbs up the creek and the hard winds howl, deep roots hold the ground.\n\n\"Where the redgum stands, the roots run deep / Through the granite and the clay while the whole world sleeps.\"\nFrom 'The Outlaw King' (Coming soon). Songs, music and visuals made with AI.\n\n#GraniteThunder #WhereTheRedgumStands #OutlawCountry #CountryMusic",
       "captions": {
         "youtube": "Never fold to the storm, never run from the fire.\n\n\"Where the redgum stands, the roots run deep / Through the granite and the clay while the whole world sleeps.\"\nTrack 10 preview from 'The Outlaw King' — Coming soon.\nSongs, music and visuals made with AI.\n\n#GraniteThunder #WhereTheRedgumStands #OutlawCountry #DarkCountry #Shorts",
@@ -757,7 +847,7 @@
         "eyes_ears_sha256": "f13f2a559d64",
         "length_split": "Flagship 28-35s"
       },
-      "status": "waiting"
+      "status": "set_aside"
     },
     {
       "id": "GT_SHORT_01",
@@ -784,7 +874,7 @@
         "instagram": "2027-01-11T11:30:00+11:00",
         "tiktok": "2027-01-11T11:30:00+11:00"
       },
-      "hold_note": "",
+      "hold_note": "Parked for Wave 13 upgrade (no waveform bar, character-first truth hook + real Granite Belt 4K).",
       "caption": "For the ones who turn the key before sunrise and keep every promise without a crowd watching.\n\n\"Cold iron morning, dark red dirt / You learn what a man's made of where it hurts.\"\nCold Iron Morning — from our debut album 'The Outlaw King' (Coming soon). Songs, music and visuals made with AI.\n\n#GraniteThunder #OutlawCountry #WorkingMan #CountryMusic",
       "captions": {
         "youtube": "For every working soul who laces up in the freezing dark before sunrise.\n\n\"Cold iron morning, dark red dirt / You learn what a man's made of where it hurts.\"\nTrack 01 preview from Granite Thunder's debut album 'The Outlaw King' — Coming soon.\nSongs, music and visuals made with AI.\n\n#GraniteThunder #OutlawCountry #DarkCountry #WorkingMan #Shorts",
@@ -810,7 +900,7 @@
         "eyes_ears_sha256": "a0ab9d933555",
         "length_split": "Hook 12-16s"
       },
-      "status": "waiting"
+      "status": "set_aside"
     },
     {
       "id": "GS_TOP30_02",
@@ -2635,7 +2725,7 @@
       "platform": "youtube",
       "title": "Bottles in the Dust — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_02",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d02-x",
@@ -2646,7 +2736,7 @@
       "platform": "x",
       "title": "Bottles in the Dust — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_02",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d02-fa",
@@ -2657,7 +2747,7 @@
       "platform": "facebook",
       "title": "Bottles in the Dust — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_02",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d02-in",
@@ -2668,7 +2758,7 @@
       "platform": "instagram",
       "title": "Bottles in the Dust — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_02",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d02-ti",
@@ -2679,7 +2769,7 @@
       "platform": "tiktok",
       "title": "Bottles in the Dust — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_02",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d03-ti",
@@ -2745,7 +2835,7 @@
       "platform": "youtube",
       "title": "The Outlaw King — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_07",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d04-x",
@@ -2756,7 +2846,7 @@
       "platform": "x",
       "title": "The Outlaw King — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_07",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d04-fa",
@@ -2767,7 +2857,7 @@
       "platform": "facebook",
       "title": "The Outlaw King — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_07",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d04-in",
@@ -2778,7 +2868,7 @@
       "platform": "instagram",
       "title": "The Outlaw King — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_07",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d04-ti",
@@ -2789,7 +2879,7 @@
       "platform": "tiktok",
       "title": "The Outlaw King — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_07",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d05-ti",
@@ -2855,7 +2945,7 @@
       "platform": "youtube",
       "title": "The Porch Light's Still On — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_03",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d06-x",
@@ -2866,7 +2956,7 @@
       "platform": "x",
       "title": "The Porch Light's Still On — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_03",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d06-fa",
@@ -2877,7 +2967,7 @@
       "platform": "facebook",
       "title": "The Porch Light's Still On — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_03",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d06-in",
@@ -2888,7 +2978,7 @@
       "platform": "instagram",
       "title": "The Porch Light's Still On — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_03",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d06-ti",
@@ -2899,7 +2989,7 @@
       "platform": "tiktok",
       "title": "The Porch Light's Still On — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_03",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d07-yo",
@@ -2910,7 +3000,7 @@
       "platform": "youtube",
       "title": "No Man's Leash — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_04",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d07-x",
@@ -2921,7 +3011,7 @@
       "platform": "x",
       "title": "No Man's Leash — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_04",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d07-fa",
@@ -2932,7 +3022,7 @@
       "platform": "facebook",
       "title": "No Man's Leash — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_04",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d07-in",
@@ -2943,7 +3033,7 @@
       "platform": "instagram",
       "title": "No Man's Leash — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_04",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d07-ti",
@@ -2954,7 +3044,7 @@
       "platform": "tiktok",
       "title": "No Man's Leash — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_04",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d08-ti",
@@ -3020,7 +3110,7 @@
       "platform": "youtube",
       "title": "Blood on the Wire — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_08",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d09-x",
@@ -3031,7 +3121,7 @@
       "platform": "x",
       "title": "Blood on the Wire — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_08",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d09-fa",
@@ -3042,7 +3132,7 @@
       "platform": "facebook",
       "title": "Blood on the Wire — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_08",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d09-in",
@@ -3053,7 +3143,7 @@
       "platform": "instagram",
       "title": "Blood on the Wire — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_08",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d09-ti",
@@ -3064,7 +3154,7 @@
       "platform": "tiktok",
       "title": "Blood on the Wire — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_08",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d10-ti",
@@ -3130,7 +3220,7 @@
       "platform": "youtube",
       "title": "Salt on the Collar — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_09",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d11-x",
@@ -3141,7 +3231,7 @@
       "platform": "x",
       "title": "Salt on the Collar — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_09",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d11-fa",
@@ -3152,7 +3242,7 @@
       "platform": "facebook",
       "title": "Salt on the Collar — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_09",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d11-in",
@@ -3163,7 +3253,7 @@
       "platform": "instagram",
       "title": "Salt on the Collar — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_09",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d11-ti",
@@ -3174,7 +3264,7 @@
       "platform": "tiktok",
       "title": "Salt on the Collar — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_09",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d12-ti",
@@ -3240,7 +3330,7 @@
       "platform": "youtube",
       "title": "Where the Redgum Stands — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_10",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d13-x",
@@ -3251,7 +3341,7 @@
       "platform": "x",
       "title": "Where the Redgum Stands — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_10",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d13-fa",
@@ -3262,7 +3352,7 @@
       "platform": "facebook",
       "title": "Where the Redgum Stands — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_10",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d13-in",
@@ -3273,7 +3363,7 @@
       "platform": "instagram",
       "title": "Where the Redgum Stands — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_10",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d13-ti",
@@ -3284,7 +3374,7 @@
       "platform": "tiktok",
       "title": "Where the Redgum Stands — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_10",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d14-yo",
@@ -3295,7 +3385,7 @@
       "platform": "youtube",
       "title": "Cold Iron Morning — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_01",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d14-x",
@@ -3306,7 +3396,7 @@
       "platform": "x",
       "title": "Cold Iron Morning — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_01",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d14-fa",
@@ -3317,7 +3407,7 @@
       "platform": "facebook",
       "title": "Cold Iron Morning — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_01",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d14-in",
@@ -3328,7 +3418,7 @@
       "platform": "instagram",
       "title": "Cold Iron Morning — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_01",
-      "status": "suggested"
+      "status": "held"
     },
     {
       "id": "wa-d14-ti",
@@ -3339,7 +3429,7 @@
       "platform": "tiktok",
       "title": "Cold Iron Morning — Granite Thunder (Album 1 Preview)",
       "clip_id": "q_gt_short_01",
-      "status": "suggested"
+      "status": "held"
     }
   ],
   "songs": [
@@ -3697,6 +3787,24 @@
     ]
   },
   "clips": [
+    {
+      "id": "w13_gt_01",
+      "code": "W13_GT_01",
+      "brand": "rr",
+      "title": "Cold Iron Morning — Wave 13 Pilot (Character + Truth Hook)",
+      "video_url": "media/w13_gt_01.mp4",
+      "cover": "media/w13_gt_01.jpg",
+      "seconds": 13
+    },
+    {
+      "id": "w13_gt_03",
+      "code": "W13_GT_03",
+      "brand": "rr",
+      "title": "The Porch Light's Still On — Wave 13 Pilot (Character + Truth Hook)",
+      "video_url": "media/w13_gt_03.mp4",
+      "cover": "media/w13_gt_03.jpg",
+      "seconds": 15
+    },
     {
       "id": "w_b08",
       "code": "B08",

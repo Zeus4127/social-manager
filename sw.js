@@ -1,10 +1,10 @@
 /* Social Manager Service Worker — offline shell + self-refreshing covers */
 var OWN = 'social-manager-';
-var V = OWN + '2026122914m2';
+var V = OWN + '2026122914m3';
 var CORE = [
   'index.html',
-  'app.css?v=2026122914m2',
-  'app.js?v=2026122914m2'
+  'app.css?v=2026122914m3',
+  'app.js?v=2026122914m3'
 ];
 
 self.addEventListener('install', function (e) {
