@@ -1,7 +1,7 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-29T18:05:48+11:00",
- "updated_by": "Queue fault fixes 29 Dec, part 2",
+ "updated_at": "2026-12-29T19:25:31+11:00",
+ "updated_by": "Repeat check fix 29 Dec, part 3",
  "brands": [
   {
    "id": "gs",
@@ -97,28 +97,19 @@
    "width": 1080,
    "height": 1920,
    "platforms": [
-    "facebook",
     "instagram",
-    "tiktok",
-    "youtube",
     "x"
    ],
-   "slot": "Tue 29 Dec: FB 23:00 · IG 23:15 · YT 23:30 · X 23:45 · TikTok Thu 31 Dec 10:30 SYD",
+   "slot": "Tue 29 Dec: IG 23:15 · X 23:45 SYD (already booked: FB 23:00 · YT 23:30)",
    "scheduled_slots_syd": {
-    "facebook": "2026-12-29T23:00:00+11:00",
     "instagram": "2026-12-29T23:15:00+11:00",
-    "youtube": "2026-12-29T23:30:00+11:00",
-    "x": "2026-12-29T23:45:00+11:00",
-    "tiktok": "2026-12-31T10:30:00+11:00"
+    "x": "2026-12-29T23:45:00+11:00"
    },
    "hold_note": "",
-   "caption": "Massive branching daytime lightning bolt tearing straight across a Queensland hillside — wait for the real thunder crack about five seconds later. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #RealThunder",
+   "caption": "Massive branching daytime lightning bolt over a Queensland hillside. Wait for the real thunder nearly six seconds later. 100% real unbroken storm footage, real camera sound. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #RealThunder",
    "captions": {
-    "facebook": "Massive branching daytime lightning bolt tearing straight across a Queensland hillside — wait for the real thunder crack about five seconds later. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #RealThunder",
-    "instagram": "Massive branching daytime lightning bolt tearing straight across a Queensland hillside — wait for the real thunder crack about five seconds later. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #RealThunder",
-    "youtube": "Massive branching daytime lightning bolt tearing straight across a Queensland hillside — wait for the real thunder crack about five seconds later. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #RealThunder",
-    "tiktok": "Massive branching daytime lightning bolt tearing straight across a Queensland hillside — wait for the real thunder crack about five seconds later. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #RealThunder",
-    "x": "Massive branching daytime lightning bolt over a Queensland hillside + real thunder about 5s later. 100% real unbroken storm footage, real camera sound. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms"
+    "instagram": "Massive branching daytime lightning bolt over a Queensland hillside. Wait for the real thunder nearly six seconds later. 100% real unbroken storm footage, real camera sound. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #RealThunder",
+    "x": "Massive branching daytime lightning bolt over a Queensland hillside. Real thunder nearly six seconds later. 100% real unbroken storm footage, real camera sound. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms"
    },
    "ai": false,
    "gate_pass": true,
@@ -131,11 +122,10 @@
    "checks": {
     "resolution": "1080x1920 (3197 kbps preview / 6118 kbps master)",
     "audio": "48 kHz stereo -14 LUFS (LRA=20 real thunder)",
-    "double_up": "Verified never posted · 6/6 variety-locked (0 angle/sky/day repeats)",
+    "double_up": "Same storm day as four videos already booked on YouTube (30 Dec, 31 Dec, 2 Jan, 4 Jan). Off TikTok on 31 Dec for that reason",
     "ai_meta": "100% real camera footage & real thunder (No AI)",
     "qa": "pass",
-    "pro_editor_score": "94/100 PASS",
-    "eyes_ears_sha256": "b1b85f4abbdf"
+    "eyes_ears_sha256": "e6a790951db3"
    },
    "status": "waiting",
    "sources": [
@@ -161,16 +151,16 @@
     "facebook",
     "instagram"
    ],
-   "slot": "Wed 30 Dec: FB/IG 11:30 SYD",
+   "slot": "Thu 31 Dec: FB/IG 11:30 SYD",
    "scheduled_slots_syd": {
-    "facebook": "2026-12-30T11:30:00+11:00",
-    "instagram": "2026-12-30T11:30:00+11:00"
+    "facebook": "2026-12-31T11:30:00+11:00",
+    "instagram": "2026-12-31T11:30:00+11:00"
    },
-   "hold_note": "New clip. Waiting for an independent check before you can approve it.",
-   "caption": "A ribbon of gold cloud drifting over the palms on Christmas Eve, Queensland. Timelapse, 12 times real speed. Real Aussie storm video. Song made with AI. Track: Stone Under the River by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Timelapse #Sunset #QueenslandSkies #Clouds",
+   "hold_note": "Video passed an independent check (88/100). Moved from Wednesday to Thursday and one caption phrase corrected. Waiting for the final sign-off before you can approve it.",
+   "caption": "A ribbon of gold cloud drifting over the palms on Christmas Eve, Queensland. Timelapse, 12 times real speed. Real Queensland sky video. Song made with AI. Track: Stone Under the River by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Timelapse #Sunset #QueenslandSkies #Clouds",
    "captions": {
-    "facebook": "A ribbon of gold cloud drifting over the palms on Christmas Eve, Queensland. Timelapse, 12 times real speed. Real Aussie storm video. Song made with AI. Track: Stone Under the River by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Timelapse #Sunset #QueenslandSkies #Clouds",
-    "instagram": "A ribbon of gold cloud drifting over the palms on Christmas Eve, Queensland. Timelapse, 12 times real speed. Real Aussie storm video. Song made with AI. Track: Stone Under the River by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Timelapse #Sunset #QueenslandSkies #Clouds"
+    "facebook": "A ribbon of gold cloud drifting over the palms on Christmas Eve, Queensland. Timelapse, 12 times real speed. Real Queensland sky video. Song made with AI. Track: Stone Under the River by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Timelapse #Sunset #QueenslandSkies #Clouds",
+    "instagram": "A ribbon of gold cloud drifting over the palms on Christmas Eve, Queensland. Timelapse, 12 times real speed. Real Queensland sky video. Song made with AI. Track: Stone Under the River by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Timelapse #Sunset #QueenslandSkies #Clouds"
    },
    "ai": true,
    "gate_pass": false,
@@ -192,7 +182,76 @@
    "checks": {
     "resolution": "1080x1920 (about 3700 kbps preview / 18000 kbps master)",
     "audio": "48 kHz stereo -14 LUFS",
-    "double_up": "Sky compared with 28 posted or booked videos, no match on these platforms",
+    "double_up": "No match on Facebook or Instagram. Same evening and same yard as the Christmas Eve sunset video on YouTube (27 Dec), which is far enough back by Thursday",
+    "ai_meta": "IPTC tagged: Real Queensland storm video. Song made with AI",
+    "qa": "Video gate v2 PASS. Independent check passed the video on 29 Dec; final sign-off still to do"
+   },
+   "status": "waiting"
+  },
+  {
+   "id": "GS_W17_01",
+   "clip_id": "q_gs_w17_01",
+   "brand": "gs",
+   "title": "Four Lightning Flashes, One Evening (12 Dec)",
+   "cover": "media/q_gs_w17_01.jpg",
+   "video_url": "media/q_gs_w17_01.mp4",
+   "seconds": 10.1,
+   "width": 1080,
+   "height": 1920,
+   "platforms": [
+    "facebook",
+    "instagram"
+   ],
+   "slot": "Sun 3 Jan: FB/IG 11:30 SYD",
+   "scheduled_slots_syd": {
+    "facebook": "2027-01-03T11:30:00+11:00",
+    "instagram": "2027-01-03T11:30:00+11:00"
+   },
+   "hold_note": "New clip. Waiting for an independent check before you can approve it.",
+   "caption": "Four lightning flashes from one Queensland evening, 12 December. Short cuts, all at real speed. Real Queensland storm video. Song made with AI. Track: No Man's Leash by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #StormClouds",
+   "captions": {
+    "facebook": "Four lightning flashes from one Queensland evening, 12 December. Short cuts, all at real speed. Real Queensland storm video. Song made with AI. Track: No Man's Leash by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #StormClouds",
+    "instagram": "Four lightning flashes from one Queensland evening, 12 December. Short cuts, all at real speed. Real Queensland storm video. Song made with AI. Track: No Man's Leash by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #StormClouds"
+   },
+   "ai": true,
+   "gate_pass": false,
+   "sources": [
+    {
+     "raw": "20261212_185702.mp4",
+     "start_s": 32.1,
+     "end_s": 34.6,
+     "kind": "real"
+    },
+    {
+     "raw": "20261212_185832.mp4",
+     "start_s": 37.9,
+     "end_s": 40.5,
+     "kind": "real"
+    },
+    {
+     "raw": "20261212_185934.mp4",
+     "start_s": 25.2,
+     "end_s": 27.8,
+     "kind": "real"
+    },
+    {
+     "raw": "20261212_190143.mp4",
+     "start_s": 57.15,
+     "end_s": 59.55,
+     "kind": "real"
+    }
+   ],
+   "speed": 1,
+   "sound": {
+    "mode": "music_only",
+    "song": "No Man's Leash",
+    "start_s": 163.2,
+    "label": "music only, No Man's Leash (chorus hook)"
+   },
+   "checks": {
+    "resolution": "1080x1920 (about 3700 kbps preview / 17000 kbps master)",
+    "audio": "48 kHz stereo -14 LUFS",
+    "double_up": "No picture match with any posted or booked storm video on file. Same evening as older posts from 19 to 23 Dec, all outside the last five. Two of the posted videos could only be compared by their cover picture",
     "ai_meta": "IPTC tagged: Real Queensland storm video. Song made with AI",
     "qa": "Video gate v2 PASS. Independent eyes and ears check still to do"
    },
@@ -213,13 +272,9 @@
     "youtube",
     "tiktok"
    ],
-   "slot": "Wed 30 Dec: X 12:00 · YT 23:30 · TikTok Fri 1 Jan 10:30 SYD",
-   "scheduled_slots_syd": {
-    "x": "2026-12-30T12:00:00+11:00",
-    "youtube": "2026-12-30T23:30:00+11:00",
-    "tiktok": "2027-01-01T10:30:00+11:00"
-   },
-   "hold_note": "",
+   "slot": "Off the queue",
+   "scheduled_slots_syd": {},
+   "hold_note": "Taken off 29 Dec: repeats storm cloud footage already posted on 18 Dec. Kept on file, not deleted.",
    "caption": "Massive glowing dusk storm anvil spreading wide over the Granite Belt, QLD hills as the sun dropped behind the range. Real Granite Belt storm video. Song made with AI. Track: My Name on the Gate by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #GraniteBelt #StormAnvil #QueenslandSkies #Weather",
    "captions": {
     "x": "Glowing dusk storm anvil over the Granite Belt, QLD hills. Real Granite Belt storm video. Song made with AI. Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #GraniteBelt #StormAnvil",
@@ -227,7 +282,7 @@
     "tiktok": "Massive glowing dusk storm anvil spreading wide over the Granite Belt, QLD hills as the sun dropped behind the range. Real Granite Belt storm video. Song made with AI. Track: My Name on the Gate by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #GraniteBelt #StormAnvil #QueenslandSkies #Weather"
    },
    "ai": true,
-   "gate_pass": true,
+   "gate_pass": false,
    "sound": {
     "mode": "music_only",
     "song": "My Name on the Gate",
@@ -237,13 +292,13 @@
    "checks": {
     "resolution": "1080x1920 (3283 kbps preview / 14370 kbps master)",
     "audio": "48 kHz stereo -14 LUFS",
-    "double_up": "Already on Facebook and Instagram (18 Dec), so left off both. New for X, YouTube and TikTok",
+    "double_up": "Same footage as the storm top video already on Facebook and Instagram (18 Dec)",
     "ai_meta": "IPTC Hybrid AI-song tagged (Real Granite Belt video. Song made with AI) + Official API auto-disclosure",
     "qa": "pass",
     "eyes_ears_sha256": "a54150acc219",
     "pro_editor_score": "91/100 PASS"
    },
-   "status": "waiting",
+   "status": "set_aside",
    "speed": 1,
    "sources": [
     {
@@ -270,14 +325,9 @@
     "facebook",
     "instagram"
    ],
-   "slot": "Sat 2 Jan: TT 10:30 · X 12:00 · FB 23:00 · IG 23:15 SYD",
-   "scheduled_slots_syd": {
-    "tiktok": "2027-01-02T10:30:00+11:00",
-    "x": "2027-01-02T12:00:00+11:00",
-    "facebook": "2027-01-02T23:00:00+11:00",
-    "instagram": "2027-01-02T23:15:00+11:00"
-   },
-   "hold_note": "New clip. Waiting for an independent check before you can approve it.",
+   "slot": "Off the queue",
+   "scheduled_slots_syd": {},
+   "hold_note": "Dropped 29 Dec: it is the same shot as the 18 Dec storm video already booked on YouTube for 2 Jan. Kept on file, not deleted.",
    "caption": "Blink and you miss it. Lightning hits the ground under a dark storm near a Queensland hillside. One unbroken shot at real speed. Real Aussie storm video. Song made with AI. Track: Glass in the Gravel by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #StormClouds",
    "captions": {
     "tiktok": "Blink and you miss it. Lightning hits the ground under a dark storm near a Queensland hillside. One unbroken shot at real speed. Real Aussie storm video. Song made with AI. Track: Glass in the Gravel by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #StormClouds",
@@ -305,11 +355,11 @@
    "checks": {
     "resolution": "1080x1920 (about 3700 kbps preview / 18000 kbps master)",
     "audio": "48 kHz stereo -14 LUFS",
-    "double_up": "Sky compared with 28 posted or booked videos, no match on these platforms",
+    "double_up": "Same shot as the 18 Dec storm cell 3 video booked on YouTube for 2 Jan. Also the same storm day as GS_W4C_01 and three other booked YouTube videos",
     "ai_meta": "IPTC tagged: Real Queensland storm video. Song made with AI",
     "qa": "Video gate v2 PASS. Independent eyes and ears check still to do"
    },
-   "status": "waiting"
+   "status": "set_aside"
   },
   {
    "id": "GS_W16_03",
@@ -327,14 +377,9 @@
     "instagram",
     "x"
    ],
-   "slot": "Sun 3 Jan: TT 10:30 · FB/IG 11:30 · X 12:00 SYD",
-   "scheduled_slots_syd": {
-    "tiktok": "2027-01-03T10:30:00+11:00",
-    "facebook": "2027-01-03T11:30:00+11:00",
-    "instagram": "2027-01-03T11:30:00+11:00",
-    "x": "2027-01-03T12:00:00+11:00"
-   },
-   "hold_note": "New clip. Waiting for an independent check before you can approve it.",
+   "slot": "On hold until after 4 Jan",
+   "scheduled_slots_syd": {},
+   "hold_note": "On hold until after 4 Jan: the sky is too close to the YouTube video booked for 30 Dec, and it is the same evening as Thursday's gold cloud clip. The ending also needs a shorter cut.",
    "caption": "Sun rays fanning out from under a dark storm deck in Queensland. Timelapse, 10 times real speed. Real Aussie storm video. Song made with AI. Track: Burn the Old Map by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Timelapse #SunRays #StormClouds #QueenslandSkies",
    "captions": {
     "tiktok": "Sun rays fanning out from under a dark storm deck in Queensland. Timelapse, 10 times real speed. Real Aussie storm video. Song made with AI. Track: Burn the Old Map by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Timelapse #SunRays #StormClouds #QueenslandSkies",
@@ -362,11 +407,11 @@
    "checks": {
     "resolution": "1080x1920 (about 3700 kbps preview / 18000 kbps master)",
     "audio": "48 kHz stereo -14 LUFS",
-    "double_up": "Sky compared with 28 posted or booked videos, no match on these platforms",
+    "double_up": "Sky too close to the 18 Dec storm cell 1 video booked on YouTube for 30 Dec. Same evening as the sunset video on YouTube (27 Dec) and GS_W16_01 on Facebook and Instagram",
     "ai_meta": "IPTC tagged: Real Queensland storm video. Song made with AI",
     "qa": "Video gate v2 PASS. Independent eyes and ears check still to do"
    },
-   "status": "waiting"
+   "status": "set_aside"
   },
   {
    "id": "GS_W16_04",
@@ -385,15 +430,9 @@
     "x",
     "youtube"
    ],
-   "slot": "Mon 4 Jan: TT 10:30 · FB/IG 11:30 · X 12:00 · YT 23:30 SYD",
-   "scheduled_slots_syd": {
-    "tiktok": "2027-01-04T10:30:00+11:00",
-    "facebook": "2027-01-04T11:30:00+11:00",
-    "instagram": "2027-01-04T11:30:00+11:00",
-    "x": "2027-01-04T12:00:00+11:00",
-    "youtube": "2027-01-04T23:30:00+11:00"
-   },
-   "hold_note": "New clip. Waiting for an independent check before you can approve it.",
+   "slot": "On hold until after 4 Jan",
+   "scheduled_slots_syd": {},
+   "hold_note": "On hold until after 4 Jan: same hill and same storm day as GS_W4C_01 and the YouTube video booked for 4 Jan.",
    "caption": "A forked bolt drops behind a dark Queensland hill at dusk. One unbroken shot at real speed. Real Aussie storm video. Song made with AI. Track: Boots by the Door by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #BlueHour",
    "captions": {
     "tiktok": "A forked bolt drops behind a dark Queensland hill at dusk. One unbroken shot at real speed. Real Aussie storm video. Song made with AI. Track: Boots by the Door by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #BlueHour",
@@ -422,11 +461,11 @@
    "checks": {
     "resolution": "1080x1920 (about 3700 kbps preview / 18000 kbps master)",
     "audio": "48 kHz stereo -14 LUFS",
-    "double_up": "Sky compared with 28 posted or booked videos, no match on these platforms",
+    "double_up": "Same camera angle as the 18 Dec storm cell 4 video booked on YouTube for 4 Jan and GS_W4C_01. Same storm day as all four booked YouTube videos",
     "ai_meta": "IPTC tagged: Real Queensland storm video. Song made with AI",
     "qa": "Video gate v2 PASS. Independent eyes and ears check still to do"
    },
-   "status": "waiting"
+   "status": "set_aside"
   },
   {
    "id": "W13_GT_01",
@@ -1931,6 +1970,30 @@
   },
   {
    "brand": "gs",
+   "date": "2026-12-29",
+   "time": "23:00",
+   "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
+   "clip_id": "q_gs_w4c_01",
+   "platforms": [
+    "facebook"
+   ],
+   "status": "booked",
+   "cover": "media/q_gs_w4c_01.jpg"
+  },
+  {
+   "brand": "gs",
+   "date": "2026-12-29",
+   "time": "23:30",
+   "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
+   "clip_id": "q_gs_w4c_01",
+   "platforms": [
+    "youtube"
+   ],
+   "status": "booked",
+   "cover": "media/q_gs_w4c_01.jpg"
+  },
+  {
+   "brand": "gs",
    "date": "2026-12-30",
    "time": "10:30",
    "title": "Flash to bang",
@@ -2762,7 +2825,7 @@
    "platform": "facebook",
    "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
    "clip_id": "q_gs_w4c_01",
-   "status": "passed checks",
+   "status": "booked",
    "sound": "real_sound_only"
   },
   {
@@ -2786,7 +2849,7 @@
    "platform": "youtube",
    "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
    "clip_id": "q_gs_w4c_01",
-   "status": "passed checks",
+   "status": "booked",
    "sound": "real_sound_only"
   },
   {
@@ -2812,42 +2875,6 @@
    "status": "booked"
   },
   {
-   "id": "w16-w16_01-fb",
-   "source_id": "GS_W16_01",
-   "brand": "gs",
-   "date": "2026-12-30",
-   "time": "11:30",
-   "platform": "facebook",
-   "title": "Gold Cloud Ribbon at Sunset (24 Dec Timelapse)",
-   "clip_id": "q_gs_w16_01",
-   "status": "made",
-   "sound": "music_only"
-  },
-  {
-   "id": "w16-w16_01-ig",
-   "source_id": "GS_W16_01",
-   "brand": "gs",
-   "date": "2026-12-30",
-   "time": "11:30",
-   "platform": "instagram",
-   "title": "Gold Cloud Ribbon at Sunset (24 Dec Timelapse)",
-   "clip_id": "q_gs_w16_01",
-   "status": "made",
-   "sound": "music_only"
-  },
-  {
-   "id": "w16-top30_09-x",
-   "source_id": "GS_TOP30_09",
-   "brand": "gs",
-   "date": "2026-12-30",
-   "time": "12:00",
-   "platform": "x",
-   "title": "Dusk Storm Anvil Over the Hills (11 Dec)",
-   "clip_id": "q_gs_top30_09",
-   "status": "passed checks",
-   "sound": "music_only"
-  },
-  {
    "id": "bk-009",
    "brand": "gs",
    "date": "2026-12-30",
@@ -2858,28 +2885,16 @@
    "status": "booked"
   },
   {
-   "id": "w16-top30_09-yt",
-   "source_id": "GS_TOP30_09",
-   "brand": "gs",
-   "date": "2026-12-30",
-   "time": "23:30",
-   "platform": "youtube",
-   "title": "Dusk Storm Anvil Over the Hills (11 Dec)",
-   "clip_id": "q_gs_top30_09",
-   "status": "passed checks",
-   "sound": "music_only"
-  },
-  {
-   "id": "w16-d01-tt",
-   "source_id": "GS_W4C_01",
+   "id": "w16-w16_01-fb",
+   "source_id": "GS_W16_01",
    "brand": "gs",
    "date": "2026-12-31",
-   "time": "10:30",
-   "platform": "tiktok",
-   "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
-   "clip_id": "q_gs_w4c_01",
-   "status": "passed checks",
-   "sound": "real_sound_only"
+   "time": "11:30",
+   "platform": "facebook",
+   "title": "Gold Cloud Ribbon at Sunset (24 Dec Timelapse)",
+   "clip_id": "q_gs_w16_01",
+   "status": "made",
+   "sound": "music_only"
   },
   {
    "id": "hold-2026-12-31",
@@ -2889,6 +2904,18 @@
    "platform": "facebook",
    "title": "Granite Thunder: Cold Iron Morning, on hold until the all-real version is ready",
    "status": "planned"
+  },
+  {
+   "id": "w16-w16_01-ig",
+   "source_id": "GS_W16_01",
+   "brand": "gs",
+   "date": "2026-12-31",
+   "time": "11:30",
+   "platform": "instagram",
+   "title": "Gold Cloud Ribbon at Sunset (24 Dec Timelapse)",
+   "clip_id": "q_gs_w16_01",
+   "status": "made",
+   "sound": "music_only"
   },
   {
    "id": "bk-010",
@@ -2901,18 +2928,6 @@
    "status": "booked"
   },
   {
-   "id": "w16-top30_09-tt",
-   "source_id": "GS_TOP30_09",
-   "brand": "gs",
-   "date": "2027-01-01",
-   "time": "10:30",
-   "platform": "tiktok",
-   "title": "Dusk Storm Anvil Over the Hills (11 Dec)",
-   "clip_id": "q_gs_top30_09",
-   "status": "passed checks",
-   "sound": "music_only"
-  },
-  {
    "id": "hold-2027-01-01",
    "brand": "rr",
    "date": "2027-01-01",
@@ -2920,30 +2935,6 @@
    "platform": "facebook",
    "title": "Granite Thunder: The Porch Light's Still On, on hold until the all-real version is ready",
    "status": "planned"
-  },
-  {
-   "id": "w16-w16_02-tt",
-   "source_id": "GS_W16_02",
-   "brand": "gs",
-   "date": "2027-01-02",
-   "time": "10:30",
-   "platform": "tiktok",
-   "title": "Lightning Hits the Ground Under a Dark Storm (18 Dec)",
-   "clip_id": "q_gs_w16_02",
-   "status": "made",
-   "sound": "music_only"
-  },
-  {
-   "id": "w16-w16_02-x",
-   "source_id": "GS_W16_02",
-   "brand": "gs",
-   "date": "2027-01-02",
-   "time": "12:00",
-   "platform": "x",
-   "title": "Lightning Hits the Ground Under a Dark Storm (18 Dec)",
-   "clip_id": "q_gs_w16_02",
-   "status": "made",
-   "sound": "music_only"
   },
   {
    "id": "bk-011",
@@ -2956,122 +2947,26 @@
    "status": "booked"
   },
   {
-   "id": "w16-w16_02-fb",
-   "source_id": "GS_W16_02",
-   "brand": "gs",
-   "date": "2027-01-02",
-   "time": "23:00",
-   "platform": "facebook",
-   "title": "Lightning Hits the Ground Under a Dark Storm (18 Dec)",
-   "clip_id": "q_gs_w16_02",
-   "status": "made",
-   "sound": "music_only"
-  },
-  {
-   "id": "w16-w16_02-ig",
-   "source_id": "GS_W16_02",
-   "brand": "gs",
-   "date": "2027-01-02",
-   "time": "23:15",
-   "platform": "instagram",
-   "title": "Lightning Hits the Ground Under a Dark Storm (18 Dec)",
-   "clip_id": "q_gs_w16_02",
-   "status": "made",
-   "sound": "music_only"
-  },
-  {
-   "id": "w16-w16_03-tt",
-   "source_id": "GS_W16_03",
-   "brand": "gs",
-   "date": "2027-01-03",
-   "time": "10:30",
-   "platform": "tiktok",
-   "title": "Sun Rays Under a Dark Storm Deck (24 Dec Timelapse)",
-   "clip_id": "q_gs_w16_03",
-   "status": "made",
-   "sound": "music_only"
-  },
-  {
-   "id": "w16-w16_03-fb",
-   "source_id": "GS_W16_03",
+   "id": "w17-w17_01-fb",
+   "source_id": "GS_W17_01",
    "brand": "gs",
    "date": "2027-01-03",
    "time": "11:30",
    "platform": "facebook",
-   "title": "Sun Rays Under a Dark Storm Deck (24 Dec Timelapse)",
-   "clip_id": "q_gs_w16_03",
+   "title": "Four Lightning Flashes, One Evening (12 Dec)",
+   "clip_id": "q_gs_w17_01",
    "status": "made",
    "sound": "music_only"
   },
   {
-   "id": "w16-w16_03-ig",
-   "source_id": "GS_W16_03",
+   "id": "w17-w17_01-ig",
+   "source_id": "GS_W17_01",
    "brand": "gs",
    "date": "2027-01-03",
    "time": "11:30",
    "platform": "instagram",
-   "title": "Sun Rays Under a Dark Storm Deck (24 Dec Timelapse)",
-   "clip_id": "q_gs_w16_03",
-   "status": "made",
-   "sound": "music_only"
-  },
-  {
-   "id": "w16-w16_03-x",
-   "source_id": "GS_W16_03",
-   "brand": "gs",
-   "date": "2027-01-03",
-   "time": "12:00",
-   "platform": "x",
-   "title": "Sun Rays Under a Dark Storm Deck (24 Dec Timelapse)",
-   "clip_id": "q_gs_w16_03",
-   "status": "made",
-   "sound": "music_only"
-  },
-  {
-   "id": "w16-w16_04-tt",
-   "source_id": "GS_W16_04",
-   "brand": "gs",
-   "date": "2027-01-04",
-   "time": "10:30",
-   "platform": "tiktok",
-   "title": "Forked Bolt Behind the Hill at Dusk (18 Dec)",
-   "clip_id": "q_gs_w16_04",
-   "status": "made",
-   "sound": "music_only"
-  },
-  {
-   "id": "w16-w16_04-fb",
-   "source_id": "GS_W16_04",
-   "brand": "gs",
-   "date": "2027-01-04",
-   "time": "11:30",
-   "platform": "facebook",
-   "title": "Forked Bolt Behind the Hill at Dusk (18 Dec)",
-   "clip_id": "q_gs_w16_04",
-   "status": "made",
-   "sound": "music_only"
-  },
-  {
-   "id": "w16-w16_04-ig",
-   "source_id": "GS_W16_04",
-   "brand": "gs",
-   "date": "2027-01-04",
-   "time": "11:30",
-   "platform": "instagram",
-   "title": "Forked Bolt Behind the Hill at Dusk (18 Dec)",
-   "clip_id": "q_gs_w16_04",
-   "status": "made",
-   "sound": "music_only"
-  },
-  {
-   "id": "w16-w16_04-x",
-   "source_id": "GS_W16_04",
-   "brand": "gs",
-   "date": "2027-01-04",
-   "time": "12:00",
-   "platform": "x",
-   "title": "Forked Bolt Behind the Hill at Dusk (18 Dec)",
-   "clip_id": "q_gs_w16_04",
+   "title": "Four Lightning Flashes, One Evening (12 Dec)",
+   "clip_id": "q_gs_w17_01",
    "status": "made",
    "sound": "music_only"
   },
@@ -3084,18 +2979,6 @@
    "title": "18 Dec storm cell 4 timelapse",
    "clip_id": "w_b08",
    "status": "booked"
-  },
-  {
-   "id": "w16-w16_04-yt",
-   "source_id": "GS_W16_04",
-   "brand": "gs",
-   "date": "2027-01-04",
-   "time": "23:30",
-   "platform": "youtube",
-   "title": "Forked Bolt Behind the Hill at Dusk (18 Dec)",
-   "clip_id": "q_gs_w16_04",
-   "status": "made",
-   "sound": "music_only"
   }
  ],
  "songs": [
@@ -3863,13 +3746,22 @@
    "video_url": "media/q_gs_w16_04.mp4",
    "cover": "media/q_gs_w16_04.jpg",
    "seconds": 10
+  },
+  {
+   "id": "q_gs_w17_01",
+   "code": "GS_W17_01",
+   "brand": "gs",
+   "title": "Four Lightning Flashes, One Evening (12 Dec)",
+   "video_url": "media/q_gs_w17_01.mp4",
+   "cover": "media/q_gs_w17_01.jpg",
+   "seconds": 10.1
   }
  ],
  "clip_notes": {
   "gt-outlawking-heelerf100": "Taken out 23 Dec: the dog moves at the wrong speed",
   "gt-outlawking-redf100-v2": "A newer red truck cut went live 22 Dec"
  },
- "plan_note": "Two clips are ready to approve: tonight's lightning and the orange storm cloud. Four new clips are made and waiting for an independent check. Granite Thunder on 31 Dec and 1 Jan is on hold for the all-real versions. Nothing posts until you tap Approve.",
+ "plan_note": "Tonight's lightning is booked on Facebook (11:00 pm) and YouTube (11:30 pm). Two clips are waiting for checks: the gold cloud on Thursday 31 Dec and four lightning flashes on Sunday 3 Jan. Repeats are off, so some days are empty on purpose. Granite Thunder on 31 Dec and 1 Jan is on hold for the all-real versions. Nothing else posts until you tap Approve.",
  "times": {
   "never": [
    "18:00",
