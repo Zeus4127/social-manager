@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-30T14:15:00+11:00",
+ "updated_at": "2026-12-30T14:12:37+11:00",
  "write_url": "https://social-manager-sync.zeus4127.workers.dev",
  "max_brands": 6,
  "hidden_set_aside_count": 39,
@@ -161,78 +161,6 @@
   }
  ],
  "schedule": [
-  {
-   "brand": "gs",
-   "date": "2026-12-29",
-   "time": "13:00",
-   "title": "14 Dec early build timelapse",
-   "platforms": [
-    "youtube"
-   ],
-   "status": "posted",
-   "clip_id": "w_b01",
-   "cover": "media/w_b01.jpg"
-  },
-  {
-   "brand": "gs",
-   "date": "2026-12-29",
-   "time": "23:00",
-   "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
-   "platforms": [
-    "facebook"
-   ],
-   "status": "posted",
-   "clip_id": "q_gs_w4c_01",
-   "cover": "media/q_gs_w4c_01.jpg"
-  },
-  {
-   "brand": "gs",
-   "date": "2026-12-29",
-   "time": "23:15",
-   "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
-   "platforms": [
-    "instagram"
-   ],
-   "status": "posted",
-   "clip_id": "q_gs_w4c_01",
-   "cover": "media/q_gs_w4c_01.jpg"
-  },
-  {
-   "brand": "gs",
-   "date": "2026-12-29",
-   "time": "23:30",
-   "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
-   "platforms": [
-    "youtube"
-   ],
-   "status": "posted",
-   "clip_id": "q_gs_w4c_01",
-   "cover": "media/q_gs_w4c_01.jpg"
-  },
-  {
-   "brand": "gs",
-   "date": "2026-12-30",
-   "time": "10:30",
-   "title": "Flash to bang",
-   "platforms": [
-    "tiktok"
-   ],
-   "status": "posted",
-   "clip_id": "w_flash",
-   "cover": "media/w_flash.jpg"
-  },
-  {
-   "brand": "gs",
-   "date": "2026-12-30",
-   "time": "13:00",
-   "title": "18 Dec storm cell 1 timelapse",
-   "platforms": [
-    "youtube"
-   ],
-   "status": "posted",
-   "clip_id": "w_b02",
-   "cover": "media/w_b02.jpg"
-  },
   {
    "brand": "gs",
    "date": "2027-01-02",
@@ -990,6 +918,66 @@
    "views_on": [
     "youtube"
    ]
+  },
+  {
+   "date": "2026-12-29",
+   "brand": "gs",
+   "platforms": [
+    "youtube"
+   ],
+   "title": "14 Dec early build timelapse",
+   "time": "13:00",
+   "cover": "media/w_b01.jpg"
+  },
+  {
+   "date": "2026-12-29",
+   "brand": "gs",
+   "platforms": [
+    "facebook"
+   ],
+   "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
+   "time": "23:00",
+   "cover": "media/q_gs_w4c_01.jpg"
+  },
+  {
+   "date": "2026-12-29",
+   "brand": "gs",
+   "platforms": [
+    "instagram"
+   ],
+   "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
+   "time": "23:15",
+   "cover": "media/q_gs_w4c_01.jpg"
+  },
+  {
+   "date": "2026-12-29",
+   "brand": "gs",
+   "platforms": [
+    "youtube"
+   ],
+   "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
+   "time": "23:30",
+   "cover": "media/q_gs_w4c_01.jpg"
+  },
+  {
+   "date": "2026-12-30",
+   "brand": "gs",
+   "platforms": [
+    "tiktok"
+   ],
+   "title": "Flash to bang",
+   "time": "10:30",
+   "cover": "media/w_flash.jpg"
+  },
+  {
+   "date": "2026-12-30",
+   "brand": "gs",
+   "platforms": [
+    "youtube"
+   ],
+   "title": "18 Dec storm cell 1 timelapse",
+   "time": "13:00",
+   "cover": "media/w_b02.jpg"
   }
  ],
  "ready_not_posted": [
