@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-30T16:00:27+11:00",
+ "updated_at": "2026-12-30T16:29:25+11:00",
  "write_url": "https://social-manager-sync.zeus4127.workers.dev",
  "max_brands": 6,
  "hidden_set_aside_count": 39,
@@ -86,43 +86,6 @@
    }
   },
   {
-   "id": "GS_W16_01",
-   "clip_id": "q_gs_w16_01",
-   "brand": "gs",
-   "title": "Gold Cloud Ribbon at Sunset (24 Dec Timelapse)",
-   "seconds": 12,
-   "width": 1080,
-   "height": 1920,
-   "platforms": [
-    "facebook",
-    "instagram"
-   ],
-   "slot": "Thu 31 Dec: FB/IG 11:30 SYD",
-   "scheduled_slots_syd": {
-    "facebook": "2026-12-31T11:30:00+11:00",
-    "instagram": "2026-12-31T11:30:00+11:00"
-   },
-   "caption": "A ribbon of gold cloud drifting over the palms on Christmas Eve, Queensland. Timelapse, 12 times real speed. Real Queensland sky video. Song made with AI. Track: Stone Under the River by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Timelapse #Sunset #QueenslandSkies #Clouds",
-   "captions": {
-    "facebook": "A ribbon of gold cloud drifting over the palms on Christmas Eve, Queensland. Timelapse, 12 times real speed. Real Queensland sky video. Song made with AI. Track: Stone Under the River by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Timelapse #Sunset #QueenslandSkies #Clouds",
-    "instagram": "A ribbon of gold cloud drifting over the palms on Christmas Eve, Queensland. Timelapse, 12 times real speed. Real Queensland sky video. Song made with AI. Track: Stone Under the River by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Timelapse #Sunset #QueenslandSkies #Clouds"
-   },
-   "ai": true,
-   "gate_pass": false,
-   "needs_check": true,
-   "check_note": "Approved in chat — 1 caption word to OK",
-   "hold_note": "Approved in chat for Thu 31 Dec, 11:30 am SYD (Facebook & Instagram). Video passed. Not booked yet — waiting only on your yes to change one caption phrase from \"Coming soon\" to \"Out now\" (album is out).",
-   "status": "waiting",
-   "sound": {
-    "mode": "music_only",
-    "song": "Stone Under the River",
-    "start_s": 192.6
-   },
-   "checks": {
-    "double_up": "No match on Facebook or Instagram. Same evening and same yard as the Christmas Eve sunset video on YouTube (27 Dec), which is far enough back by Thursday"
-   }
-  },
-  {
    "id": "GS_W17_01",
    "clip_id": "q_gs_w17_01",
    "brand": "gs",
@@ -161,6 +124,18 @@
   }
  ],
  "schedule": [
+  {
+   "brand": "gs",
+   "date": "2026-12-31",
+   "time": "11:30",
+   "title": "Gold Cloud Ribbon at Sunset (24 Dec Timelapse)",
+   "platforms": [
+    "facebook",
+    "instagram"
+   ],
+   "status": "booked",
+   "clip_id": "q_gs_w16_01"
+  },
   {
    "brand": "gs",
    "date": "2027-01-02",
