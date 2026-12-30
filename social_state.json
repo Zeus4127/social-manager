@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-30T19:35:06+11:00",
+ "updated_at": "2026-12-31T02:02:24+11:00",
  "write_url": "https://social-manager-sync.zeus4127.workers.dev",
  "max_brands": 6,
  "hidden_set_aside_count": 39,
@@ -51,40 +51,6 @@
   }
  ],
  "approve_queue": [
-  {
-   "id": "GS_W4C_01",
-   "clip_id": "q_gs_w4c_01",
-   "brand": "gs",
-   "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
-   "cover": "media/q_gs_w4c_01.jpg",
-   "video_url": "media/q_gs_w4c_01.mp4",
-   "seconds": 12,
-   "width": 1080,
-   "height": 1920,
-   "platforms": [
-    "x"
-   ],
-   "slot": "X only. Already on Facebook, Instagram and YouTube (Tue 29 Dec)",
-   "scheduled_slots_syd": {
-    "x": "2026-12-29T23:45:00+11:00"
-   },
-   "caption": "Massive branching daytime lightning bolt over a Queensland hillside. Wait for the real thunder nearly six seconds later. 100% real unbroken storm footage, real camera sound. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #RealThunder",
-   "captions": {
-    "instagram": "Massive branching daytime lightning bolt over a Queensland hillside. Wait for the real thunder nearly six seconds later. 100% real unbroken storm footage, real camera sound. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #RealThunder",
-    "x": "Massive branching daytime lightning bolt over a Queensland hillside. Real thunder nearly six seconds later. 100% real unbroken storm footage, real camera sound. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms"
-   },
-   "ai": false,
-   "gate_pass": true,
-   "status": "waiting",
-   "sound": {
-    "mode": "real_sound_only",
-    "song": null,
-    "start_s": null
-   },
-   "checks": {
-    "double_up": "Same storm day as four videos already booked on YouTube (30 Dec, 2 Jan, 12 Jan, 19 Jan). Off TikTok on 31 Dec for that reason"
-   }
-  },
   {
    "id": "GS_W17_01",
    "clip_id": "q_gs_w17_01",
@@ -218,11 +184,11 @@
   {
    "id": "w16-d01-x",
    "brand": "gs",
-   "date": "2026-12-29",
-   "time": "23:45",
+   "date": "2026-12-31",
+   "time": "01:03",
    "platform": "x",
    "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
-   "status": "passed checks",
+   "status": "posted",
    "clip_id": "q_gs_w4c_01",
    "sound": "real_sound_only"
   },
@@ -958,6 +924,17 @@
    ],
    "title": "18 Dec storm cell 1 timelapse",
    "time": "13:00"
+  },
+  {
+   "date": "2026-12-31",
+   "brand": "gs",
+   "platforms": [
+    "x"
+   ],
+   "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
+   "time": "01:03",
+   "cover": "media/q_gs_w4c_01.jpg",
+   "clip_id": "q_gs_w4c_01"
   }
  ],
  "ready_not_posted": [
