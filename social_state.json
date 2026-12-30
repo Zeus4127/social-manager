@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-30T16:29:25+11:00",
+ "updated_at": "2026-12-30T19:35:06+11:00",
  "write_url": "https://social-manager-sync.zeus4127.workers.dev",
  "max_brands": 6,
  "hidden_set_aside_count": 39,
@@ -253,7 +253,7 @@
    "time": "11:30",
    "platform": "facebook",
    "title": "Gold Cloud Ribbon at Sunset (24 Dec Timelapse)",
-   "status": "made",
+   "status": "booked",
    "clip_id": "q_gs_w16_01",
    "sound": "music_only"
   },
@@ -273,7 +273,7 @@
    "time": "11:30",
    "platform": "instagram",
    "title": "Gold Cloud Ribbon at Sunset (24 Dec Timelapse)",
-   "status": "made",
+   "status": "booked",
    "clip_id": "q_gs_w16_01",
    "sound": "music_only"
   },
@@ -486,7 +486,6 @@
     "facebook",
     "instagram",
     "tiktok",
-    "youtube",
     "x"
    ],
    "title": "4K clouds + Still Standing, verse 1"
@@ -498,7 +497,6 @@
     "facebook",
     "instagram",
     "tiktok",
-    "youtube",
     "x"
    ],
    "title": "4K clouds + Still Standing, chorus 1"
@@ -510,7 +508,6 @@
     "facebook",
     "instagram",
     "tiktok",
-    "youtube",
     "x"
    ],
    "title": "Puppy lightning + Still Standing"
@@ -1075,9 +1072,9 @@
   }
  ],
  "library_hidden": {
-  "total": 22,
+  "total": 21,
   "held_off": 20,
-  "checking": 2
+  "checking": 1
  },
  "music": {
   "artist": "Granite Thunder",
