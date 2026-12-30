@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-31T09:39:29+11:00",
+ "updated_at": "2026-12-31T09:41:51+11:00",
  "write_url": "https://social-manager-sync.zeus4127.workers.dev",
  "max_brands": 6,
  "hidden_set_aside_count": 39,
@@ -30,24 +30,6 @@
     "youtube": "@GraniteThunder",
     "x": "@granitethundermusic"
    }
-  }
- ],
- "do_this_now": [
-  {
-   "id": "youtube-reconnect-2026-12-29",
-   "brand": "gs",
-   "priority": "high",
-   "minutes": 3,
-   "title": "Reconnect both YouTube channels",
-   "why": "YouTube sign-in expired in the 29 Dec check. Reconnect both channels so YouTube can schedule again."
-  },
-  {
-   "id": "gt-ig-page-link-2026-12-29",
-   "brand": "rr",
-   "priority": "medium",
-   "minutes": 2,
-   "title": "Link Granite Thunder Instagram to Facebook Page",
-   "why": "Granite Thunder Facebook is LIVE (55 followers), but Instagram is not linked to the Meta Page yet — link it to enable auto IG Reels."
   }
  ],
  "approve_queue": [
