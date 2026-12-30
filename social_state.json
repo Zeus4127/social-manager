@@ -1,9 +1,9 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-31T09:41:51+11:00",
+ "updated_at": "2026-12-31T09:59:01+11:00",
  "write_url": "https://social-manager-sync.zeus4127.workers.dev",
  "max_brands": 6,
- "hidden_set_aside_count": 39,
+ "hidden_set_aside_count": 40,
  "brands": [
   {
    "id": "gs",
@@ -32,57 +32,8 @@
    }
   }
  ],
- "approve_queue": [
-  {
-   "id": "GS_W17_01",
-   "clip_id": "q_gs_w17_01",
-   "brand": "gs",
-   "title": "Four Lightning Flashes, One Evening (12 Dec)",
-   "seconds": 10.1,
-   "width": 1080,
-   "height": 1920,
-   "platforms": [
-    "facebook",
-    "instagram"
-   ],
-   "slot": "Sun 3 Jan: FB/IG 11:30 SYD",
-   "scheduled_slots_syd": {
-    "facebook": "2027-01-03T11:30:00+11:00",
-    "instagram": "2027-01-03T11:30:00+11:00"
-   },
-   "caption": "Four lightning flashes from one Queensland evening, 12 December. Short cuts, all at real speed. Real Queensland storm video. Song made with AI. Track: No Man's Leash by Granite Thunder (Out now). If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #StormClouds",
-   "captions": {
-    "facebook": "Four lightning flashes from one Queensland evening, 12 December. Short cuts, all at real speed. Real Queensland storm video. Song made with AI. Track: No Man's Leash by Granite Thunder (Out now). If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #StormClouds",
-    "instagram": "Four lightning flashes from one Queensland evening, 12 December. Short cuts, all at real speed. Real Queensland storm video. Song made with AI. Track: No Man's Leash by Granite Thunder (Out now). If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #StormClouds"
-   },
-   "ai": true,
-   "gate_pass": false,
-   "needs_check": true,
-   "check_note": "Needs a check",
-   "hold_note": "On hold: shows lightning at real speed under music, which does not meet the new lightning rule.",
-   "status": "waiting",
-   "sound": {
-    "mode": "music_only",
-    "song": "No Man's Leash",
-    "start_s": 163.2
-   },
-   "checks": {
-    "double_up": "No picture match with any posted or booked storm video on file. Same evening as older posts from 19 to 23 Dec, all outside the last five. Two of the posted videos could only be compared by their cover picture"
-   }
-  }
- ],
+ "approve_queue": [],
  "schedule": [
-  {
-   "brand": "gs",
-   "date": "2027-01-02",
-   "time": "13:00",
-   "title": "18 Dec storm cell 3 timelapse",
-   "platforms": [
-    "youtube"
-   ],
-   "status": "booked",
-   "clip_id": "w_b06"
-  },
   {
    "brand": "gs",
    "date": "2027-01-06",
@@ -93,29 +44,6 @@
    ],
    "status": "booked",
    "clip_id": "q_gs_w16_01"
-  },
-  {
-   "brand": "gs",
-   "date": "2027-01-12",
-   "time": "13:00",
-   "title": "18 Dec storm cell 2 timelapse",
-   "platforms": [
-    "youtube"
-   ],
-   "status": "booked",
-   "clip_id": "w_b04"
-  },
-  {
-   "brand": "gs",
-   "date": "2027-01-19",
-   "time": "13:00",
-   "title": "18 Dec storm cell 4 timelapse",
-   "platforms": [
-    "youtube"
-   ],
-   "status": "booked",
-   "clip_id": "w_b08",
-   "cover": "media/w_b08.jpg"
   }
  ],
  "plan": [
@@ -125,7 +53,7 @@
    "date": "2026-12-29",
    "time": "13:00",
    "platform": "youtube",
-   "title": "14 Dec early build timelapse (made private 30 Dec)",
+   "title": "14 Dec early build timelapse (no longer on YouTube)",
    "status": "posted",
    "clip_id": "w_b01"
   },
@@ -234,38 +162,6 @@
    "status": "planned"
   },
   {
-   "id": "bk-011",
-   "brand": "gs",
-   "date": "2027-01-02",
-   "time": "13:00",
-   "platform": "youtube",
-   "title": "18 Dec storm cell 3 timelapse",
-   "status": "booked",
-   "clip_id": "w_b06"
-  },
-  {
-   "id": "w17-w17_01-fb",
-   "brand": "gs",
-   "date": "2027-01-03",
-   "time": "11:30",
-   "platform": "facebook",
-   "title": "Four Lightning Flashes, One Evening (12 Dec)",
-   "status": "made",
-   "clip_id": "q_gs_w17_01",
-   "sound": "music_only"
-  },
-  {
-   "id": "w17-w17_01-ig",
-   "brand": "gs",
-   "date": "2027-01-03",
-   "time": "11:30",
-   "platform": "instagram",
-   "title": "Four Lightning Flashes, One Evening (12 Dec)",
-   "status": "made",
-   "clip_id": "q_gs_w17_01",
-   "sound": "music_only"
-  },
-  {
    "id": "w16-w16_01-fb-6jan",
    "brand": "gs",
    "date": "2027-01-06",
@@ -275,26 +171,6 @@
    "status": "booked",
    "clip_id": "q_gs_w16_01",
    "sound": "music_only"
-  },
-  {
-   "id": "bk-010",
-   "brand": "gs",
-   "date": "2027-01-12",
-   "time": "13:00",
-   "platform": "youtube",
-   "title": "18 Dec storm cell 2 timelapse",
-   "status": "booked",
-   "clip_id": "w_b04"
-  },
-  {
-   "id": "bk-012",
-   "brand": "gs",
-   "date": "2027-01-19",
-   "time": "13:00",
-   "platform": "youtube",
-   "title": "18 Dec storm cell 4 timelapse",
-   "status": "booked",
-   "clip_id": "w_b08"
   }
  ],
  "posted": [
@@ -866,7 +742,7 @@
    "platforms": [
     "youtube"
    ],
-   "title": "14 Dec early build timelapse (made private 30 Dec)",
+   "title": "14 Dec early build timelapse (no longer on YouTube)",
    "time": "13:00"
   },
   {
@@ -987,17 +863,6 @@
    "ai": false
   },
   {
-   "id": "w_b08",
-   "code": "B08",
-   "brand": "gs",
-   "title": "18 Dec storm cell 4 timelapse",
-   "library_status": "booked",
-   "small_preview": true,
-   "preview_note": "Small preview (540×960) — cover shown until HD remake",
-   "cover": "media/w_b08.jpg",
-   "seconds": 11
-  },
-  {
    "id": "w_t2",
    "code": null,
    "brand": "gs",
@@ -1043,9 +908,9 @@
   }
  ],
  "library_hidden": {
-  "total": 21,
-  "held_off": 20,
-  "checking": 1
+  "total": 22,
+  "held_off": 22,
+  "checking": 0
  },
  "music": {
   "artist": "Granite Thunder",
