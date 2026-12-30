@@ -1,10 +1,17 @@
 /* Social Manager Service Worker — offline shell + self-refreshing covers */
 var OWN = 'social-manager-';
-var V = OWN + '2026122914m3';
+var V = OWN + '20261230sm95r11';
 var CORE = [
   'index.html',
-  'app.css?v=2026122914m3',
-  'app.js?v=2026122914m3'
+  'app.css?v=20261230sm95r11',
+  'app.js?v=20261230sm95r11',
+  'fonts/inter-400.woff2',
+  'fonts/inter-500.woff2',
+  'fonts/inter-600.woff2',
+  'fonts/inter-700.woff2',
+  'fonts/sora.woff2',
+  'fonts/mono-400.woff2',
+  'fonts/mono-500.woff2'
 ];
 
 self.addEventListener('install', function (e) {
@@ -15,7 +22,7 @@ self.addEventListener('install', function (e) {
   );
 });
 
-/* Every app on zeus4127.github.io shares one cache store. Only ever remove OUR old versions. */
+/* Every app on this host shares one cache store. Only ever remove OUR old versions. */
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
