@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-31T09:11:52+11:00",
+ "updated_at": "2026-12-31T09:39:29+11:00",
  "write_url": "https://social-manager-sync.zeus4127.workers.dev",
  "max_brands": 6,
  "hidden_set_aside_count": 39,
@@ -68,16 +68,16 @@
     "facebook": "2027-01-03T11:30:00+11:00",
     "instagram": "2027-01-03T11:30:00+11:00"
    },
-   "caption": "Four lightning flashes from one Queensland evening, 12 December. Short cuts, all at real speed. Real Queensland storm video. Song made with AI. Track: No Man's Leash by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #StormClouds",
+   "caption": "Four lightning flashes from one Queensland evening, 12 December. Short cuts, all at real speed. Real Queensland storm video. Song made with AI. Track: No Man's Leash by Granite Thunder (Out now). If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #StormClouds",
    "captions": {
-    "facebook": "Four lightning flashes from one Queensland evening, 12 December. Short cuts, all at real speed. Real Queensland storm video. Song made with AI. Track: No Man's Leash by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #StormClouds",
-    "instagram": "Four lightning flashes from one Queensland evening, 12 December. Short cuts, all at real speed. Real Queensland storm video. Song made with AI. Track: No Man's Leash by Granite Thunder (Coming soon). Filmed from cover. If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #StormClouds"
+    "facebook": "Four lightning flashes from one Queensland evening, 12 December. Short cuts, all at real speed. Real Queensland storm video. Song made with AI. Track: No Man's Leash by Granite Thunder (Out now). If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #StormClouds",
+    "instagram": "Four lightning flashes from one Queensland evening, 12 December. Short cuts, all at real speed. Real Queensland storm video. Song made with AI. Track: No Man's Leash by Granite Thunder (Out now). If you hear thunder, go inside. For warnings, see bom.gov.au. #Lightning #QueenslandStorms #StormClouds"
    },
    "ai": true,
    "gate_pass": false,
    "needs_check": true,
    "check_note": "Needs a check",
-   "hold_note": "New clip. Waiting for an independent check before you can approve it.",
+   "hold_note": "On hold: shows lightning at real speed under music, which does not meet the new lightning rule.",
    "status": "waiting",
    "sound": {
     "mode": "music_only",
@@ -143,7 +143,7 @@
    "date": "2026-12-29",
    "time": "13:00",
    "platform": "youtube",
-   "title": "14 Dec early build timelapse",
+   "title": "14 Dec early build timelapse (made private 30 Dec)",
    "status": "posted",
    "clip_id": "w_b01"
   },
@@ -324,7 +324,7 @@
     "instagram"
    ],
    "title": "Giant loop bolt, slow-mo thunder",
-   "views": 93478,
+   "views": 517530,
    "views_on": [
     "facebook",
     "instagram"
@@ -338,7 +338,7 @@
     "instagram"
    ],
    "title": "Close violet bolt",
-   "views": 97829,
+   "views": 254238,
    "views_on": [
     "facebook",
     "instagram"
@@ -379,7 +379,7 @@
     "instagram"
    ],
    "title": "Into the rain + Still Standing",
-   "views": 1361,
+   "views": 1445,
    "views_on": [
     "facebook",
     "instagram"
@@ -393,7 +393,7 @@
     "instagram"
    ],
    "title": "Flash to bang",
-   "views": 18741,
+   "views": 27069,
    "views_on": [
     "facebook",
     "instagram"
@@ -536,7 +536,7 @@
    ],
    "title": "Pink-sky lightning, locked off, with music",
    "time": "16:18",
-   "views": 913,
+   "views": 1049,
    "views_on": [
     "facebook",
     "instagram"
@@ -655,7 +655,7 @@
     "facebook",
     "x"
    ],
-   "title": "The Outlaw King: red truck, sunset storm",
+   "title": "The Outlaw King: red truck, sunset storm (YouTube copy made private)",
    "views": 446,
    "views_on": [
     "facebook",
@@ -669,7 +669,7 @@
    "platforms": [
     "youtube"
    ],
-   "title": "Your real Giant Loop bolt, muted",
+   "title": "Your real Giant Loop bolt, muted (made private)",
    "time": "11:00",
    "views": 803,
    "views_on": [
@@ -866,7 +866,7 @@
    "platforms": [
     "youtube"
    ],
-   "title": "Extremely close lightning, real time and slow motion",
+   "title": "Extremely close lightning, real time and slow motion (made private)",
    "time": "23:30"
   },
   {
@@ -884,7 +884,7 @@
    "platforms": [
     "youtube"
    ],
-   "title": "14 Dec early build timelapse",
+   "title": "14 Dec early build timelapse (made private 30 Dec)",
    "time": "13:00"
   },
   {
@@ -895,7 +895,11 @@
    ],
    "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
    "time": "23:00",
-   "cover": "media/q_gs_w4c_01.jpg"
+   "cover": "media/q_gs_w4c_01.jpg",
+   "views": 350,
+   "views_on": [
+    "facebook"
+   ]
   },
   {
    "date": "2026-12-29",
@@ -905,7 +909,11 @@
    ],
    "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
    "time": "23:15",
-   "cover": "media/q_gs_w4c_01.jpg"
+   "cover": "media/q_gs_w4c_01.jpg",
+   "views": 306,
+   "views_on": [
+    "instagram"
+   ]
   },
   {
    "date": "2026-12-29",
@@ -990,17 +998,11 @@
    "code": "GS_W4C_01",
    "brand": "gs",
    "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
-   "library_status": "ready",
+   "library_status": "posted",
    "video_url": "media/q_gs_w4c_01.mp4",
-   "gate_pass": true,
    "cover": "media/q_gs_w4c_01.jpg",
    "seconds": 12,
-   "ai": false,
-   "sound": {
-    "mode": "real_sound_only",
-    "song": null,
-    "start_s": null
-   }
+   "ai": false
   },
   {
    "id": "w_b08",
@@ -1409,53 +1411,74 @@
  "songs_open_album": "Album 1: The Outlaw King",
  "followers": {
   "gs": {
-   "facebook": 1075,
-   "instagram": 87
+   "facebook": 1113,
+   "instagram": 131
   },
   "rr": {
-   "facebook": 55
+   "facebook": 58,
+   "instagram": 17
   }
  },
  "stats": {
-  "as_of": "29 Dec 2026, 4:04 pm SYD",
+  "as_of": "31 Dec 2026, 9:37 am SYD",
   "window": {
    "start_date": "2026-12-01",
-   "end_date": "2026-12-29"
+   "end_date": "2026-12-31"
   },
   "by_account": [
    {
     "brand": "gs",
     "platform": "facebook",
-    "views_7d": 373587,
-    "plays_window": 373587,
-    "reach_window": 237748,
-    "followers": 1075
+    "views_7d": 800380,
+    "plays_window": 800380,
+    "reach_window": 510920,
+    "followers": 1113
    },
    {
     "brand": "gs",
     "platform": "instagram",
-    "views_7d": 3345,
-    "plays_window": 3345,
-    "reach_window": 2486,
-    "followers": 87
+    "views_7d": 4594,
+    "plays_window": 4594,
+    "reach_window": 3698,
+    "followers": 131
+   },
+   {
+    "brand": "gs",
+    "platform": "youtube",
+    "views_7d": 2870,
+    "plays_window": 2870
    },
    {
     "brand": "rr",
     "platform": "facebook",
-    "views_7d": 899,
-    "plays_window": 899,
-    "reach_window": 749,
-    "followers": 55
+    "views_7d": 286,
+    "plays_window": 286,
+    "reach_window": 243,
+    "followers": 58
+   },
+   {
+    "brand": "rr",
+    "platform": "instagram",
+    "views_7d": 328,
+    "plays_window": 328,
+    "reach_window": 286,
+    "followers": 17
+   },
+   {
+    "brand": "rr",
+    "platform": "youtube",
+    "views_7d": 1508,
+    "plays_window": 1508
    }
   ]
  },
  "growth": {
-  "week_of": "29 Dec 2026",
+  "week_of": "31 Dec 2026",
   "winner": {
    "brand": "gs",
    "title": "Giant loop lightning bolt",
-   "views": 211541,
-   "why": "Live Meta pull (29 Dec): 211,541 plays (123,947 reach, 5.9s avg watch time) — real close lightning with raw thunder."
+   "views": 515624,
+   "why": "Facebook figures 31 Dec: 515,624 plays (313,291 people reached, 5.5s average watch). Real close lightning with raw thunder."
   }
  },
  "face_test": {
