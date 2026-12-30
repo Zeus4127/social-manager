@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-31T02:02:24+11:00",
+ "updated_at": "2026-12-31T09:11:52+11:00",
  "write_url": "https://social-manager-sync.zeus4127.workers.dev",
  "max_brands": 6,
  "hidden_set_aside_count": 39,
@@ -92,18 +92,6 @@
  "schedule": [
   {
    "brand": "gs",
-   "date": "2026-12-31",
-   "time": "11:30",
-   "title": "Gold Cloud Ribbon at Sunset (24 Dec Timelapse)",
-   "platforms": [
-    "facebook",
-    "instagram"
-   ],
-   "status": "booked",
-   "clip_id": "q_gs_w16_01"
-  },
-  {
-   "brand": "gs",
    "date": "2027-01-02",
    "time": "13:00",
    "title": "18 Dec storm cell 3 timelapse",
@@ -112,6 +100,17 @@
    ],
    "status": "booked",
    "clip_id": "w_b06"
+  },
+  {
+   "brand": "gs",
+   "date": "2027-01-06",
+   "time": "11:30",
+   "title": "Gold Cloud Ribbon at Sunset (24 Dec Timelapse)",
+   "platforms": [
+    "facebook"
+   ],
+   "status": "booked",
+   "clip_id": "q_gs_w16_01"
   },
   {
    "brand": "gs",
@@ -182,17 +181,6 @@
    "sound": "real_sound_only"
   },
   {
-   "id": "w16-d01-x",
-   "brand": "gs",
-   "date": "2026-12-31",
-   "time": "01:03",
-   "platform": "x",
-   "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
-   "status": "posted",
-   "clip_id": "q_gs_w4c_01",
-   "sound": "real_sound_only"
-  },
-  {
    "id": "bk-flash-tt",
    "brand": "gs",
    "date": "2026-12-30",
@@ -213,13 +201,24 @@
    "clip_id": "w_b02"
   },
   {
+   "id": "w16-d01-x",
+   "brand": "gs",
+   "date": "2026-12-31",
+   "time": "01:03",
+   "platform": "x",
+   "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
+   "status": "posted",
+   "clip_id": "q_gs_w4c_01",
+   "sound": "real_sound_only"
+  },
+  {
    "id": "w16-w16_01-fb",
    "brand": "gs",
    "date": "2026-12-31",
    "time": "11:30",
    "platform": "facebook",
-   "title": "Gold Cloud Ribbon at Sunset (24 Dec Timelapse)",
-   "status": "booked",
+   "title": "Gold Cloud Ribbon at Sunset: on hold, not posting today",
+   "status": "planned",
    "clip_id": "q_gs_w16_01",
    "sound": "music_only"
   },
@@ -238,8 +237,8 @@
    "date": "2026-12-31",
    "time": "11:30",
    "platform": "instagram",
-   "title": "Gold Cloud Ribbon at Sunset (24 Dec Timelapse)",
-   "status": "booked",
+   "title": "Gold Cloud Ribbon at Sunset: on hold, not posting today",
+   "status": "planned",
    "clip_id": "q_gs_w16_01",
    "sound": "music_only"
   },
@@ -282,6 +281,17 @@
    "title": "Four Lightning Flashes, One Evening (12 Dec)",
    "status": "made",
    "clip_id": "q_gs_w17_01",
+   "sound": "music_only"
+  },
+  {
+   "id": "w16-w16_01-fb-6jan",
+   "brand": "gs",
+   "date": "2027-01-06",
+   "time": "11:30",
+   "platform": "facebook",
+   "title": "Gold Cloud Ribbon at Sunset (24 Dec Timelapse)",
+   "status": "booked",
+   "clip_id": "q_gs_w16_01",
    "sound": "music_only"
   },
   {
