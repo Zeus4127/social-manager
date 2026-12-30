@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-30T14:12:37+11:00",
+ "updated_at": "2026-12-30T16:00:27+11:00",
  "write_url": "https://social-manager-sync.zeus4127.workers.dev",
  "max_brands": 6,
  "hidden_set_aside_count": 39,
@@ -27,7 +27,7 @@
     "facebook": "@granitethundermusic",
     "instagram": "@granitethundermusic",
     "tiktok": "@granitethundermusic",
-    "youtube": "@granitethundermusic",
+    "youtube": "@GraniteThunder",
     "x": "@granitethundermusic"
    }
   }
@@ -170,8 +170,7 @@
     "youtube"
    ],
    "status": "booked",
-   "clip_id": "w_b06",
-   "cover": "media/w_b06.jpg"
+   "clip_id": "w_b06"
   },
   {
    "brand": "gs",
@@ -182,8 +181,7 @@
     "youtube"
    ],
    "status": "booked",
-   "clip_id": "w_b04",
-   "cover": "media/w_b04.jpg"
+   "clip_id": "w_b04"
   },
   {
    "brand": "gs",
@@ -443,7 +441,7 @@
     "facebook",
     "instagram"
    ],
-   "title": "Flash to bang, Stanthorpe",
+   "title": "Flash to bang",
    "views": 18741,
    "views_on": [
     "facebook",
@@ -709,7 +707,7 @@
     "facebook",
     "x"
    ],
-   "title": "The Outlaw King: red F100 sunset storm",
+   "title": "The Outlaw King: red truck, sunset storm",
    "views": 446,
    "views_on": [
     "facebook",
@@ -749,7 +747,7 @@
    "platforms": [
     "x"
    ],
-   "title": "No Man's Leash: red F-100",
+   "title": "No Man's Leash: red truck",
    "time": "13:19",
    "views": 7,
    "views_on": [
@@ -762,7 +760,7 @@
    "platforms": [
     "instagram"
    ],
-   "title": "No Man's Leash: red F-100",
+   "title": "No Man's Leash: red truck",
    "time": "13:26"
   },
   {
@@ -799,9 +797,8 @@
    "platforms": [
     "youtube"
    ],
-   "title": "No Man's Leash: red F-100",
+   "title": "No Man's Leash: red truck",
    "time": "19:00",
-   "cover": "media/w_red.jpg",
    "views": 383,
    "views_on": [
     "youtube"
@@ -815,7 +812,6 @@
    ],
    "title": "Flash to bang",
    "time": "21:30",
-   "cover": "media/w_flash.jpg",
    "views": 190,
    "views_on": [
     "youtube"
@@ -857,7 +853,6 @@
    ],
    "title": "Close violet bolt",
    "time": "11:30",
-   "cover": "media/w_violet.jpg",
    "views": 675,
    "views_on": [
     "youtube"
@@ -871,7 +866,6 @@
    ],
    "title": "Flash to bang",
    "time": "11:30",
-   "cover": "media/w_flash.jpg",
    "views": 33,
    "views_on": [
     "x"
@@ -885,7 +879,6 @@
    ],
    "title": "Close violet bolt",
    "time": "20:30",
-   "cover": "media/w_violet.jpg",
    "views": 517,
    "views_on": [
     "tiktok"
@@ -920,14 +913,31 @@
    ]
   },
   {
+   "date": "2026-12-26",
+   "brand": "gs",
+   "platforms": [
+    "youtube"
+   ],
+   "title": "Extremely close lightning, real time and slow motion",
+   "time": "23:30"
+  },
+  {
+   "date": "2026-12-28",
+   "brand": "gs",
+   "platforms": [
+    "youtube"
+   ],
+   "title": "Watch these storm towers go up",
+   "time": "12:30"
+  },
+  {
    "date": "2026-12-29",
    "brand": "gs",
    "platforms": [
     "youtube"
    ],
    "title": "14 Dec early build timelapse",
-   "time": "13:00",
-   "cover": "media/w_b01.jpg"
+   "time": "13:00"
   },
   {
    "date": "2026-12-29",
@@ -966,8 +976,7 @@
     "tiktok"
    ],
    "title": "Flash to bang",
-   "time": "10:30",
-   "cover": "media/w_flash.jpg"
+   "time": "10:30"
   },
   {
    "date": "2026-12-30",
@@ -976,8 +985,7 @@
     "youtube"
    ],
    "title": "18 Dec storm cell 1 timelapse",
-   "time": "13:00",
-   "cover": "media/w_b02.jpg"
+   "time": "13:00"
   }
  ],
  "ready_not_posted": [
@@ -1600,7 +1608,7 @@
   {
    "brand": "rr",
    "title": "Locked Granite Thunder cast & pace",
-   "text": "3 high-craft drops/wk (Tue, Fri, Sat — skip Wed). Always use the locked canon couple, red heeler (never blue), and red F-100."
+   "text": "3 high-craft drops/wk (Tue, Fri, Sat — skip Wed). Always use the locked canon couple, red heeler (never blue), and red truck."
   }
  ],
  "comments_inbox": []
