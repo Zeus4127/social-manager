@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-31T12:41:11+11:00",
+ "updated_at": "2026-12-31T13:12:31+11:00",
  "write_url": "https://social-manager-sync.zeus4127.workers.dev",
  "max_brands": 6,
  "hidden_set_aside_count": 40,
@@ -359,7 +359,7 @@
     "tiktok",
     "x"
    ],
-   "title": "Post, name not recorded",
+   "title": "Post, name not recorded (TikTok copy hidden)",
    "time": "02:00",
    "views": 310,
    "views_on": [
@@ -418,7 +418,7 @@
     "x",
     "tiktok"
    ],
-   "title": "Close violet bolt + a new song sneak peek",
+   "title": "Close violet bolt + a new song sneak peek (Facebook and TikTok copies hidden)",
    "time": "22:43",
    "views": 49,
    "views_on": [
@@ -432,7 +432,7 @@
     "facebook",
     "x"
    ],
-   "title": "Post, name not recorded",
+   "title": "Pink-sky lightning + The Porch Light's Still On sneak peek (Facebook and TikTok copies hidden)",
    "time": "07:30",
    "views": 69,
    "views_on": [
@@ -500,31 +500,15 @@
    "date": "2026-12-22",
    "brand": "rr",
    "platforms": [
-    "youtube",
     "tiktok",
     "instagram",
     "facebook",
     "x"
    ],
-   "title": "The Outlaw King: red truck, sunset storm (YouTube copy made private)",
-   "views": 446,
+   "title": "The Outlaw King: red truck, sunset storm (Facebook, Instagram and TikTok copies hidden)",
+   "views": 269,
    "views_on": [
-    "facebook",
-    "x",
-    "youtube"
-   ]
-  },
-  {
-   "date": "2026-12-23",
-   "brand": "rr",
-   "platforms": [
-    "youtube"
-   ],
-   "title": "Your real Giant Loop bolt, muted (made private)",
-   "time": "11:00",
-   "views": 809,
-   "views_on": [
-    "youtube"
+    "facebook"
    ]
   },
   {
@@ -712,15 +696,6 @@
    ]
   },
   {
-   "date": "2026-12-26",
-   "brand": "gs",
-   "platforms": [
-    "youtube"
-   ],
-   "title": "Extremely close lightning, real time and slow motion (made private)",
-   "time": "23:30"
-  },
-  {
    "date": "2026-12-28",
    "brand": "gs",
    "platforms": [
@@ -732,15 +707,6 @@
    "views_on": [
     "youtube"
    ]
-  },
-  {
-   "date": "2026-12-29",
-   "brand": "gs",
-   "platforms": [
-    "youtube"
-   ],
-   "title": "14 Dec early build timelapse (no longer on YouTube)",
-   "time": "13:00"
   },
   {
    "date": "2026-12-29",
