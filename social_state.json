@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-31T11:40:20+11:00",
+ "updated_at": "2026-12-31T12:06:13+11:00",
  "write_url": "https://social-manager-sync.zeus4127.workers.dev",
  "max_brands": 6,
  "hidden_set_aside_count": 40,
@@ -160,7 +160,7 @@
     "instagram"
    ],
    "title": "Giant loop bolt, slow-mo thunder",
-   "views": 517530,
+   "views": 552759,
    "views_on": [
     "facebook",
     "instagram"
@@ -174,7 +174,7 @@
     "instagram"
    ],
    "title": "Close violet bolt",
-   "views": 254238,
+   "views": 264129,
    "views_on": [
     "facebook",
     "instagram"
@@ -188,7 +188,7 @@
    ],
    "title": "Puppy lightning",
    "time": "21:10",
-   "views": 1344,
+   "views": 1351,
    "views_on": [
     "youtube"
    ]
@@ -215,7 +215,7 @@
     "instagram"
    ],
    "title": "Into the rain + Still Standing",
-   "views": 1445,
+   "views": 1448,
    "views_on": [
     "facebook",
     "instagram"
@@ -229,7 +229,7 @@
     "instagram"
    ],
    "title": "Flash to bang",
-   "views": 27069,
+   "views": 27263,
    "views_on": [
     "facebook",
     "instagram"
@@ -241,7 +241,11 @@
    "platforms": [
     "instagram"
    ],
-   "title": "Puppy lightning + Still Standing"
+   "title": "Puppy lightning + Still Standing",
+   "views": 72,
+   "views_on": [
+    "instagram"
+   ]
   },
   {
    "date": "2026-12-18",
@@ -252,9 +256,10 @@
    ],
    "title": "Storm top / anvil",
    "cover": "media/fri18_2.jpg",
-   "views": 412,
+   "views": 594,
    "views_on": [
-    "facebook"
+    "facebook",
+    "instagram"
    ]
   },
   {
@@ -279,7 +284,12 @@
     "facebook",
     "instagram"
    ],
-   "title": "4K storm clouds boil"
+   "title": "4K storm clouds boil",
+   "views": 306,
+   "views_on": [
+    "facebook",
+    "instagram"
+   ]
   },
   {
    "date": "2026-12-19",
@@ -289,7 +299,12 @@
     "instagram"
    ],
    "title": "Dark storm shelf over pink horizon",
-   "cover": "media/fri18_extra2.jpg"
+   "cover": "media/fri18_extra2.jpg",
+   "views": 367,
+   "views_on": [
+    "facebook",
+    "instagram"
+   ]
   },
   {
    "date": "2026-12-19",
@@ -372,7 +387,7 @@
    ],
    "title": "Pink-sky lightning, locked off, with music",
    "time": "16:18",
-   "views": 1049,
+   "views": 1052,
    "views_on": [
     "facebook",
     "instagram"
@@ -432,9 +447,9 @@
     "facebook",
     "instagram"
    ],
-   "title": "Post, name not recorded",
+   "title": "Storm building over the Granite Belt, 14 Dec",
    "time": "12:31",
-   "views": 766,
+   "views": 940,
    "views_on": [
     "facebook",
     "instagram"
@@ -448,7 +463,7 @@
    ],
    "title": "4K storm build + The Outlaw King",
    "time": "22:12",
-   "views": 389,
+   "views": 392,
    "views_on": [
     "youtube"
    ]
@@ -462,7 +477,7 @@
     "youtube"
    ],
    "title": "Pink Rain Curtain",
-   "views": 545,
+   "views": 750,
    "views_on": [
     "facebook",
     "instagram",
@@ -507,7 +522,7 @@
    ],
    "title": "Your real Giant Loop bolt, muted (made private)",
    "time": "11:00",
-   "views": 803,
+   "views": 809,
    "views_on": [
     "youtube"
    ]
@@ -583,7 +598,7 @@
    ],
    "title": "No Man's Leash: red truck",
    "time": "19:00",
-   "views": 383,
+   "views": 534,
    "views_on": [
     "youtube"
    ]
@@ -596,7 +611,7 @@
    ],
    "title": "Flash to bang",
    "time": "21:30",
-   "views": 190,
+   "views": 198,
    "views_on": [
     "youtube"
    ]
@@ -610,7 +625,7 @@
    "title": "Cloud timelapse, boiling towers",
    "time": "22:45",
    "cover": "media/w_t1.jpg",
-   "views": 113,
+   "views": 137,
    "views_on": [
     "youtube"
    ]
@@ -637,7 +652,7 @@
    ],
    "title": "Close violet bolt",
    "time": "11:30",
-   "views": 675,
+   "views": 698,
    "views_on": [
     "youtube"
    ]
@@ -691,7 +706,7 @@
    "title": "14 Dec storm build timelapse",
    "time": "13:00",
    "cover": "media/w_t3.jpg",
-   "views": 31,
+   "views": 29,
    "views_on": [
     "youtube"
    ]
@@ -712,7 +727,11 @@
     "youtube"
    ],
    "title": "Watch these storm towers go up",
-   "time": "12:30"
+   "time": "12:30",
+   "views": 49,
+   "views_on": [
+    "youtube"
+   ]
   },
   {
    "date": "2026-12-29",
@@ -746,7 +765,7 @@
    "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
    "time": "23:15",
    "cover": "media/q_gs_w4c_01.jpg",
-   "views": 306,
+   "views": 312,
    "views_on": [
     "instagram"
    ]
@@ -759,7 +778,11 @@
    ],
    "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
    "time": "23:30",
-   "cover": "media/q_gs_w4c_01.jpg"
+   "cover": "media/q_gs_w4c_01.jpg",
+   "views": 1245,
+   "views_on": [
+    "youtube"
+   ]
   },
   {
    "date": "2026-12-30",
@@ -777,7 +800,11 @@
     "youtube"
    ],
    "title": "18 Dec storm cell 1 timelapse",
-   "time": "13:00"
+   "time": "13:00",
+   "views": 326,
+   "views_on": [
+    "youtube"
+   ]
   },
   {
    "date": "2026-12-31",
@@ -845,7 +872,7 @@
    "code": null,
    "brand": "gs",
    "title": "Building storm towers timelapse",
-   "library_status": "booked",
+   "library_status": "posted",
    "small_preview": true,
    "preview_note": "Small preview (540×960) — cover shown until HD remake",
    "cover": "media/w_t2.jpg",
@@ -906,6 +933,21 @@
     "songs": 10,
     "release_date": "2027-01-16",
     "next": "Submitted 28 Dec 2026 (10 tracks, Social Media Pack OFF). Scheduled release 16 Jan 2027."
+   },
+   {
+    "name": "Second Vows",
+    "status": "Album 3, being written",
+    "songs": 8
+   },
+   {
+    "name": "Quiet Men",
+    "status": "Album 4, words written",
+    "songs": 10
+   },
+   {
+    "name": "Parked songs",
+    "status": "Not on any album",
+    "songs": 12
    }
   ],
   "songs": [
@@ -1074,11 +1116,6 @@
   },
   {
    "album": "Album 3: Second Vows",
-   "title": "Words We Kept",
-   "status": "Made, not final yet"
-  },
-  {
-   "album": "Album 3: Second Vows",
    "title": "Cab Light",
    "status": "Needs one more pass",
    "score": 83
@@ -1086,11 +1123,6 @@
   {
    "album": "Album 3: Second Vows",
    "title": "Mother's Ring",
-   "status": "Written, not checked yet"
-  },
-  {
-   "album": "Album 3: Second Vows",
-   "title": "Strainer Post",
    "status": "Written, not checked yet"
   },
   {
@@ -1172,62 +1204,62 @@
    "score": 86
   },
   {
-   "album": "Parked: Bloodline",
+   "album": "Parked songs",
    "title": "First Twenty-Two",
-   "status": "Parked"
+   "status": "Parked (Bloodline set)"
   },
   {
-   "album": "Parked: Bloodline",
+   "album": "Parked songs",
    "title": "Wild Colt",
-   "status": "Parked"
+   "status": "Parked (Bloodline set)"
   },
   {
-   "album": "Parked: Bloodline",
+   "album": "Parked songs",
    "title": "Schoolyard Dust",
-   "status": "Parked"
+   "status": "Parked (Bloodline set)"
   },
   {
-   "album": "Parked: Bloodline",
+   "album": "Parked songs",
    "title": "Old Man's Hammer",
-   "status": "Parked"
+   "status": "Parked (Bloodline set)"
   },
   {
-   "album": "Parked: Bloodline",
+   "album": "Parked songs",
    "title": "Rent & Red Dirt",
-   "status": "Parked"
+   "status": "Parked (Bloodline set)"
   },
   {
-   "album": "Parked: Bloodline",
+   "album": "Parked songs",
    "title": "Wrong Crowd Right Name",
-   "status": "Parked"
+   "status": "Parked (Bloodline set)"
   },
   {
-   "album": "Parked: Bloodline",
+   "album": "Parked songs",
    "title": "Bloodline",
-   "status": "Parked"
+   "status": "Parked (Bloodline set)"
   },
   {
-   "album": "Parked: Excluded",
+   "album": "Parked songs",
    "title": "Still Standing",
    "status": "Excluded from Album 1"
   },
   {
-   "album": "Parked: Unreleased",
+   "album": "Parked songs",
    "title": "Sun Over the Redgums",
    "status": "Parked (not on Album 1 or 2)"
   },
   {
-   "album": "Parked: Unreleased",
+   "album": "Parked songs",
    "title": "Diesel & Prayer",
    "status": "Parked (not on Album 1 or 2)"
   },
   {
-   "album": "Parked: Unreleased",
+   "album": "Parked songs",
    "title": "No Crown, Just Dirt",
    "status": "Parked (not on Album 1 or 2)"
   },
   {
-   "album": "Parked: Unreleased",
+   "album": "Parked songs",
    "title": "One Dim Headlight",
    "status": "Needs one more pass",
    "score": 83
@@ -1236,8 +1268,8 @@
  "songs_open_album": "Album 1: The Outlaw King",
  "followers": {
   "gs": {
-   "facebook": 1113,
-   "instagram": 131
+   "facebook": 1117,
+   "instagram": 135
   },
   "rr": {
    "facebook": 58,
@@ -1245,7 +1277,7 @@
   }
  },
  "stats": {
-  "as_of": "31 Dec 2026, 9:37 am SYD",
+  "as_of": "31 Dec 2026, 12:05 pm SYD",
   "window": {
    "start_date": "2026-12-01",
    "end_date": "2026-12-31"
@@ -1254,24 +1286,24 @@
    {
     "brand": "gs",
     "platform": "facebook",
-    "views_7d": 800380,
-    "plays_window": 800380,
-    "reach_window": 510920,
-    "followers": 1113
+    "views_7d": 845758,
+    "plays_window": 845758,
+    "reach_window": 539124,
+    "followers": 1117
    },
    {
     "brand": "gs",
     "platform": "instagram",
-    "views_7d": 4594,
-    "plays_window": 4594,
-    "reach_window": 3698,
-    "followers": 131
+    "views_7d": 4629,
+    "plays_window": 4629,
+    "reach_window": 3733,
+    "followers": 135
    },
    {
     "brand": "gs",
     "platform": "youtube",
-    "views_7d": 2870,
-    "plays_window": 2870
+    "views_7d": 4459,
+    "plays_window": 4459
    },
    {
     "brand": "rr",
@@ -1292,8 +1324,8 @@
    {
     "brand": "rr",
     "platform": "youtube",
-    "views_7d": 1508,
-    "plays_window": 1508
+    "views_7d": 1513,
+    "plays_window": 1513
    }
   ]
  },
@@ -1302,8 +1334,8 @@
   "winner": {
    "brand": "gs",
    "title": "Giant loop lightning bolt",
-   "views": 515624,
-   "why": "Facebook figures 31 Dec: 515,624 plays, most of them from paid ads; roughly 92,000 were natural. Real close lightning with raw thunder."
+   "views": 552759,
+   "why": "Facebook 550,851 and Instagram 1,908, read 31 Dec, 12:05 pm. Most of these came from paid ads. In this morning's split about 92,000 of 517,000 were natural. Real close lightning with raw thunder."
   }
  },
  "face_test": {
