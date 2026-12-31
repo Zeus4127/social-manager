@@ -1,10 +1,10 @@
 /* Social Manager Service Worker — offline shell + self-refreshing covers */
 var OWN = 'social-manager-';
-var V = OWN + '20261230sm95r11';
+var V = OWN + '20261231sm96r1';
 var CORE = [
   'index.html',
-  'app.css?v=20261230sm95r11',
-  'app.js?v=20261230sm95r11',
+  'app.css?v=20261231sm96r1',
+  'app.js?v=20261231sm96r1',
   'fonts/inter-400.woff2',
   'fonts/inter-500.woff2',
   'fonts/inter-600.woff2',

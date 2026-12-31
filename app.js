@@ -1635,6 +1635,8 @@ function render(){
   TABS.filter(function(t){return t[0]===c})[0][2]();
   if(render.last!==c){view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter');render.last=c}
 }
+/* keep page content clear of the bottom dock when large text makes it taller */
+if(window.ResizeObserver)new ResizeObserver(function(){var h=$('tabbar').offsetHeight;if(h)document.documentElement.style.setProperty('--dock',h+'px')}).observe($('tabbar'));
 window.addEventListener('hashchange',function(){SUB='';$('ovl').hidden=true;commitSeen();render();scrollTo(0,0);readServer()});
 if(window.matchMedia){var mqMob=window.matchMedia('(max-width:699px)');if(mqMob.addEventListener)mqMob.addEventListener('change',function(e){if(!e.matches)document.querySelectorAll('[data-mob-drawer]').forEach(function(d){d.open=true})})}
 
