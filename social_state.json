@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-31T09:59:01+11:00",
+ "updated_at": "2026-12-31T11:40:20+11:00",
  "write_url": "https://social-manager-sync.zeus4127.workers.dev",
  "max_brands": 6,
  "hidden_set_aside_count": 40,
@@ -122,17 +122,6 @@
    "sound": "real_sound_only"
   },
   {
-   "id": "w16-w16_01-fb",
-   "brand": "gs",
-   "date": "2026-12-31",
-   "time": "11:30",
-   "platform": "facebook",
-   "title": "Gold Cloud Ribbon at Sunset: on hold, not posting today",
-   "status": "planned",
-   "clip_id": "q_gs_w16_01",
-   "sound": "music_only"
-  },
-  {
    "id": "hold-2026-12-31",
    "brand": "rr",
    "date": "2026-12-31",
@@ -140,17 +129,6 @@
    "platform": "facebook",
    "title": "Granite Thunder: Cold Iron Morning, on hold until the all-real version is ready",
    "status": "planned"
-  },
-  {
-   "id": "w16-w16_01-ig",
-   "brand": "gs",
-   "date": "2026-12-31",
-   "time": "11:30",
-   "platform": "instagram",
-   "title": "Gold Cloud Ribbon at Sunset: on hold, not posting today",
-   "status": "planned",
-   "clip_id": "q_gs_w16_01",
-   "sound": "music_only"
   },
   {
    "id": "hold-2027-01-01",
@@ -1325,7 +1303,7 @@
    "brand": "gs",
    "title": "Giant loop lightning bolt",
    "views": 515624,
-   "why": "Facebook figures 31 Dec: 515,624 plays (313,291 people reached, 5.5s average watch). Real close lightning with raw thunder."
+   "why": "Facebook figures 31 Dec: 515,624 plays, most of them from paid ads; roughly 92,000 were natural. Real close lightning with raw thunder."
   }
  },
  "face_test": {
