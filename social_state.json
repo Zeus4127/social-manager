@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2026-12-31T13:12:31+11:00",
+ "updated_at": "2027-01-01T18:41:47+11:00",
  "write_url": "https://social-manager-sync.zeus4127.workers.dev",
  "max_brands": 6,
  "hidden_set_aside_count": 40,
@@ -912,17 +912,11 @@
     "instagram": "https://www.instagram.com/granitethundermusic/reel/DhpHCqxhC3J/"
    },
    "words_missing": [
-    "facebook",
     "instagram"
    ]
   }
  ],
  "making": [
-  {
-   "brand": "rr",
-   "title": "Glass in the Gravel, real sunset",
-   "stage": "Being checked"
-  },
   {
    "brand": "rr",
    "title": "Cold Iron Morning, walking into the storm",
