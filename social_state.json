@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2027-01-01T18:41:47+11:00",
+ "updated_at": "2027-01-01T18:46:32+11:00",
  "write_url": "https://social-manager-sync.zeus4127.workers.dev",
  "max_brands": 6,
  "hidden_set_aside_count": 40,
@@ -910,10 +910,7 @@
     "x": "https://x.com/granitethunder/status/2138877884848570490",
     "facebook": "https://www.facebook.com/reel/2397076997804976/",
     "instagram": "https://www.instagram.com/granitethundermusic/reel/DhpHCqxhC3J/"
-   },
-   "words_missing": [
-    "instagram"
-   ]
+   }
   }
  ],
  "making": [
