@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2027-01-01T18:46:32+11:00",
+ "updated_at": "2027-01-01T23:04:59+11:00",
  "write_url": "https://social-manager-sync.zeus4127.workers.dev",
  "max_brands": 6,
  "hidden_set_aside_count": 40,
@@ -928,31 +928,31 @@
  "ready_not_posted": [
   {
    "brand": "gs",
-   "title": "Dusk forked bolt, real thunder"
+   "title": "Dusk forked bolt, real thunder (not ready: has not passed its checks)"
   },
   {
    "brand": "gs",
-   "title": "Pink sunset bolt, real thunder"
+   "title": "Pink sunset bolt, real thunder (not ready: has not passed its checks)"
   },
   {
    "brand": "gs",
-   "title": "Sculpted hills bolt, real thunder"
+   "title": "Sculpted hills bolt, real thunder (not ready: has not passed its checks)"
   },
   {
    "brand": "gs",
-   "title": "Pink sky double bolt, one shot"
+   "title": "Pink sky double bolt, one shot (not ready: has not passed its checks)"
   },
   {
    "brand": "rr",
-   "title": "Giant loop + The Outlaw King sneak peek"
+   "title": "Giant loop + The Outlaw King sneak peek (not ready: has not passed its checks)"
   },
   {
    "brand": "rr",
-   "title": "Pink sunset bolt + The Porch Light's Still On"
+   "title": "Pink sunset bolt + The Porch Light's Still On (not ready: has not passed its checks)"
   },
   {
    "brand": "rr",
-   "title": "Close violet bolt + No Man's Leash"
+   "title": "Close violet bolt + No Man's Leash (not ready: has not passed its checks)"
   }
  ],
  "ai_videos": [
