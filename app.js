@@ -836,6 +836,8 @@ function weekByPlat(){var c={};weekPosts().forEach(function(p){(p.platforms||[])
 function weekViews(){var wp=weekPosts();return wp.some(function(p){return +p.views>0})?wp.reduce(function(a,p){return a+(+p.views||0)},0):null}
 function topViews(){var maxP=(D.posted||[]).filter(mine).reduce(function(a,p){return Math.max(a,+p.views||0)},0),w=D.growth&&D.growth.winner,winV=(w&&mine({brand:w.brand||'gs'}))?(+w.views||0):0;return Math.max(maxP,winV)||null}
 
+function bestHasAds(){var w=D&&D.growth&&D.growth.winner;return !!(w&&mine({brand:w.brand||'gs'})&&/paid ads/i.test(w.why||'')&&(+w.views||0)>=(topViews()||0))}
+
 function parseSydMinutes(str){
   if(!str)return null;
   var m=String(str).match(/T(\d{2}):(\d{2})/);if(m)return (+m[1])*60+(+m[2]);
@@ -1034,6 +1036,25 @@ function pillars(up){
     '<button type="button" data-go="library"><span class="k">Music &amp; AI</span><b>'+ai+' AI video'+(ai===1?'':'s')+'</b><span class="s">'+(songs?plural(songs,'song'):'Song list not available here')+'</span></button></div>';
 }
 function isPhoneHome(){return typeof window!=='undefined'&&window.innerWidth<700}
+/* Proof a post went out: one chip per app that has its real https link on record, the rest on one plain line */
+function proofChips(p){
+  var L=p.links||{},has=[],no=[];
+  (p.platforms||[]).forEach(function(x){(/^https:\/\//i.test(L[x]||'')?has:no).push(x)});
+  function nm(x){return esc(PN[x]||x)}
+  var bad=(p.words_missing||[]).filter(function(x){return (p.platforms||[]).indexOf(x)>-1});
+  return (has.length?'<div class="proof">'+has.map(function(x){return '<a href="'+esc(L[x])+'" target="_blank" rel="noopener noreferrer">✓ '+nm(x)+' ↗</a>'}).join('')+'</div>':'')+
+    (no.length?'<div class="prf-no">'+(has.length?'Also on ':'On ')+no.map(nm).join(', ')+' · no link saved</div>':'')+
+    (bad.length?'<div class="prf-bad">Went out with no words on '+bad.map(nm).join(' and ')+'</div>':'');
+}
+function justPosted(){
+  var l=((D&&D.posted)||[]).filter(mine).slice().sort(function(a,b){return (b.date+(b.time||'')).localeCompare(a.date+(a.time||''))}).slice(0,3);
+  return '<section class="jp"><div class="sec"><span class="stitle">Just posted</span><button type="button" class="linkbtn" data-jump="calendar|Posted log">Full log →</button></div><div class="card"><div class="body">'+
+    (l.map(function(p){return '<div class="li">'+(p.cover?thumb(p.cover,'th',p.title):'')+'<div class="grow"><div class="bl">'+bpill(p.brand)+'<span class="small muted">'+esc((p.date===today()?'Today':dlabel(p.date))+(p.time?', '+t12(p.time):''))+'</span></div><h3 style="margin:5px 0">'+esc(p.title)+'</h3><div class="small">'+(+p.views>0?'<b>'+n(p.views)+'</b> views':'Views not read yet')+'</div>'+proofChips(p)+'</div></div>'}).join('')||'<div class="empty">Nothing posted yet.</div>')+'</div></div></section>';
+}
+function beingMade(){
+  var l=((D&&D.making)||[]).filter(function(m){return m&&m.title&&mine(m)});
+  return l.length?'<div class="sec"><span class="stitle">Being made</span><small>nothing for you to do</small></div><div class="card"><div class="body">'+l.map(function(m){return '<div class="li"><div class="grow"><div class="bl">'+bpill(m.brand)+'<span class="stt muted">'+esc(safeText(m.stage||'Being made'))+'</span></div><h3 style="margin:5px 0 0">'+esc(safeText(m.title))+'</h3></div></div>'}).join('')+'</div></div>':'';
+}
 function weekBand(){
   var bk=bookedAhead(),td=today(),ds=[];for(var i=0;i<7;i++)ds.push(addDays(td,i));
   var wk=bk.filter(function(r){return r.date<=addDays(td,6)});
@@ -1072,7 +1093,7 @@ function stageBigClean(){
 }
 function kpi(wq){
   var wp=weekPosts(),v=weekViews(),bp=topViews(),bkN=bookedAhead().length,needN=realNeedsCheckQ().filter(mine).length,capN=captionWaitQ().filter(mine).length;
-  var midVal=v!=null?n(v):(bp?n(bp):bkN),midLbl=v!=null?'views this week':(bp?'best post views':'booked ahead');
+  var midVal=v!=null?n(v):(bp?n(bp):bkN),midLbl=v!=null?'views on this week\'s posts':(bp?'best post views':'booked ahead');
   var qSub='to approve'+(needN?' · '+needN+' check':'')+(capN?' · '+capN+' caption OK':'');
   return '<div class="mini"><div><b>'+wp.length+'</b><span>posted this week</span></div><div><b>'+midVal+'</b><span>'+midLbl+'</span></div><div class="'+(wq||needN||capN?'amber':'')+'"><b>'+wq+'</b><span>'+esc(qSub)+'</span></div></div>';
 }
@@ -1104,7 +1125,7 @@ function doors(w){
     dr('approve','<div class="two"><span><b>'+(w||chkN)+'</b>'+(w?'ready to approve':chkN?'waiting before booking':'ready to approve')+'</span></div>','Approve',appDesc)+
     dr('calendar','<div class="bars">'+ct.map(function(c){return '<i style="--h:'+Math.round(c[1]/mx*100)+'%"><b>'+(c[1]||'')+'</b><u></u><s>'+c[0]+'</s></i>'}).join('')+'</div>','Calendar',bk.length+' booked + 30-day plan.')+
     dr('library',th.length?'<div class="ths">'+th.map(function(x){return '<img src="'+esc(x)+'" alt="" loading="lazy" decoding="async">'}).join('')+'</div>':'<div class="two"><span><b>'+visN+'</b>clips</span></div>','Library',plural(visN,'clip')+(visN>hdN?' ('+hdN+' HD)':'')+(songCount()?' · '+plural(songCount(),'song'):'')+'.')+
-    dr('stats','<div class="two sand"><span><b>'+(bp?n(bp):postN)+'</b>'+(bp?'views on best post':'posts logged')+'</span></div>','Growth','What is working &amp; best times.')+
+    dr('stats','<div class="two sand"><span><b>'+(bp?n(bp):postN)+'</b>'+(bp?'views on best post'+(bestHasAds()?', part paid ads':''):'posts logged')+'</span></div>','Growth','What is working &amp; best times.')+
   '</div></section>';
 }
 function vToday(){
@@ -1113,19 +1134,20 @@ function vToday(){
   var nowTitle=wq.length?plural(wq.length,'clip')+' waiting for your OK':tasks.length?plural(tasks.length,'job')+' in Do this now':(capW.length&&needW.length)?(capW.length+' caption OK · '+needW.length+' needs a check'):capW.length?(capW.length===1?'1 clip waiting on caption word OK':capW.length+' clips waiting on caption OK'):needW.length?(needW.length===1?'1 waiting clip needs a check':needW.length+' waiting clips need a check'):pastW.length?plural(pastW.length,'clip')+' needs a new time':lates.length?plural(lates.length,'post')+' not confirmed':'All clear — nothing waiting';
   var nowSub=wq.length?'Play with sound, check the caption, then Approve, Hold, or Bin below.':tasks.length?'Tap Do this now below to check off finished jobs.':(capW.length&&needW.length)?'Open Approve to see the caption word question and the clip still being checked.':capW.length?'Video passed and approved in chat — waiting only on one caption word.':needW.length?'Preview and Approve unlock once checks pass. Open Approve to view details.':pastW.length?'Scheduled time already passed — refresh feed for a new slot.':'New clips appear here once checks pass.';
   var nclHtml=lates.length?'<details class="ncl-box"'+(isPhoneHome()?'':' open')+'><summary class="ncl-sum"><span>'+plural(lates.length,'past post')+' not confirmed as posted</span><em>Tap to inspect</em></summary><div class="ncl-body"><div class="ncl-head"><strong>Not confirmed yet</strong><button type="button" data-go="calendar" data-late="'+esc(lates[lates.length-1].date)+'">Open Calendar →</button></div><p class="ncl-why">Their scheduled time passed before the last feed update. Refresh or check the platform directly.</p><ul class="ncl-list">'+lates.slice(0,4).map(function(s){var pt=(s.platforms||[]).map(function(x){return PN[x]||x}).join(', ');return '<li><span>'+esc(dlabel(s.date)+' '+t12(s.time)+' SYD')+'</span>'+esc(s.title)+(pt?' · '+esc(pt):'')+'</li>'}).join('')+'</ul></div></details>':'';
+  var idle=nowTitle.indexOf('All clear')===0;
   var nowAttr=(!wq.length&&tasks.length)?'data-jump="today|Do this now"':'data-go="'+(wq.length||pastW.length||chkW.length?'approve':'calendar')+'"';
 
   var h=disp.bannerHtml+'<div class="today-grid"><section class="hero">'+
-    '<div class="dk"><div class="dk-main"><div class="ring" style="--p:'+pct+'" aria-label="'+(tot?doneN+' of '+tot+' done today':'All clear today')+'"><div>'+(tot?'<b>'+doneN+'/'+tot+'</b>':'<b>✓</b>')+'</div></div><div><b class="st">'+(tot?doneN+' of '+tot+' done today':'All clear')+'</b><div class="sub">'+esc(dlabel(td,true))+'</div></div></div><div class="syn'+(OFF?' off':fi.kind!=='ok'?' '+fi.kind:'')+'"><i></i>'+(OFF?'Offline · saved copy':esc(fi.pill))+'</div></div>'+
+    '<div class="dk"><div class="dk-main"><div class="ring" style="--p:'+pct+'" aria-label="'+(tot?doneN+' of '+tot+' done today':'All clear today')+'"><div>'+(tot?'<b>'+doneN+'/'+tot+'</b>':'<b>✓</b>')+'</div></div><div><b class="st">'+(tot?doneN+' of '+tot+' done today':'Today')+'</b><div class="sub">'+esc(dlabel(td,true))+'</div></div></div><div class="syn'+(OFF?' off':fi.kind!=='ok'?' '+fi.kind:'')+'"><i></i>'+(OFF?'Offline · saved copy':esc(fi.pill))+'</div></div>'+
     disp.feedWarnHtml+
-    '<h1>'+(wq.length?esc(plural(wq.length,'clip'))+' <em>ready for your OK</em>':tasks.length?esc(plural(tasks.length,'job'))+' <em>to do now</em>':(capW.length&&needW.length)?esc(plural(chkW.length,'clip'))+' <em>waiting before booking</em>':capW.length?'1 clip <em>waits on caption OK</em>':needW.length?(needW.length===1?'1 clip <em>needs a check</em>':needW.length+' clips <em>need a check</em>'):'Queue <em>clear</em>')+'</h1>'+
+    '<h1>'+(wq.length?esc(plural(wq.length,'clip'))+' <em>ready for your OK</em>':tasks.length?esc(plural(tasks.length,'job'))+' <em>to do now</em>':(capW.length&&needW.length)?esc(plural(chkW.length,'clip'))+' <em>waiting before booking</em>':capW.length?'1 clip <em>waits on caption OK</em>':needW.length?(needW.length===1?'1 clip <em>needs a check</em>':needW.length+' clips <em>need a check</em>'):idle?'Nothing waiting <em>for you</em>':'Queue <em>clear</em>')+'</h1>'+
     nclHtml+'<div class="nn-block">'+
-      '<button type="button" class="nn-row now" '+nowAttr+'><span class="nn-tag"><i class="nn-dot"></i>NOW</span><span class="nn-text"><strong>'+esc(nowTitle)+'</strong><small>'+esc(nowSub)+'</small></span><span class="nn-arr">→</span></button>'+
+      (idle?'':'<button type="button" class="nn-row now" '+nowAttr+'><span class="nn-tag"><i class="nn-dot"></i>NOW</span><span class="nn-text"><strong>'+esc(nowTitle)+'</strong><small>'+esc(nowSub)+'</small></span><span class="nn-arr">→</span></button>')+
       '<button type="button" class="nn-row is-next" data-go="calendar"><span class="nn-tag">NEXT</span><span class="nn-text"><strong>'+esc(b0?b0.title:'Nothing booked ahead')+'</strong><small>'+esc(b0?when(b0)+' · '+platName(b0)+' · '+brand(b0.brand).name:'Open Calendar to check the 30-day plan.')+'</small></span><span class="nn-arr">→</span></button>'+
     '</div>'+kpi(wq.length)+'</section>';
 
   h+='<div class="deckwrap">'+(wq.length?'<div class="sec" style="margin-top:0"><span class="stitle">Ready to decide</span><small>1 of '+wq.length+'</small></div>'+clipReviewCard(wq[0],{prefix:'home',compact:true})+(wq.length>1?'<button type="button" class="more" data-go="approve">See all '+wq.length+' clips in Approve →</button>':''):stageBigClean())+'</div></div>';
-  h+=doors(wq.length)+weekBand();
+  h+=justPosted()+beingMade()+doors(wq.length)+weekBand();
 
   var up=(D.schedule||[]).filter(function(s){return s&&mine(s)&&!late(s)}).sort(function(a,b){return (a.date+(a.time||'')).localeCompare(b.date+(b.time||''))});
   var bestPosted=(D.posted||[]).filter(function(p){return mine(p)&&+p.views>0}).sort(function(a,b){return (+b.views||0)-(+a.views||0)})[0]||null;
@@ -1141,7 +1163,7 @@ function vToday(){
     '</div></details></div>'+
     '<div class="hl-col"><details class="mob-drawer" data-mob-drawer'+(mob?'':' open')+'><summary class="mob-sum"><span class="ms-main"><b>Content, best post &amp; tips</b><small>'+esc(secSum)+'</small></span><span class="ms-badge">'+(tips.length?plural(tips.length,'tip'):'Overview')+'</span><i class="ms-chev" aria-hidden="true"></i></summary><div class="mob-body">'+
       '<div class="sec"><span class="stitle">Your content</span><small>today</small></div>'+pillars(up)+
-      '<div class="sec"><span class="stitle">Best post so far</span></div><div class="card"><div class="body">'+(best?'<div class="li">'+(best.cover?thumb(best.cover,'th',best.title):'')+'<div class="grow">'+bpill(best.brand||'gs')+'<h3 style="margin-top:6px">'+esc(best.title)+'</h3>'+(best.date?'<div class="small muted">'+esc(dlabel(best.date))+'</div>':'')+'</div><b class="big">'+n(best.views)+'<small>views</small></b></div>':'<div class="empty">Best post stats are not available here.</div>')+'</div></div>'+
+      '<div class="sec"><span class="stitle">Best post so far</span></div><div class="card"><div class="body">'+(best?'<div class="li">'+(best.cover?thumb(best.cover,'th',best.title):'')+'<div class="grow">'+bpill(best.brand||'gs')+'<h3 style="margin-top:6px">'+esc(best.title)+'</h3>'+(best.date?'<div class="small muted">'+esc(dlabel(best.date))+'</div>':'')+'</div><b class="big">'+n(best.views)+'<small>'+(bestHasAds()?'views, part paid ads':'views')+'</small></b></div>':'<div class="empty">Best post stats are not available here.</div>')+'</div></div>'+
       '<div class="sec"><span class="stitle">Good to know</span>'+(tips.length?'<small>'+tips.length+'</small>':'')+'</div><div class="card"><div class="body">'+(tips.length?tips.map(function(t){return '<div class="tip"><b>'+esc(safeText(t.title))+'</b><div class="small muted">'+esc(safeText(t.text))+'</div></div>'}).join(''):'<div class="empty">Tips are not available here.</div>')+'</div></div>'+
     '</div></details></div></div>'+
     '<div class="onward"><span>Next</span><button type="button" class="play2" data-go="approve">Approve →</button></div>';
@@ -1179,7 +1201,7 @@ function vApprove(){
   var thirdTile=capW.length?'<div class="amber"><b>'+capW.length+'</b><span>caption word OK</span></div>':'<div><b>'+aiN+' of '+rn.length+'</b><span>AI label on</span></div>';
   var h=disp.bannerHtml+'<section class="hero slim"><div class="dk"><div><div class="eye">Approve queue</div><h1>'+hTitle+'</h1></div><div class="syn'+(OFF?' off':fi.kind!=='ok'?' '+fi.kind:'')+'"><i></i>'+(OFF?'Offline':esc(fi.pill))+'</div></div>'+
     '<div class="mini"><div><b>'+rn.length+'</b><span>ready now</span></div><div class="'+(needW.length?'amber':'')+'"><b>'+needW.length+'</b><span>needs a check</span></div>'+thirdTile+'</div>'+
-    disp.feedWarnHtml+'</section>'+disp.receiptHtml;
+    '</section>'+disp.receiptHtml;
 
   if(w.length){
     h+='<div class="aq-grid">'+w.map(function(a){return clipReviewCard(a,{prefix:'aq'})}).join('')+'</div>';
@@ -1235,12 +1257,14 @@ function planClipAq(r){
   for(var i=0;i<all.length;i++)if(all[i]&&all[i].clip_id===r.clip_id)return all[i];
   return null;
 }
+/* words: read back from the saved booking itself, never assumed */
+function wordsNote(r){return r.words==='confirmed'?'<div class="small prf-ok">Words read back ✓</div>':r.words==='missing'?'<div class="prf-bad">Words missing on this booking</div>':'<div class="small muted">Words not read back yet</div>'}
 function planRow(r){
   var st=PST[r.status]?r.status:'planned',k=pk(r.platform),isNc=(st==='booked'||st==='approved')&&late(r);
   var isCap=(st==='made'&&isCaptionOkClip(planClipAq(r)));
   var stLabel=st==='failed'?'Failed':isNc?'Not confirmed (time passed)':isCap?'Approved in chat — caption OK (not booked)':PST[st];
   var stCls=st==='failed'?' bad':isNc?' nc':(st==='booked'||st==='approved'||st==='posted'?' ok':'');
-  return '<div class="li pl'+(st==='planned'||st==='proposed'?' grey':'')+'"><div class="tm">'+esc(t12(r.time))+'<small>'+esc(PN[k]||r.platform)+'</small></div><div class="grow"><div class="pmeta">'+(filt==='all'?esc(brand(r.brand).name)+' · ':'')+'<span class="pst'+stCls+'">'+esc(stLabel)+'</span></div><h3>'+esc(r.title)+'</h3>'+(r.sound==='music_only'||r.sound==='real_sound_only'?'<div class="small muted">'+esc(planSound(r))+'</div>':'')+'</div></div>';
+  return '<div class="li pl'+(st==='planned'||st==='proposed'?' grey':'')+'"><div class="tm">'+esc(t12(r.time))+'<small>'+esc(PN[k]||r.platform)+'</small></div><div class="grow"><div class="pmeta">'+(filt==='all'?esc(brand(r.brand).name)+' · ':'')+'<span class="pst'+stCls+'">'+esc(stLabel)+'</span></div><h3>'+esc(r.title)+'</h3>'+(r.sound==='music_only'||r.sound==='real_sound_only'?'<div class="small muted">'+esc(planSound(r))+'</div>':'')+(st==='booked'?wordsNote(r):'')+'</div></div>';
 }
 function planHtml(){
   var td=today(),rows=planRowsUpcoming(),by={};rows.forEach(function(r){(by[r.date]=by[r.date]||[]).push(r)});
@@ -1266,13 +1290,13 @@ function vCal(){
   var days=[],ws=weekStart(td);for(var i=0;i<7;i++)days.push(addDays(ws,i));
   var ev=function(day){return (D.schedule||[]).filter(function(s){return mine(s)&&s.date===day}).concat((D.posted||[]).filter(function(p){return mine(p)&&p.date===day}).map(function(p){return {date:p.date,time:p.time||'',brand:p.brand,platforms:p.platforms,title:p.title,status:'posted',cover:p.cover}}))};
   var bk=bookedAhead(),e=ev(selDay).sort(function(a,b){return (a.time||'').localeCompare(b.time||'')});
-  var pl=(D.posted||[]).filter(mine).sort(function(a,b){return b.date.localeCompare(a.date)});
+  var pl=(D.posted||[]).filter(mine).sort(function(a,b){return (b.date+(b.time||'')).localeCompare(a.date+(a.time||''))});
   var rn=(D.ready_not_posted||[]).filter(mine);
   var h=disp.bannerHtml+'<section class="hero slim"><div class="eye">Calendar &amp; posted log</div><h1>'+(bk.length?esc(plural(bk.length,'post'))+' booked. <em>Next '+esc(when(bk[0]))+'.</em>':'Nothing booked ahead.')+'</h1><div class="pnote top-note">Times are Sydney (SYD). A slot becomes Booked only after checks pass and you approve it.</div><div class="days">'+
-    days.map(function(d){return '<button type="button" class="'+(d===selDay?'on" aria-current="date':'')+'" data-day="'+d+'">'+dow(d)+'<b>'+(+d.slice(8))+'</b><i class="'+(ev(d).length?'has':'')+'"></i></button>'}).join('')+'</div>'+disp.feedWarnHtml+'</section>'+
+    days.map(function(d){return '<button type="button" class="'+(d===selDay?'on" aria-current="date':'')+'" data-day="'+d+'">'+dow(d)+'<b>'+(+d.slice(8))+'</b><i class="'+(ev(d).length?'has':'')+'"></i></button>'}).join('')+'</div></section>'+
     '<div class="card"><div class="strip">'+esc(dlabel(selDay,true))+'</div><div class="body">'+(e.map(item).join('')||'<div class="empty">'+(selDay<td?'No post log saved for this day.':'No posts booked for this day.')+'</div>')+'</div></div>'+
     planHtml()+'<div class="sec"><span class="stitle">Posted log</span><small>'+pl.length+' confirmed</small></div><div class="card"><div class="body">'+
-    (pl.slice(0,logAll?pl.length:3).map(function(p){return '<div class="li"><div class="tm dt">'+esc(dlabel(p.date))+'</div><div class="grow">'+bpill(p.brand)+'<h3 style="margin:6px 0">'+esc(p.title)+'</h3>'+plats(p.platforms)+'</div>'+(p.views?'<b class="big">'+n(p.views)+'<small>views</small></b>':'')+'</div>'}).join('')||'<div class="empty">Nothing posted yet.</div>')+'</div></div>'+
+    (pl.slice(0,logAll?pl.length:3).map(function(p){return '<div class="li"><div class="tm dt">'+esc(dlabel(p.date))+'</div><div class="grow">'+bpill(p.brand)+'<h3 style="margin:6px 0">'+esc(p.title)+'</h3>'+proofChips(p)+'</div>'+(p.views?'<b class="big">'+n(p.views)+'<small>views</small></b>':'')+'</div>'}).join('')||'<div class="empty">Nothing posted yet.</div>')+'</div></div>'+
     (pl.length>3?'<button type="button" class="more" id="logAll">'+(logAll?'Show less':'Show all '+pl.length)+'</button>':'')+
     '<div class="sec"><span class="stitle">Made, never posted</span>'+(rn.length?'<small>'+rn.length+'</small>':'')+'</div><div class="card"><div class="body">'+
     (rn.length?rn.slice(0,rnAll?rn.length:3).map(function(r){return '<div class="li"><div class="grow">'+bpill(r.brand)+'<h3 style="margin-top:6px">'+esc(r.title)+'</h3></div></div>'}).join(''):'<div class="empty">Not available here.</div>')+
@@ -1292,7 +1316,7 @@ var SCLS={'Live on Spotify':'ok','Ready for Suno':'ok','Needs one more pass':'am
 function songList(){return (Array.isArray(D.songs)?D.songs:[]).filter(function(s){return s&&s.title&&s.album})}
 function songCount(){return songList().length||((D.music||{}).songs||[]).length}
 function albumSongs(a){var l=songList();if(!l.length)return a.songs||0;var k=String(a.name||'').toLowerCase();return l.filter(function(s){return String(s.album).replace(/^Album \d+:\s*/,'').toLowerCase()===k}).length||a.songs||0}
-function albumCount(){var a={};songList().forEach(function(s){a[s.album]=1});return Object.keys(a).length||((D.music||{}).albums||[]).length}
+function albumCount(){var a={};songList().forEach(function(s){if(!/^Parked/.test(s.album))a[s.album]=1});return Object.keys(a).length||((D.music||{}).albums||[]).filter(function(x){return !/^Parked/.test(x.name||'')}).length}
 function songsHtml(){
   var l=songList(),names=[],by={};
   if(!l.length)return '<div class="sec"><span class="stitle">Songs</span></div><div class="card"><div class="empty">Song catalog is not available here.</div></div>';
@@ -1329,7 +1353,7 @@ function vLib(){
       h+='<div class="sec"><span class="stitle">AI videos</span><small>'+av.length+'</small></div><div class="card"><div class="body">'+av.map(function(v){return '<div class="li">'+(v.cover?thumb(v.cover,'th',v.title):'')+'<div class="grow"><h3>'+esc(v.title)+'</h3><div class="small muted">AI clip'+(v.seconds?' · '+esc(v.seconds)+' s':'')+'</div></div></div>'}).join('')+'</div></div>';
     }
     var albs=Array.isArray(m.albums)?m.albums:[];
-    h+='<div class="sec"><span class="stitle">Albums</span>'+(albs.length?'<small>'+albs.length+'</small>':'')+'</div>';
+    h+='<div class="sec"><span class="stitle">Albums</span>'+(nal?'<small>'+nal+'</small>':'')+'</div>';
     h+=albs.length?albs.map(function(a){return '<div class="card"><div class="body"><h2>'+esc(clean(a.name))+'</h2><div class="muted small">'+albumSongs(a)+' songs · '+esc(clean(a.status||''))+'</div>'+(a.next?'<div class="small" style="margin-top:8px"><b>Next:</b> '+esc(clean(a.next))+'</div>':'')+'</div></div>'}).join(''):'<div class="card"><div class="empty">Album details are not available here.</div></div>';
     h+=songsHtml();
   }else{
@@ -1395,14 +1419,15 @@ function buildHeatmapHtml(){
     :hasHourly
       ?'<div class="hm-banner"><b>Target Sydney windows</b> + '+placed+' logged posts with timestamps and views. No made-up numbers.</div>'
       :'<div class="hm-banner"><b>Target Sydney windows</b> — hourly view breakdown is not available here yet (showing locked 11 pm–1 am / 10:30 am–1 pm peak &amp; 6–9 pm avoid windows only).</div>';
+  var base=((THEMES[S('theme','steel')]||THEMES.steel).v.deep.match(/[0-9a-f]{2}/gi)||[]).map(function(h){return parseInt(h,16)});
   var tbl='<div class="hm-scroll"><table class="hm-table" aria-label="Best-time Sydney heatmap"><thead><tr><th class="hm-row-lbl">SYD Window</th>'+DAYS.map(function(d){return '<th scope="col">'+d+'</th>'}).join('')+'</tr></thead><tbody>'+
     WINDOWS.map(function(w,wi){
       return '<tr><th scope="row" class="hm-row-lbl">'+esc(w.lbl)+'<small>'+esc(w.sub)+'</small></th>'+DAYS.map(function(d,di){
         var b=buckets[wi+'-'+di];
         if(hasHourly&&b){
           var avg=Math.round(b.sum/b.cnt),alpha=+(0.22+(avg/maxAvg)*0.68).toFixed(2);
-          var rgb=w.kind==='dead'?[255,130,104]:w.kind==='viral'?[141,245,181]:[168,200,216],bg='rgba('+rgb.join(',')+','+alpha+')';
-          var lum=rgb.reduce(function(t,c,i){c=(c*alpha+[11,15,18][i]*(1-alpha))/255;return t+[0.2126,0.7152,0.0722][i]*(c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4))},0),fg=lum>0.18?'#000000':'#ffffff';
+          var rgb=w.kind==='dead'?[255,130,104]:w.kind==='viral'?[141,245,181]:[168,200,216],mix=rgb.map(function(c,i){return Math.round(c*alpha+base[i]*(1-alpha))}),bg='rgb('+mix.join(',')+')';
+          var lum=mix.reduce(function(t,c,i){c=c/255;return t+[0.2126,0.7152,0.0722][i]*(c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4))},0),fg=(lum+.05)/.05>1.05/(lum+.05)?'#000000':'#ffffff';
           return '<td class="hm-cell" style="background:'+bg+';color:'+fg+'" title="'+esc(d+' '+w.sub+': '+n(avg)+' avg views ('+b.cnt+' posts)')+'">'+n(avg)+'<small>'+b.cnt+'p</small></td>';
         }
         var cls=w.kind==='viral'?'is-viral':w.kind==='dead'?'is-dead':'';
@@ -1462,7 +1487,7 @@ function vStats(){
   var h=disp.bannerHtml+'<section class="hero slim"><div class="dk"><div><div class="eye">Growth</div><h1>What\'s working, <em>and what\'s next</em></h1></div><div class="syn'+(OFF?' off':sf.kind!=='ok'?' '+sf.kind:'')+'"><i></i>'+(OFF?'Offline · saved copy':esc(sf.pill))+'</div></div>'+
     statsOldHtml+
     '<div class="mini">'+
-    '<div><b>'+(wv!=null?n(wv):(bp?n(bp):'–'))+'</b><span>'+(wv!=null?'views this week':(bp?'best post views':'views (not available here)'))+'</span></div>'+
+    '<div><b>'+(wv!=null?n(wv):(bp?n(bp):'–'))+'</b><span>'+(wv!=null?'views on this week\'s posts':(bp?'best post views':'views (not available here)'))+'</span></div>'+
     '<div><b>'+wkp.length+'</b><span>posted this week</span></div>'+
     '<div><b>'+(hasF?n(fs):'–')+'</b><span>'+esc(followersLbl)+'</span></div></div>'+
     '<div class="sublinks" role="navigation" aria-label="Growth sections"><button type="button" data-jump="stats|Best times">Best times</button>'+(filt!=='gs'?'<button type="button" data-jump="stats|Faces vs">Faces test</button>':'')+'<button type="button" data-jump="stats|Views by">Views by account</button><button type="button" data-jump="stats|Posts by platform">Platforms</button><button type="button" data-jump="stats|Comments">Comments</button></div></section>';
@@ -1533,29 +1558,31 @@ function wireCommonButtons(){
 
 /* ---------- DESIGN OPTIONS & ACCOUNTS SHEETS ---------- */
 var THEMES={
+  steel:{n:'Slate + Copper',v:{bg:'#2c343c',deep:'#232a31',panel:'#36404a',panel2:'#43505c',acc:'#edb673',acc2:'#a9c6d8',grad:'linear-gradient(180deg,#edb673,#dd9f57)'}},
   carbon:{n:'Carbon + Lime',v:{bg:'#11161a',deep:'#0b0f12',panel:'#182026',panel2:'#212c34',acc:'#e2f25c',acc2:'#7df0d2'}},
-  lagoon:{n:'Lagoon + Lime',v:{bg:'#0f5260',deep:'#09333c',panel:'#146070',panel2:'#1a7284',acc:'#e2f25c',acc2:'#7df0d2'}},
+  lagoon:{n:'Lagoon + Lime',v:{bg:'#0f5260',deep:'#062a32',panel:'#115763',panel2:'#15616f',acc:'#e2f25c',acc2:'#7df0d2'}},
   teal:{n:'Deep Teal + Mint',v:{bg:'#0b3640',deep:'#07242b',panel:'#104652',panel2:'#165867',acc:'#8df5b5',acc2:'#a8d8ff'}},
   graphite:{n:'Graphite + Sky',v:{bg:'#1d2228',deep:'#13171b',panel:'#262d35',panel2:'#303943',acc:'#6ab8ff',acc2:'#7df0d2'}}
 };
 function applyTheme(k){
-  var t=THEMES[k]||THEMES.carbon,r=document.documentElement.style;
+  var t=THEMES[k]||THEMES.steel,r=document.documentElement.style;
+  r.removeProperty('--grad');
   Object.keys(t.v).forEach(function(x){r.setProperty('--'+x,t.v[x])});
   r.setProperty('--fs',S('textsize','normal')==='large'?'18px':'16px');
   r.setProperty('--r',S('radius','round')==='soft'?'12px':'18px');
   var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.v.bg;
 }
-applyTheme(S('theme','carbon'));
+applyTheme(S('theme','steel'));
 function designSheet(){
-  var c=S('theme','carbon'),sz=S('textsize','normal'),rad=S('radius','round');
+  var c=S('theme','steel'),sz=S('textsize','normal'),rad=S('radius','round');
   var h='<div class="grab"></div><h2>Design options</h2><div class="muted small" style="margin:4px 0 12px">Saved on this device.</div><div class="small" style="font-weight:700;color:var(--acc);margin-bottom:6px">COLOUR THEME</div><div class="themes">'+
     Object.keys(THEMES).map(function(k){var v=THEMES[k].v;return '<button type="button" class="'+(k===c?'on':'')+'" data-theme="'+k+'"><i><b style="background:'+v.bg+'"></b><b style="background:'+v.panel2+'"></b><b style="background:'+v.acc+'"></b><b style="background:'+v.acc2+'"></b></i>'+THEMES[k].n+'</button>'}).join('')+'</div>'+
     '<div class="small" style="font-weight:700;color:var(--acc);margin:10px 0 6px">TEXT SIZE</div><div class="themes"><button type="button" class="'+(sz==='normal'?'on':'')+'" data-sz="normal">Normal (16px)</button><button type="button" class="'+(sz==='large'?'on':'')+'" data-sz="large">Large (18px)</button></div>'+
     '<div class="small" style="font-weight:700;color:var(--acc);margin:10px 0 6px">CARD CORNERS</div><div class="themes"><button type="button" class="'+(rad==='round'?'on':'')+'" data-rad="round">Round (18px)</button><button type="button" class="'+(rad==='soft'?'on':'')+'" data-rad="soft">Soft (12px)</button></div><button type="button" class="btn full" id="closeD" style="margin-top:8px">Done</button>';
   $('sheet').innerHTML=h;$('ovl').hidden=false;$('closeD').onclick=function(){$('ovl').hidden=true};
   $('sheet').querySelectorAll('[data-theme]').forEach(function(b){b.onclick=function(){W('theme',b.getAttribute('data-theme'));applyTheme(b.getAttribute('data-theme'));designSheet()}});
-  $('sheet').querySelectorAll('[data-sz]').forEach(function(b){b.onclick=function(){W('textsize',b.getAttribute('data-sz'));applyTheme(S('theme','carbon'));designSheet()}});
-  $('sheet').querySelectorAll('[data-rad]').forEach(function(b){b.onclick=function(){W('radius',b.getAttribute('data-rad'));applyTheme(S('theme','carbon'));designSheet()}});
+  $('sheet').querySelectorAll('[data-sz]').forEach(function(b){b.onclick=function(){W('textsize',b.getAttribute('data-sz'));applyTheme(S('theme','steel'));designSheet()}});
+  $('sheet').querySelectorAll('[data-rad]').forEach(function(b){b.onclick=function(){W('radius',b.getAttribute('data-rad'));applyTheme(S('theme','steel'));designSheet()}});
 }
 function accounts(){
   var b=(D&&D.brands)||[],max=D&&D.max_brands,h='<div class="grab"></div><h2>Your accounts</h2><div class="muted small" style="margin:4px 0 12px">'+(max?(b.length+' of '+max+' brands set up.'):(plural(b.length,'brand')+' shown.'))+'</div>'+
@@ -1627,6 +1654,7 @@ function side(){
 function render(){
   view.setAttribute('data-tab',cur());hideSplash();if(!D)return;
   side();drawBanner();
+  if($('nextBtn'))$('nextBtn').hidden=!(cur()==='approve'&&readyNow().filter(mine).length>1);
   var c=cur(),wq=readyNow().length,tk=openTasks().length;
   $('tabbar').innerHTML=TABS.map(function(t){var bd=t[0]==='approve'&&wq?wq:t[0]==='today'&&tk?tk:0;return '<button type="button" class="'+(t[0]===c?'on" aria-current="page':'')+'" data-t="'+t[0]+'"><svg viewBox="0 0 24 24">'+ICON[t[0]]+'</svg>'+t[1]+(bd?'<span class="bd">'+bd+'</span>':'')+'</button>'}).join('');
   $('tabbar').querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){location.hash=b.getAttribute('data-t')}});
@@ -1636,7 +1664,9 @@ function render(){
   if(render.last!==c){view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter');render.last=c}
 }
 /* keep page content clear of the bottom dock when large text makes it taller */
-if(window.ResizeObserver)new ResizeObserver(function(){var h=$('tabbar').offsetHeight;if(h)document.documentElement.style.setProperty('--dock',h+'px')}).observe($('tabbar'));
+function fitDock(){var h=$('tabbar').offsetHeight,r=document.documentElement.style;if(h)r.setProperty('--dock',h+'px');else r.removeProperty('--dock')}
+if(window.ResizeObserver)new ResizeObserver(fitDock).observe($('tabbar'));
+window.addEventListener('resize',fitDock);
 window.addEventListener('hashchange',function(){SUB='';$('ovl').hidden=true;commitSeen();render();scrollTo(0,0);readServer()});
 if(window.matchMedia){var mqMob=window.matchMedia('(max-width:699px)');if(mqMob.addEventListener)mqMob.addEventListener('change',function(e){if(!e.matches)document.querySelectorAll('[data-mob-drawer]').forEach(function(d){d.open=true})})}
 
@@ -1644,7 +1674,7 @@ if(window.matchMedia){var mqMob=window.matchMedia('(max-width:699px)');if(mqMob.
 function norm(j){
   if(!j||typeof j!=='object')return null;
   var bmap={'Granite Storms':'gs','Redgum Revival':'rr','Granite Thunder':'rr','gt':'rr'};
-  ['do_this_now','approve_queue','schedule','posted','ready_not_posted','comments_inbox','plan','clips','tips'].forEach(function(k){
+  ['do_this_now','approve_queue','schedule','posted','ready_not_posted','comments_inbox','plan','clips','tips','making'].forEach(function(k){
     if(j[k]&&!Array.isArray(j[k]))j[k]=[];
     (j[k]||[]).forEach(function(x){
       if(!x)return;

@@ -58,17 +58,6 @@
    "clip_id": "w_b01"
   },
   {
-   "id": "w16-d01-fb",
-   "brand": "gs",
-   "date": "2026-12-29",
-   "time": "23:00",
-   "platform": "facebook",
-   "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
-   "status": "posted",
-   "clip_id": "q_gs_w4c_01",
-   "sound": "real_sound_only"
-  },
-  {
    "id": "w16-d01-ig",
    "brand": "gs",
    "date": "2026-12-29",
@@ -122,24 +111,6 @@
    "sound": "real_sound_only"
   },
   {
-   "id": "hold-2026-12-31",
-   "brand": "rr",
-   "date": "2026-12-31",
-   "time": "11:30",
-   "platform": "facebook",
-   "title": "Granite Thunder: Cold Iron Morning, on hold until the all-real version is ready",
-   "status": "planned"
-  },
-  {
-   "id": "hold-2027-01-01",
-   "brand": "rr",
-   "date": "2027-01-01",
-   "time": "11:30",
-   "platform": "facebook",
-   "title": "Granite Thunder: The Porch Light's Still On, on hold until the all-real version is ready",
-   "status": "planned"
-  },
-  {
    "id": "w16-w16_01-fb-6jan",
    "brand": "gs",
    "date": "2027-01-06",
@@ -164,7 +135,11 @@
    "views_on": [
     "facebook",
     "instagram"
-   ]
+   ],
+   "links": {
+    "facebook": "https://www.facebook.com/reel/1831248191856172/",
+    "instagram": "https://www.instagram.com/reel/Dg4geVWjeeR/"
+   }
   },
   {
    "date": "2026-12-14",
@@ -178,7 +153,11 @@
    "views_on": [
     "facebook",
     "instagram"
-   ]
+   ],
+   "links": {
+    "facebook": "https://www.facebook.com/reel/4755298931425283/",
+    "instagram": "https://www.instagram.com/reel/Dg7SGLClA4f/"
+   }
   },
   {
    "date": "2026-12-14",
@@ -205,7 +184,10 @@
    "views_on": [
     "facebook",
     "instagram"
-   ]
+   ],
+   "links": {
+    "instagram": "https://www.instagram.com/p/Dg87t7HpUgY/"
+   }
   },
   {
    "date": "2026-12-16",
@@ -219,7 +201,10 @@
    "views_on": [
     "facebook",
     "instagram"
-   ]
+   ],
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DhAWkt1lwjv/"
+   }
   },
   {
    "date": "2026-12-17",
@@ -233,7 +218,11 @@
    "views_on": [
     "facebook",
     "instagram"
-   ]
+   ],
+   "links": {
+    "facebook": "https://www.facebook.com/reel/1880032966514206/",
+    "instagram": "https://www.instagram.com/reel/DhC1L_nD89t/"
+   }
   },
   {
    "date": "2026-12-18",
@@ -275,7 +264,11 @@
    "views_on": [
     "tiktok",
     "x"
-   ]
+   ],
+   "links": {
+    "tiktok": "https://www.tiktok.com/@granitestorms/video/7720214258117578036",
+    "x": "https://x.com/Granitestorms/status/2133577978286137479"
+   }
   },
   {
    "date": "2026-12-19",
@@ -350,7 +343,10 @@
    "views": 1617,
    "views_on": [
     "tiktok"
-   ]
+   ],
+   "links": {
+    "tiktok": "https://www.tiktok.com/@granitestorms/video/7720632633968856340"
+   }
   },
   {
    "date": "2026-12-19",
@@ -391,7 +387,11 @@
    "views_on": [
     "facebook",
     "instagram"
-   ]
+   ],
+   "links": {
+    "facebook": "https://www.facebook.com/reel/1571001698168905/",
+    "instagram": "https://www.instagram.com/reel/DhKImtNlBeg/"
+   }
   },
   {
    "date": "2026-12-20",
@@ -453,7 +453,11 @@
    "views_on": [
     "facebook",
     "instagram"
-   ]
+   ],
+   "links": {
+    "facebook": "https://www.facebook.com/reel/1883324809516549/",
+    "instagram": "https://www.instagram.com/reel/DhMTZN9CSKS/"
+   }
   },
   {
    "date": "2026-12-21",
@@ -466,7 +470,10 @@
    "views": 392,
    "views_on": [
     "youtube"
-   ]
+   ],
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/ue6FzhudOAs"
+   }
   },
   {
    "date": "2026-12-22",
@@ -482,7 +489,12 @@
     "facebook",
     "instagram",
     "youtube"
-   ]
+   ],
+   "links": {
+    "facebook": "https://www.facebook.com/reel/2194519627768959/",
+    "instagram": "https://www.instagram.com/reel/DhPOTGEDMd8/",
+    "youtube": "https://www.youtube.com/shorts/DlaIwqPy_kE"
+   }
   },
   {
    "date": "2026-12-22",
@@ -535,7 +547,10 @@
    "views": 7,
    "views_on": [
     "x"
-   ]
+   ],
+   "links": {
+    "x": "https://x.com/granitethunder/status/2135560916976738338"
+   }
   },
   {
    "date": "2026-12-23",
@@ -544,7 +559,10 @@
     "instagram"
    ],
    "title": "No Man's Leash: red truck",
-   "time": "13:26"
+   "time": "13:26",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DhRjT13hkHO/"
+   }
   },
   {
    "date": "2026-12-24",
@@ -558,7 +576,10 @@
    "views": 22,
    "views_on": [
     "x"
-   ]
+   ],
+   "links": {
+    "x": "https://x.com/granitethunder/status/2135857987294314760"
+   }
   },
   {
    "date": "2026-12-24",
@@ -585,7 +606,10 @@
    "views": 534,
    "views_on": [
     "youtube"
-   ]
+   ],
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/98ypkEgLZHA"
+   }
   },
   {
    "date": "2026-12-24",
@@ -598,7 +622,10 @@
    "views": 198,
    "views_on": [
     "youtube"
-   ]
+   ],
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/9ePJAXdWwJA"
+   }
   },
   {
    "date": "2026-12-24",
@@ -612,7 +639,10 @@
    "views": 137,
    "views_on": [
     "youtube"
-   ]
+   ],
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/yl6N9j_ugXE"
+   }
   },
   {
    "date": "2026-12-24",
@@ -626,7 +656,10 @@
    "views": 294,
    "views_on": [
     "tiktok"
-   ]
+   ],
+   "links": {
+    "tiktok": "https://www.tiktok.com/@granitestorms/video/7722038269629811988"
+   }
   },
   {
    "date": "2026-12-25",
@@ -639,7 +672,10 @@
    "views": 698,
    "views_on": [
     "youtube"
-   ]
+   ],
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/jHdVkEhAS9U"
+   }
   },
   {
    "date": "2026-12-25",
@@ -652,7 +688,10 @@
    "views": 33,
    "views_on": [
     "x"
-   ]
+   ],
+   "links": {
+    "x": "https://x.com/Granitestorms/status/2136258119881879584"
+   }
   },
   {
    "date": "2026-12-25",
@@ -665,7 +704,10 @@
    "views": 517,
    "views_on": [
     "tiktok"
-   ]
+   ],
+   "links": {
+    "tiktok": "https://www.tiktok.com/@granitestorms/video/7722339909717085448"
+   }
   },
   {
    "date": "2026-12-26",
@@ -679,7 +721,10 @@
    "views": 98,
    "views_on": [
     "tiktok"
-   ]
+   ],
+   "links": {
+    "tiktok": "https://www.tiktok.com/@granitestorms/video/7722334502932090130"
+   }
   },
   {
    "date": "2026-12-26",
@@ -693,7 +738,10 @@
    "views": 29,
    "views_on": [
     "youtube"
-   ]
+   ],
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/9oPMv7iZGyc"
+   }
   },
   {
    "date": "2026-12-28",
@@ -706,21 +754,10 @@
    "views": 49,
    "views_on": [
     "youtube"
-   ]
-  },
-  {
-   "date": "2026-12-29",
-   "brand": "gs",
-   "platforms": [
-    "facebook"
    ],
-   "title": "Massive Branching Daytime Lightning Strike & Real Thunder (18 Dec)",
-   "time": "23:00",
-   "cover": "media/q_gs_w4c_01.jpg",
-   "views": 350,
-   "views_on": [
-    "facebook"
-   ]
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/Xz2PUSdFMC8"
+   }
   },
   {
    "date": "2026-12-29",
@@ -734,7 +771,10 @@
    "views": 312,
    "views_on": [
     "instagram"
-   ]
+   ],
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DhiDgh-Twpd/"
+   }
   },
   {
    "date": "2026-12-29",
@@ -748,7 +788,10 @@
    "views": 1245,
    "views_on": [
     "youtube"
-   ]
+   ],
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/2PCPNhALF6c"
+   }
   },
   {
    "date": "2026-12-30",
@@ -757,7 +800,10 @@
     "tiktok"
    ],
    "title": "Flash to bang",
-   "time": "10:30"
+   "time": "10:30",
+   "links": {
+    "tiktok": "https://www.tiktok.com/@granitestorms/video/7723564481657244935"
+   }
   },
   {
    "date": "2026-12-30",
@@ -770,7 +816,10 @@
    "views": 326,
    "views_on": [
     "youtube"
-   ]
+   ],
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/luZuDm62t7U"
+   }
   },
   {
    "date": "2026-12-31",
@@ -782,6 +831,107 @@
    "time": "01:03",
    "cover": "media/q_gs_w4c_01.jpg",
    "clip_id": "q_gs_w4c_01"
+  },
+  {
+   "date": "2027-01-01",
+   "brand": "gs",
+   "platforms": [
+    "facebook",
+    "instagram",
+    "youtube"
+   ],
+   "title": "This bolt REFUSED to switch off",
+   "links": {
+    "facebook": "https://www.facebook.com/reel/1877736983275948/",
+    "youtube": "https://www.youtube.com/shorts/LulN1Kk0tJk"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "brand": "rr",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube",
+    "facebook"
+   ],
+   "title": "Can you see the sitting dog",
+   "time": "02:59",
+   "links": {
+    "facebook": "https://www.facebook.com/reel/1923646065574202/"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "brand": "rr",
+   "platforms": [
+    "x"
+   ],
+   "title": "Close violet lightning bolt",
+   "time": "03:00"
+  },
+  {
+   "date": "2027-01-01",
+   "brand": "rr",
+   "platforms": [
+    "facebook"
+   ],
+   "title": "Close violet lightning bolt hits behind the trees",
+   "time": "03:20",
+   "links": {
+    "facebook": "https://www.facebook.com/reel/1658980828784717/"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "brand": "rr",
+   "platforms": [
+    "facebook"
+   ],
+   "title": "Flash to bang: count the seconds",
+   "time": "03:24",
+   "links": {
+    "facebook": "https://www.facebook.com/reel/1204825869150673/"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "brand": "rr",
+   "platforms": [
+    "youtube",
+    "x",
+    "facebook",
+    "instagram"
+   ],
+   "title": "This bolt REFUSED to switch off",
+   "time": "17:00",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/OOtQWWKNsD8",
+    "x": "https://x.com/granitethunder/status/2138877884848570490",
+    "facebook": "https://www.facebook.com/reel/2397076997804976/",
+    "instagram": "https://www.instagram.com/granitethundermusic/reel/DhpHCqxhC3J/"
+   },
+   "words_missing": [
+    "facebook",
+    "instagram"
+   ]
+  }
+ ],
+ "making": [
+  {
+   "brand": "rr",
+   "title": "Glass in the Gravel, real sunset",
+   "stage": "Being checked"
+  },
+  {
+   "brand": "rr",
+   "title": "Cold Iron Morning, walking into the storm",
+   "stage": "Being made"
+  },
+  {
+   "brand": "rr",
+   "title": "The Porch Light's Still On, driving home",
+   "stage": "Planned"
   }
  ],
  "ready_not_posted": [
@@ -1397,8 +1547,8 @@
  "tips": [
   {
    "brand": "all",
-   "title": "Data beats guesswork",
-   "text": "Lengths, days, and times follow real competitor numbers (1,719 videos) and your own results — nothing flawed slips past the gate."
+   "title": "Songs set the length",
+   "text": "A clip runs for a whole verse or hook. It is never cut short to hit a time."
   },
   {
    "brand": "rr",
@@ -1407,8 +1557,8 @@
   },
   {
    "brand": "gs",
-   "title": "Close strikes = real thunder only",
-   "text": "Never mix thunder and music on a storm clip, never zoom or add grain, keep IG 9:16, and never post under 6.5 s."
+   "title": "Real storms stay real",
+   "text": "Real camera footage only on Granite Storms. Music is fine when the post says the song is made with AI."
   },
   {
    "brand": "rr",
