@@ -1,6 +1,6 @@
 {
  "schema_version": "1.1.0",
- "updated_at": "2027-01-01T23:04:59+11:00",
+ "updated_at": "2027-01-02T19:45:38+11:00",
  "write_url": "https://social-manager-sync.zeus4127.workers.dev",
  "max_brands": 6,
  "hidden_set_aside_count": 40,
@@ -33,19 +33,7 @@
   }
  ],
  "approve_queue": [],
- "schedule": [
-  {
-   "brand": "gs",
-   "date": "2027-01-06",
-   "time": "11:30",
-   "title": "Gold Cloud Ribbon at Sunset (24 Dec Timelapse)",
-   "platforms": [
-    "facebook"
-   ],
-   "status": "booked",
-   "clip_id": "q_gs_w16_01"
-  }
- ],
+ "schedule": [],
  "plan": [
   {
    "id": "bk-008",
@@ -109,17 +97,6 @@
    "status": "posted",
    "clip_id": "q_gs_w4c_01",
    "sound": "real_sound_only"
-  },
-  {
-   "id": "w16-w16_01-fb-6jan",
-   "brand": "gs",
-   "date": "2027-01-06",
-   "time": "11:30",
-   "platform": "facebook",
-   "title": "Gold Cloud Ribbon at Sunset (24 Dec Timelapse)",
-   "status": "booked",
-   "clip_id": "q_gs_w16_01",
-   "sound": "music_only"
   }
  ],
  "posted": [
@@ -911,6 +888,48 @@
     "facebook": "https://www.facebook.com/reel/2397076997804976/",
     "instagram": "https://www.instagram.com/granitethundermusic/reel/DhpHCqxhC3J/"
    }
+  },
+  {
+   "date": "2027-01-02",
+   "brand": "gs",
+   "platforms": [
+    "facebook",
+    "instagram",
+    "tiktok",
+    "youtube",
+    "x"
+   ],
+   "title": "Not saying it's a UFO... but what is THAT?",
+   "time": "00:05",
+   "views": 32567,
+   "views_on": [
+    "facebook",
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "links": {
+    "facebook": "https://www.facebook.com/reel/1653851633208688/",
+    "instagram": "https://www.instagram.com/reel/Dhp3eYLPdsN/"
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "brand": "gs",
+   "platforms": [
+    "x"
+   ],
+   "title": "Watch the top of this storm",
+   "time": "01:27"
+  },
+  {
+   "date": "2027-01-02",
+   "brand": "gs",
+   "platforms": [
+    "x"
+   ],
+   "title": "Storm clouds boil over the ranges",
+   "time": "01:28"
   }
  ],
  "making": [
