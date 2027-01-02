@@ -919,6 +919,8 @@ function phonePackCard(a){
 }
 
 /* ---------- UNIFIED CLIP REVIEW CARD (ZERO VIDEO OVERLAYS) ---------- */
+/* drawn speaker, same line style as the other icons (was a coloured emoji) */
+function sndIcon(off){return '<svg class="snd-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12 18.5v-13L7.6 9.5z"/>'+(off?'<path d="M16 9.5l5 5M21 9.5l-5 5"/>':'<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a7.8 7.8 0 0 1 0 11"/>')+'</svg>'+(off?'Muted':'Sound')}
 function clipReviewCard(a,opts){
   opts=opts||{};
   var prefix=opts.prefix||'aq',rb=resBadge(a),still=a.kind==='still'||!a.video_url,sl=soundLine(a);
@@ -927,11 +929,8 @@ function clipReviewCard(a,opts){
   var appDisabled=!canApprove(a.id),binDisabled=!canBin(a.id);
   return '<article class="card aq" id="c-'+prefix+'-'+esc(a.id)+'" data-aq-card="'+esc(a.id)+'">'+
     '<div class="media"><div '+vFrameAttrs(a)+'>'+(still?thumb(pic(a),'',a.title,true):'<video id="'+vidId+'" src="'+esc(a.video_url)+'" poster="'+esc(pic(a))+'" playsinline preload="none"></video>')+'</div></div>'+
-    (still?'':'<div class="vprog"><i id="vp-'+prefix+'-'+esc(a.id)+'"></i></div><div class="vbar-row"><button type="button" class="play-btn" data-play-inline="'+vidId+'">▶ Play with sound</button><button type="button" class="snd-btn on" data-mute-inline="'+vidId+'" aria-label="Toggle sound">🔊 Sound</button><button type="button" class="fs-btn" data-play-url="'+esc(a.video_url)+'" data-poster="'+esc(pic(a))+'">⛶ Full Screen</button></div>')+
-    '<div class="body"><div class="pills-row">'+bpill(a.brand)+'<span class="pill pass">✓ Checks passed</span>'+(a.ai?'<span class="pill ai">AI label on</span>':'<span class="pill noai">Real footage</span>')+(rb?'<span class="res">'+rb+'</span>':'')+'<span class="pill dur">'+(still?'Picture':(a.seconds||'')+' s')+'</span>'+newPill(a.id)+'</div>'+
-      '<h2>'+esc(a.title)+'</h2>'+(a.note_from_ryan?'<div class="yousaid">'+esc(clean(a.note_from_ryan))+'</div>':'')+(sl?'<div class="snd">'+esc(sl)+'</div>':'')+
-      '<div class="slot-box'+(sum.allPast?' is-past':'')+'"><div class="sb-top"><span class="sb-lbl">'+(sum.allPast?'⚠ Scheduled time has passed':'Scheduled for')+'</span>'+plats(a.platforms)+'</div><div>'+esc(slotText)+'</div>'+(sum.allPast?'<div class="sb-note">This time has already passed. Refresh with a future time before approving.</div>':'')+(otherBk?'<div class="sb-note">'+esc(otherBk)+'</div>':'')+'</div>'+
-      captionsBlock(a,prefix)+checks(a)+(opts.compact?'':preflightDrawer(a)+phonePackCard(a))+
+    (still?'':'<div class="vprog"><i id="vp-'+prefix+'-'+esc(a.id)+'"></i></div><div class="vbar-row"><button type="button" class="play-btn" data-play-inline="'+vidId+'">▶ Play with sound</button><button type="button" class="snd-btn on" data-mute-inline="'+vidId+'" aria-label="Toggle sound">'+sndIcon(false)+'</button><button type="button" class="fs-btn" data-play-url="'+esc(a.video_url)+'" data-poster="'+esc(pic(a))+'">⛶ Full Screen</button></div>')+
+    '<h2>'+esc(a.title)+'</h2>'+
       '<div class="decide-bar" role="group" aria-label="Decide on '+esc(a.title)+'"><div class="decide-main">'+
         '<button type="button" class="btn okbtn'+(appDisabled?' is-disabled':'')+'" data-ok="'+esc(a.id)+'"'+(appDisabled?' aria-disabled="true" title="Scheduled time has passed"':'')+'>'+(appDisabled?'Time passed':'✓ Approve')+'</button>'+
         '<button type="button" class="btn holdbtn" data-hold="'+esc(a.id)+'">Hold</button></div>'+
@@ -939,6 +938,11 @@ function clipReviewCard(a,opts){
           '<div class="bin-confirm" id="bc-'+prefix+'-'+esc(a.id)+'" hidden><p>'+(binDisabled?'Scheduled time has passed — this clip cannot be binned.':'Bin this clip permanently? It will not be posted.')+'</p>'+
             (binDisabled?'':'<input class="note" id="n-'+prefix+'-'+esc(a.id)+'" placeholder="Reason (3 words recommended)">')+
             '<div class="bin-confirm-acts"><button type="button" class="btn ghost" data-bin-cancel="'+prefix+'-'+esc(a.id)+'">Cancel</button><button type="button" class="btn danger-solid'+(binDisabled?' is-disabled':'')+'" data-bin-confirm="'+esc(a.id)+'" data-bin-key="'+prefix+'-'+esc(a.id)+'"'+(binDisabled?' aria-disabled="true" title="Scheduled time has passed"':'')+'>'+(binDisabled?'Time passed':'Confirm Bin')+'</button></div></div></div></div>'+
+    '<div class="body">'+
+      '<div class="slot-box'+(sum.allPast?' is-past':'')+'"><div class="sb-top"><span class="sb-lbl">'+(sum.allPast?'⚠ Scheduled time has passed':'Scheduled for')+'</span>'+plats(a.platforms)+'</div><div>'+esc(slotText)+'</div>'+(sum.allPast?'<div class="sb-note">This time has already passed. Refresh with a future time before approving.</div>':'')+(otherBk?'<div class="sb-note">'+esc(otherBk)+'</div>':'')+'</div>'+
+      '<div class="pills-row">'+bpill(a.brand)+'<span class="pill pass">✓ Checks passed</span>'+(a.ai?'<span class="pill ai">AI label on</span>':'<span class="pill noai">Real footage</span>')+(rb?'<span class="res">'+rb+'</span>':'')+'<span class="pill dur">'+(still?'Picture':(a.seconds||'')+' s')+'</span>'+newPill(a.id)+'</div>'+
+      (a.note_from_ryan?'<div class="yousaid">'+esc(clean(a.note_from_ryan))+'</div>':'')+(sl?'<div class="snd">'+esc(sl)+'</div>':'')+
+      captionsBlock(a,prefix)+checks(a)+(opts.compact?'':preflightDrawer(a)+phonePackCard(a))+
     '</div></article>';
 }
 
@@ -950,7 +954,7 @@ function wireClipCards(){
       var card=btn.closest('.card.aq'),mb=card?card.querySelector('[data-mute-inline="'+vid.id+'"]'):null;
       if(vid.paused){
         view.querySelectorAll('video').forEach(function(ov){if(ov!==vid)try{ov.pause()}catch(e){}});
-        vid.muted=false;if(mb){mb.textContent='🔊 Sound';mb.classList.add('on')}
+        vid.muted=false;if(mb){mb.innerHTML=sndIcon(false);mb.classList.add('on')}
         var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){toast('Tap again to play video')});
       }else vid.pause();
     };
@@ -963,7 +967,7 @@ function wireClipCards(){
     vid.addEventListener('timeupdate',function(){if(bar&&vid.duration)bar.style.width=(vid.currentTime/vid.duration*100)+'%'});
   });
   view.querySelectorAll('[data-mute-inline]').forEach(function(mb){
-    mb.onclick=function(){var vid=$(mb.getAttribute('data-mute-inline'));if(!vid)return;vid.muted=!vid.muted;mb.textContent=vid.muted?'🔇 Muted':'🔊 Sound';mb.classList.toggle('on',!vid.muted);toast(vid.muted?'Sound muted':'Sound on')};
+    mb.onclick=function(){var vid=$(mb.getAttribute('data-mute-inline'));if(!vid)return;vid.muted=!vid.muted;mb.innerHTML=sndIcon(vid.muted);mb.classList.toggle('on',!vid.muted);toast(vid.muted?'Sound muted':'Sound on')};
   });
   view.querySelectorAll('[data-captab]').forEach(function(tb){
     tb.onclick=function(){
@@ -1120,11 +1124,11 @@ function doors(w){
   var hdN=((D&&D.clips)||[]).filter(function(x){return mine(x)&&isLibraryPlayable(x)}).length,visN=((D&&D.clips)||[]).filter(function(x){return mine(x)&&isLibraryVisible(x)}).length;
   var bp=topViews(),postN=((D&&D.posted)||[]).filter(mine).length,needN=realNeedsCheckQ().filter(mine).length,capN=captionWaitQ().filter(mine).length,chkN=needN+capN;
   var appDesc=w?'Watch full screen, then approve or bin.':(capN&&needN)?(capN+' caption OK · '+needN+' needs a check.'):capN?plural(capN,'clip')+' waiting on caption OK.':needN?plural(needN,'clip')+' needs a check.':'Nothing waiting right now.';
-  function dr(go,top,t,p){return '<button type="button" class="door" data-go="'+go+'"><div class="dtp">'+top+'</div><h3>'+t+'</h3><p>'+p+'</p></button>'}
+  function dr(go,top,t,p){return '<button type="button" class="door" data-go="'+go+'"><div class="dtp">'+top+'</div><h3><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[go]+'</svg>'+t+'</h3><p>'+p+'</p></button>'}
   return '<section class="doors"><h2>Jump to</h2><div class="drs">'+
     dr('approve','<div class="two"><span><b>'+(w||chkN)+'</b>'+(w?'ready to approve':chkN?'waiting before booking':'ready to approve')+'</span></div>','Approve',appDesc)+
     dr('calendar','<div class="bars">'+ct.map(function(c){return '<i style="--h:'+Math.round(c[1]/mx*100)+'%"><b>'+(c[1]||'')+'</b><u></u><s>'+c[0]+'</s></i>'}).join('')+'</div>','Calendar',bk.length+' booked + 30-day plan.')+
-    dr('library',th.length?'<div class="ths">'+th.map(function(x){return '<img src="'+esc(x)+'" alt="" loading="lazy" decoding="async">'}).join('')+'</div>':'<div class="two"><span><b>'+visN+'</b>clips</span></div>','Library',plural(visN,'clip')+(visN>hdN?' ('+hdN+' HD)':'')+(songCount()?' · '+plural(songCount(),'song'):'')+'.')+
+    dr('library',th.length?'<div class="ths">'+th.map(function(x){return '<img src="'+esc(x)+'" alt="">'}).join('')+'</div>':'<div class="two"><span><b>'+visN+'</b>clips</span></div>','Library',plural(visN,'clip')+(visN>hdN?' ('+hdN+' HD)':'')+(songCount()?' · '+plural(songCount(),'song'):'')+'.')+
     dr('stats','<div class="two sand"><span><b>'+(bp?n(bp):postN)+'</b>'+(bp?'views on best post'+(bestHasAds()?', part paid ads':''):'posts logged')+'</span></div>','Growth','What is working &amp; best times.')+
   '</div></section>';
 }
@@ -1137,14 +1141,14 @@ function vToday(){
   var idle=nowTitle.indexOf('All clear')===0;
   var nowAttr=(!wq.length&&tasks.length)?'data-jump="today|Do this now"':'data-go="'+(wq.length||pastW.length||chkW.length?'approve':'calendar')+'"';
 
-  var h=disp.bannerHtml+'<div class="today-grid"><section class="hero">'+
+  var h=disp.bannerHtml+'<div class="today-grid"><section class="hero lift"><div class="hb">'+
     '<div class="dk"><div class="dk-main"><div class="ring" style="--p:'+pct+'" aria-label="'+(tot?doneN+' of '+tot+' done today':'All clear today')+'"><div>'+(tot?'<b>'+doneN+'/'+tot+'</b>':'<b>✓</b>')+'</div></div><div><b class="st">'+(tot?doneN+' of '+tot+' done today':'Today')+'</b><div class="sub">'+esc(dlabel(td,true))+'</div></div></div><div class="syn'+(OFF?' off':fi.kind!=='ok'?' '+fi.kind:'')+'"><i></i>'+(OFF?'Offline · saved copy':esc(fi.pill))+'</div></div>'+
     disp.feedWarnHtml+
     '<h1>'+(wq.length?esc(plural(wq.length,'clip'))+' <em>ready for your OK</em>':tasks.length?esc(plural(tasks.length,'job'))+' <em>to do now</em>':(capW.length&&needW.length)?esc(plural(chkW.length,'clip'))+' <em>waiting before booking</em>':capW.length?'1 clip <em>waits on caption OK</em>':needW.length?(needW.length===1?'1 clip <em>needs a check</em>':needW.length+' clips <em>need a check</em>'):idle?'Nothing waiting <em>for you</em>':'Queue <em>clear</em>')+'</h1>'+
     nclHtml+'<div class="nn-block">'+
       (idle?'':'<button type="button" class="nn-row now" '+nowAttr+'><span class="nn-tag"><i class="nn-dot"></i>NOW</span><span class="nn-text"><strong>'+esc(nowTitle)+'</strong><small>'+esc(nowSub)+'</small></span><span class="nn-arr">→</span></button>')+
       '<button type="button" class="nn-row is-next" data-go="calendar"><span class="nn-tag">NEXT</span><span class="nn-text"><strong>'+esc(b0?b0.title:'Nothing booked ahead')+'</strong><small>'+esc(b0?when(b0)+' · '+platName(b0)+' · '+brand(b0.brand).name:'Open Calendar to check the 30-day plan.')+'</small></span><span class="nn-arr">→</span></button>'+
-    '</div>'+kpi(wq.length)+'</section>';
+    '</div>'+kpi(wq.length)+'</div></section>';
 
   h+='<div class="deckwrap">'+(wq.length?'<div class="sec" style="margin-top:0"><span class="stitle">Ready to decide</span><small>1 of '+wq.length+'</small></div>'+clipReviewCard(wq[0],{prefix:'home',compact:true})+(wq.length>1?'<button type="button" class="more" data-go="approve">See all '+wq.length+' clips in Approve →</button>':''):stageBigClean())+'</div></div>';
   h+=justPosted()+beingMade()+doors(wq.length)+weekBand();
@@ -1199,8 +1203,8 @@ function vApprove(){
   var aiN=rn.filter(function(a){return a.ai}).length,fi=feedInfo(),hiddenSa=+(D&&D.hidden_set_aside_count)||0;
   var hTitle=rn.length?esc(plural(rn.length,'clip'))+' <em>ready for your OK</em>':(capW.length&&needW.length)?esc(plural(chk.length,'clip'))+' <em>waiting before booking</em>':capW.length?(capW.length===1?'1 clip <em>waits on caption OK</em>':capW.length+' clips <em>wait on caption OK</em>'):needW.length?(needW.length===1?'1 clip <em>needs a check</em>':needW.length+' clips <em>need a check</em>'):w.length?'Time <em>passed</em>':'Queue <em>clear</em>';
   var thirdTile=capW.length?'<div class="amber"><b>'+capW.length+'</b><span>caption word OK</span></div>':'<div><b>'+aiN+' of '+rn.length+'</b><span>AI label on</span></div>';
-  var h=disp.bannerHtml+'<section class="hero slim"><div class="dk"><div><div class="eye">Approve queue</div><h1>'+hTitle+'</h1></div><div class="syn'+(OFF?' off':fi.kind!=='ok'?' '+fi.kind:'')+'"><i></i>'+(OFF?'Offline':esc(fi.pill))+'</div></div>'+
-    '<div class="mini"><div><b>'+rn.length+'</b><span>ready now</span></div><div class="'+(needW.length?'amber':'')+'"><b>'+needW.length+'</b><span>needs a check</span></div>'+thirdTile+'</div>'+
+  var h=disp.bannerHtml+'<section class="hero slim lift"><div class="hb"><div class="dk"><div><div class="eye">Approve queue</div><h1>'+hTitle+'</h1></div><div class="syn'+(OFF?' off':fi.kind!=='ok'?' '+fi.kind:'')+'"><i></i>'+(OFF?'Offline':esc(fi.pill))+'</div></div>'+
+    '<div class="mini"><div><b>'+rn.length+'</b><span>ready now</span></div><div class="'+(needW.length?'amber':'')+'"><b>'+needW.length+'</b><span>needs a check</span></div>'+thirdTile+'</div></div>'+
     '</section>'+disp.receiptHtml;
 
   if(w.length){
@@ -1332,8 +1336,8 @@ function songsHtml(){
     }).join('')+(r.length>5?'<button type="button" class="btn ghost full" style="margin-top:8px" data-songall="'+i+'">'+(songAll[nm]?'Show fewer':'Show all '+r.length)+'</button>':'')+'</div>':'');
   }).join('')+'</div></div>';
 }
-function vTile(c,sub){var at=' data-play-url="'+esc(c.video_url)+'" data-poster="'+esc(pic(c))+'"',im=pic(c)?thumb(pic(c),'',c.title):noPic('','No cover image');return '<div class="vtile"><button type="button" class="vthumb"'+at+' aria-label="Watch '+esc(c.title)+' full screen">'+im+'</button><div class="vinfo"><b>'+esc(clean(c.title))+'</b><i>'+esc(sub)+'</i><button type="button" class="fs-mini"'+at+'>⛶ Watch Clip</button></div></div>'}
-function vTileSmall(c,sub){var im=pic(c)?thumb(pic(c),'',c.title):noPic('','No cover image'),note=c.preview_note||'Small preview (540×960) — cover shown until HD remake';return '<div class="vtile"><div class="vthumb is-cover">'+im+'</div><div class="vinfo"><b>'+esc(clean(c.title))+'</b><i>'+esc(sub)+'</i><span class="small-prev-note">'+esc(note)+'</span></div></div>'}
+function vTile(c,sub){var at=' data-play-url="'+esc(c.video_url)+'" data-poster="'+esc(pic(c))+'"',im=pic(c)?thumb(pic(c),'',c.title):noPic('','No cover image');return '<div class="vtile'+(mediaDims(c).land?' is-land':'')+'"><button type="button" class="vthumb"'+at+' aria-label="Watch '+esc(c.title)+' full screen">'+im+'</button><div class="vinfo"><b>'+esc(clean(c.title))+'</b><i>'+esc(sub)+'</i><button type="button" class="fs-mini"'+at+'>⛶ Watch Clip</button></div></div>'}
+function vTileSmall(c,sub){var im=pic(c)?thumb(pic(c),'',c.title):noPic('','No cover image'),note=c.preview_note||'Small preview (540×960) — cover shown until HD remake';return '<div class="vtile'+(mediaDims(c).land?' is-land':'')+'"><div class="vthumb is-cover">'+im+'</div><div class="vinfo"><b>'+esc(clean(c.title))+'</b><i>'+esc(sub)+'</i><span class="small-prev-note">'+esc(note)+'</span></div></div>'}
 function vLib(){
   var disp=decideDisplay(),m=D.music||{},av=D.ai_videos||[],nsongs=songCount(),nal=albumCount();
   var playable=(D.clips||[]).filter(function(x){return mine(x)&&isLibraryPlayable(x)});
@@ -1342,7 +1346,7 @@ function vLib(){
   var lh=D.library_hidden,hidTot=lh&&+lh.total?+lh.total:0,hidSa=lh&&+lh.held_off?+lh.held_off:0,hidChk=lh&&+lh.checking?+lh.checking:0;
   var names=songList().map(function(s){return s.album}).filter(function(x,i,a){return a.indexOf(x)===i}).sort(function(a,b){return (/^Parked/.test(a)?1:0)-(/^Parked/.test(b)?1:0)});
   var clipSub=smallPrevs.length?(playable.length+' HD · '+smallPrevs.length+' small preview'):plural(playable.length,'clip');
-  var h=disp.bannerHtml+'<section class="hero slim"><div class="eye">Library</div><h1>Videos made, <em>music ready</em></h1><div class="mini"><div><b>'+allClips.length+'</b><span>'+(smallPrevs.length?esc(clipSub):'playable clips')+'</span></div><div><b>'+(nal?nal:'–')+'</b><span>albums</span></div><div><b>'+(nsongs?nsongs:'–')+'</b><span>songs</span></div></div></section>';
+  var h=disp.bannerHtml+'<section class="hero slim lift"><div class="hb"><div class="eye">Library</div><h1>Videos made, <em>music ready</em></h1><div class="mini"><div><b>'+allClips.length+'</b><span>'+(smallPrevs.length?esc(clipSub):'playable clips')+'</span></div><div><b>'+(nal?nal:'–')+'</b><span>albums</span></div><div><b>'+(nsongs?nsongs:'–')+'</b><span>songs</span></div></div></div></section>';
   h+=allClips.length?'<div class="sec"><span class="stitle">Library clips</span><small>'+esc(clipSub)+'</small></div><div class="gal-grid">'+allClips.map(function(c){var stLbl=c.library_status==='booked'?'Booked':c.library_status==='posted'?'Posted':'Passed checks',sub=brand(c.brand).name+(c.seconds?' · '+c.seconds+' s':'')+(c.ai?' · AI':'')+' · '+stLbl;return isSmallPreview(c)?vTileSmall(c,sub):vTile(c,sub)}).join('')+'</div>':'<div class="card"><div class="empty">No clips in this filter right now.</div></div>';
   if(hidTot>0){
     var whyParts=[];if(hidSa>0)whyParts.push(hidSa+' set aside or do-not-post');if(hidChk>0)whyParts.push(hidChk+' waiting on checks or caption OK');
@@ -1419,7 +1423,7 @@ function buildHeatmapHtml(){
     :hasHourly
       ?'<div class="hm-banner"><b>Target Sydney windows</b> + '+placed+' logged posts with timestamps and views. No made-up numbers.</div>'
       :'<div class="hm-banner"><b>Target Sydney windows</b> — hourly view breakdown is not available here yet (showing locked 11 pm–1 am / 10:30 am–1 pm peak &amp; 6–9 pm avoid windows only).</div>';
-  var base=((THEMES[S('theme','steel')]||THEMES.steel).v.deep.match(/[0-9a-f]{2}/gi)||[]).map(function(h){return parseInt(h,16)});
+  var base=((THEMES[S('theme','hull')]||THEMES.hull).v.deep.match(/[0-9a-f]{2}/gi)||[]).map(function(h){return parseInt(h,16)});
   var tbl='<div class="hm-scroll"><table class="hm-table" aria-label="Best-time Sydney heatmap"><thead><tr><th class="hm-row-lbl">SYD Window</th>'+DAYS.map(function(d){return '<th scope="col">'+d+'</th>'}).join('')+'</tr></thead><tbody>'+
     WINDOWS.map(function(w,wi){
       return '<tr><th scope="row" class="hm-row-lbl">'+esc(w.lbl)+'<small>'+esc(w.sub)+'</small></th>'+DAYS.map(function(d,di){
@@ -1558,6 +1562,7 @@ function wireCommonButtons(){
 
 /* ---------- DESIGN OPTIONS & ACCOUNTS SHEETS ---------- */
 var THEMES={
+  hull:{n:'Hull Teal + Gold',v:{bg:'#0c5770',deep:'#093647',panel:'#0e4a60',panel2:'#135c76',acc:'#f2c230',acc2:'#bfe0f2',grad:'linear-gradient(180deg,#f5cb45,#ecb92a)'}},
   steel:{n:'Slate + Copper',v:{bg:'#2c343c',deep:'#232a31',panel:'#36404a',panel2:'#43505c',acc:'#edb673',acc2:'#a9c6d8',grad:'linear-gradient(180deg,#edb673,#dd9f57)'}},
   carbon:{n:'Carbon + Lime',v:{bg:'#11161a',deep:'#0b0f12',panel:'#182026',panel2:'#212c34',acc:'#e2f25c',acc2:'#7df0d2'}},
   lagoon:{n:'Lagoon + Lime',v:{bg:'#0f5260',deep:'#062a32',panel:'#115763',panel2:'#15616f',acc:'#e2f25c',acc2:'#7df0d2'}},
@@ -1565,24 +1570,24 @@ var THEMES={
   graphite:{n:'Graphite + Sky',v:{bg:'#1d2228',deep:'#13171b',panel:'#262d35',panel2:'#303943',acc:'#6ab8ff',acc2:'#7df0d2'}}
 };
 function applyTheme(k){
-  var t=THEMES[k]||THEMES.steel,r=document.documentElement.style;
+  var t=THEMES[k]||THEMES.hull,r=document.documentElement.style;
   r.removeProperty('--grad');
   Object.keys(t.v).forEach(function(x){r.setProperty('--'+x,t.v[x])});
   r.setProperty('--fs',S('textsize','normal')==='large'?'18px':'16px');
   r.setProperty('--r',S('radius','round')==='soft'?'12px':'18px');
   var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.v.bg;
 }
-applyTheme(S('theme','steel'));
+applyTheme(S('theme','hull'));
 function designSheet(){
-  var c=S('theme','steel'),sz=S('textsize','normal'),rad=S('radius','round');
+  var c=S('theme','hull'),sz=S('textsize','normal'),rad=S('radius','round');
   var h='<div class="grab"></div><h2>Design options</h2><div class="muted small" style="margin:4px 0 12px">Saved on this device.</div><div class="small" style="font-weight:700;color:var(--acc);margin-bottom:6px">COLOUR THEME</div><div class="themes">'+
     Object.keys(THEMES).map(function(k){var v=THEMES[k].v;return '<button type="button" class="'+(k===c?'on':'')+'" data-theme="'+k+'"><i><b style="background:'+v.bg+'"></b><b style="background:'+v.panel2+'"></b><b style="background:'+v.acc+'"></b><b style="background:'+v.acc2+'"></b></i>'+THEMES[k].n+'</button>'}).join('')+'</div>'+
     '<div class="small" style="font-weight:700;color:var(--acc);margin:10px 0 6px">TEXT SIZE</div><div class="themes"><button type="button" class="'+(sz==='normal'?'on':'')+'" data-sz="normal">Normal (16px)</button><button type="button" class="'+(sz==='large'?'on':'')+'" data-sz="large">Large (18px)</button></div>'+
     '<div class="small" style="font-weight:700;color:var(--acc);margin:10px 0 6px">CARD CORNERS</div><div class="themes"><button type="button" class="'+(rad==='round'?'on':'')+'" data-rad="round">Round (18px)</button><button type="button" class="'+(rad==='soft'?'on':'')+'" data-rad="soft">Soft (12px)</button></div><button type="button" class="btn full" id="closeD" style="margin-top:8px">Done</button>';
   $('sheet').innerHTML=h;$('ovl').hidden=false;$('closeD').onclick=function(){$('ovl').hidden=true};
   $('sheet').querySelectorAll('[data-theme]').forEach(function(b){b.onclick=function(){W('theme',b.getAttribute('data-theme'));applyTheme(b.getAttribute('data-theme'));designSheet()}});
-  $('sheet').querySelectorAll('[data-sz]').forEach(function(b){b.onclick=function(){W('textsize',b.getAttribute('data-sz'));applyTheme(S('theme','steel'));designSheet()}});
-  $('sheet').querySelectorAll('[data-rad]').forEach(function(b){b.onclick=function(){W('radius',b.getAttribute('data-rad'));applyTheme(S('theme','steel'));designSheet()}});
+  $('sheet').querySelectorAll('[data-sz]').forEach(function(b){b.onclick=function(){W('textsize',b.getAttribute('data-sz'));applyTheme(S('theme','hull'));designSheet()}});
+  $('sheet').querySelectorAll('[data-rad]').forEach(function(b){b.onclick=function(){W('radius',b.getAttribute('data-rad'));applyTheme(S('theme','hull'));designSheet()}});
 }
 function accounts(){
   var b=(D&&D.brands)||[],max=D&&D.max_brands,h='<div class="grab"></div><h2>Your accounts</h2><div class="muted small" style="margin:4px 0 12px">'+(max?(b.length+' of '+max+' brands set up.'):(plural(b.length,'brand')+' shown.'))+'</div>'+
@@ -1660,13 +1665,44 @@ function render(){
   $('tabbar').querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){location.hash=b.getAttribute('data-t')}});
   $('seg').innerHTML=[['all','All']].concat((D.brands||[]).map(function(b){return [b.id,b.name]})).map(function(x){return '<button type="button" role="tab" aria-selected="'+(x[0]===filt?'true':'false')+'" class="'+(x[0]===filt?'on':'')+'" data-b="'+x[0]+'">'+esc(x[1])+'</button>'}).join('');
   $('seg').querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){filt=b.getAttribute('data-b');W('brand',filt);render()}});
-  TABS.filter(function(t){return t[0]===c})[0][2]();
+  TABS.filter(function(t){return t[0]===c})[0][2]();fitClips();
   if(render.last!==c){view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter');render.last=c}
+}
+/* Size each waiting clip so its buttons end just above the bottom bar (or the bottom of a computer window).
+   The clip is only ever made smaller or larger as a whole: never cropped, never covered. */
+function pageY(e){var y=0;while(e){y+=e.offsetTop;e=e.offsetParent}return y}
+function fitClips(){
+  var cards=view.querySelectorAll('.card.aq:not(.needs-check)'),phone=window.innerWidth<700,home=cur()==='today';
+  var barY=document.documentElement.clientHeight-$('tabbar').offsetHeight;
+  cards.forEach(function(card){card.style.removeProperty('--fit')});
+  if(!phone){
+    var all=999;cards.forEach(function(card,n){var fr=card.querySelector('.vframe:not(.is-land)'),b=card.querySelector('.bin-trigger');if(fr&&b&&(!n||pageY(card)===pageY(cards[0])))all=Math.min(all,fr.offsetHeight+barY-pageY(b)-b.offsetHeight-13)});
+    if(all>=200&&all<270)cards.forEach(function(card){card.style.setProperty('--fit',Math.round(all)+'px')});
+    return;
+  }
+  cards.forEach(function(card,n){
+    var fr=card.querySelector('.vframe');if(!fr)return;
+    var land=fr.classList.contains('is-land'),top=pageY(card),room=barY-(n?110:top),now=fr.offsetHeight;
+    var wide=card.clientWidth-24,max=land?wide*fr.offsetHeight/fr.offsetWidth:(wide-163)*16/9,low=land?110:150,good=land?130:232;
+    function end(q){var e=card.querySelector(q);return e?pageY(e)+e.offsetHeight-top:null}
+    function set(h){card.style.setProperty('--fit',Math.round(h)+'px')}
+    var pick=null;
+    (home?['.vbar-row','.decide-main','.bin-trigger','.slot-box']:['.decide-main','.bin-trigger','.slot-box','.pills-row','.snd','.cap-box']).forEach(function(q,i){
+      var e=end(q);if(e==null)return;var h=now+room-e-13;if(h>=(i>(home?0:1)?good:low))pick=Math.min(h,max);
+    });
+    if(pick!=null)set(pick);
+    /* a button still cut by the bar (bigger phone text): move the fold to the gap above it */
+    if(!n)card.querySelectorAll('.vbar-row button,.decide-main .btn,.bin-trigger').forEach(function(b){
+      var y=pageY(b)-top;if(y<room&&y+b.offsetHeight>room){var h=fr.offsetHeight+room-y+5;if(h<=max)set(h)}
+    });
+  });
 }
 /* keep page content clear of the bottom dock when large text makes it taller */
 function fitDock(){var h=$('tabbar').offsetHeight,r=document.documentElement.style;if(h)r.setProperty('--dock',h+'px');else r.removeProperty('--dock')}
 if(window.ResizeObserver)new ResizeObserver(fitDock).observe($('tabbar'));
 window.addEventListener('resize',fitDock);
+var fitW=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==fitW||scrollY<5){fitW=window.innerWidth;fitClips()}});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(D)fitClips()});
 window.addEventListener('hashchange',function(){SUB='';$('ovl').hidden=true;commitSeen();render();scrollTo(0,0);readServer()});
 if(window.matchMedia){var mqMob=window.matchMedia('(max-width:699px)');if(mqMob.addEventListener)mqMob.addEventListener('change',function(e){if(!e.matches)document.querySelectorAll('[data-mob-drawer]').forEach(function(d){d.open=true})})}
 

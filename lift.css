@@ -1,0 +1,380 @@
+/* Social Manager lift, round 2, 2 Jan 2027. A new coat on the same app: app.css and every hook stay as they were.
+   One clear idea from each of Ryan's own apps:
+   Studio Hull      teal ground, gold tile, white pill filters
+   Travel Hull      solid cream bottom bar with the sand tile; cream paper with ruled lines and serif words
+   Hill View        one cream card split by thin upright lines (Arrive | Nights | Guests), used for the three numbers
+   Granite Belt 3D  wide bold two-colour headline, coloured rule under the header, filled + outlined button pair */
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-weight:100 900;font-display:swap;src:url(fonts/fraunces.woff2) format("woff2")}
+
+:root{
+  --disp:Fraunces,Georgia,serif;--track:-.012em;
+  --bg:#0c5770;--deep:#093647;--panel:#0e4a60;--panel2:#135c76;--acc:#f2c230;--acc2:#bfe0f2;--accink:#14272f;
+  --ink2:#d5e4ea;
+  --card:#fcf9f2;--card2:#f1ead9;--cink:#14332a;--cmut:#4a5c53;--crule:#d6cbb1;--edge:#1f5c8c;
+  --brandink:color-mix(in srgb,var(--bg) 82%,#000);
+  --wide:Archivo,Inter,system-ui,sans-serif;
+}
+body{background:none}
+h1,h2,h3,.sec,.brand,.doors>h2{font-weight:600}
+
+/* ===== Header (Studio Hull) ===== */
+.hd{background:var(--deep);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:3px solid var(--acc)}
+.hd-in{padding:8px 14px 6px;padding-top:calc(8px + env(safe-area-inset-top));gap:2px}
+.logo{width:44px;height:44px;border-radius:12px;box-shadow:none;margin-right:10px}
+.logo svg{width:24px;height:24px}
+.brand{font:700 18px/1.1 var(--wide);font-stretch:118%;letter-spacing:-.01em}
+.rb{border:0;background:none;width:44px;height:44px}
+.rb svg{width:23px;height:23px}
+.rb:hover{background:var(--panel)}
+.segwrap{padding:0 14px 9px}
+.seg{background:none;border:0;padding:0;gap:8px;border-radius:0;grid-template-columns:auto 1fr 1fr}
+.seg button{border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);color:var(--ink);padding:4px 12px;min-width:56px;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--brandink);border-color:var(--card)}
+
+/* ===== Top of page: one status row, one headline (Granite Belt 3D), then the day card ===== */
+.hero.lift{background:none;border:0;box-shadow:none;border-radius:0;padding:0;margin:0 0 12px}
+.lift .dk{margin:0 0 8px;flex-wrap:nowrap;align-items:center}
+.lift .dk-main{flex:1 1 auto}
+.lift .ring{width:36px;height:36px;background:conic-gradient(var(--acc) calc(var(--p)*1%),color-mix(in srgb,var(--ink) 22%,transparent) 0)}
+.lift .ring>div{width:29px;height:29px}
+.lift .ring b{font:700 12.5px/1 var(--body);color:var(--acc)}
+.lift .dk .st{font:600 15px/1.2 var(--body);white-space:nowrap}
+.lift .dk .sub{font-size:13.5px;margin:1px 0 0;white-space:nowrap}
+.syn{font:600 12.5px var(--body);background:none;border-color:color-mix(in srgb,var(--ink) 30%,transparent);color:var(--ink);padding:6px 10px;gap:6px}
+.syn i{box-shadow:none}
+.eye{font:600 13px/1.2 var(--body);letter-spacing:.1em;color:var(--acc2);margin:0 0 5px}
+.hero.lift h1{font:750 clamp(20px,6.3vw,27px)/1.12 var(--wide);font-stretch:116%;letter-spacing:-.02em;margin:0 0 10px}
+.hero.lift h1 em{background:none;color:var(--acc);-webkit-text-fill-color:currentColor}
+.slim.lift .dk{position:relative;display:block;margin:0}
+.slim.lift .dk .eye{padding-right:170px;min-height:22px}
+.slim.lift .dk .syn{position:absolute;top:-3px;right:0;margin:0}
+
+/* Three numbers in one cream card, split by thin upright lines (Hill View booking card) */
+.lift .mini{gap:0;margin:0;background:var(--card);border-radius:var(--r);padding:10px 0;box-shadow:0 14px 30px -18px rgba(0,18,26,.75);grid-template-columns:repeat(3,auto)}
+.lift .mini>div{background:none;border:0;border-radius:0;padding:0 8px 0 13px;border-left:1px solid var(--crule)}
+.lift .mini>div:first-child{border-left:0}
+.lift .mini b{font:600 22px/1.05 var(--disp);letter-spacing:-.01em;white-space:nowrap;color:var(--cink)}
+.lift .mini .amber b{color:#8a5a00}
+.lift .mini span{font:500 13px/1.25 var(--body);margin-top:3px;color:var(--cmut)}
+
+/* ===== Cream paper cards (Travel Hull). Only Today, Approve and Library. ===== */
+#view:is([data-tab=today],[data-tab=approve],[data-tab=library]) :is(.card,.nn-row,.nextup-clean,.vtile,.door,.mob-drawer,.hidden-note,.ncl-box,.wkb,.pil button,.empty){
+  --ink:var(--cink);--ink2:var(--cmut);--panel:var(--card);--panel2:var(--card);--deep:var(--card2);
+  --line:var(--crule);--line2:#bfb294;--acc:var(--brandink);--acc2:var(--edge);
+  --ok:#1c6b41;--okbg:#e2f0e3;--mid:#7a5200;--midbg:#fbeec8;--bad:#a5301c;--badbg:#fbe5de;
+  color:var(--ink);
+}
+#view:is([data-tab=today],[data-tab=approve],[data-tab=library]) :is(.card,.nextup-clean,.vtile,.door,.mob-drawer,.wkb,.hidden-note){
+  background:var(--card);border:0;border-radius:var(--r);box-shadow:0 14px 30px -18px rgba(0,18,26,.75);
+}
+#view .mob-body .card,#view .mob-body .pil button{box-shadow:none;border:1px solid var(--line)}
+#view .card .card{box-shadow:none}
+
+/* NOW, NEXT and the three numbers: one day card with ruled lines (Travel Hull trip card) */
+.lift .nn-block{margin:0;gap:0;background:var(--card);border-radius:var(--r) var(--r) 0 0;overflow:hidden}
+.lift .nn-block+.mini{border-radius:0 0 var(--r) var(--r);border-top:1px solid var(--crule)}
+#view .lift .nn-row{
+  grid-template-columns:44px minmax(0,1fr) 34px;gap:0 10px;align-items:center;
+  background:var(--card);border:0;border-radius:0;padding:11px 12px 11px 13px;box-shadow:none;
+}
+#view .lift .nn-row+.nn-row{border-top:1px solid var(--crule)}
+.lift .nn-tag{font:700 12.5px/1.2 var(--body);letter-spacing:.07em;min-width:0;flex-direction:column;align-items:flex-start;gap:6px}
+#view .lift .nn-row .nn-tag{color:var(--cmut)}
+#view .lift .nn-row.now .nn-tag{color:#1c6b41}
+.lift .nn-text strong{font:600 17px/1.2 var(--disp);letter-spacing:-.005em}
+.lift .nn-text small{font:500 13.5px/1.35 var(--body);margin-top:3px;text-wrap:balance}
+.lift .nn-dot{margin-left:3px}
+.lift .nn-arr{width:34px;height:34px;border-radius:50%;background:var(--brandink);color:#fff;display:grid;place-items:center;font-size:16px}
+
+/* Section headings on the teal */
+.sec{font:600 24px/1.15 var(--disp);letter-spacing:-.015em;margin:28px 4px 12px;align-items:baseline}
+.sec:before{display:none}
+.sec small{font:600 13px/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--acc2)}
+.mob-body .sec{font-size:19px;margin:16px 2px 9px}
+.linkbtn{color:var(--acc);font-size:15px}
+h2{font:600 21px/1.2 var(--disp);letter-spacing:-.01em}
+.card .body{padding:16px}
+#view h3{font:600 16px/1.3 var(--body);letter-spacing:0}
+
+/* Clip card: whole clip on the left, words and buttons on the right. Nothing ever sits on the clip. */
+#view .vframe{border-radius:10px;border:0;background:#07222d;box-shadow:none}
+#view .vframe video,#view .vframe img{background:#07222d}
+.play-btn{border-radius:999px;min-height:46px;font-size:15px}
+#view .vbar-row .fs-btn,#view .vbar-row .snd-btn{background:none;color:var(--brandink);border:1.5px solid color-mix(in srgb,var(--brandink) 60%,transparent);border-radius:999px;min-height:46px}
+#view :is(.vstage,.aq .media){background:none;border:0}
+#view .vbar-row{background:none;border:0}
+#view .vprog{background:var(--crule)}
+#view .vprog i{background:#c8920a}
+.nextup-clean .nt{font:700 12px/1.2 var(--body);letter-spacing:.03em;color:var(--cmut);border:0;background:none}
+.nextup-clean .nt i{letter-spacing:0;text-transform:none;font-size:13px;background:var(--brandink);color:#fff;padding:4px 10px}
+.nextup-clean .ncap strong{font:600 20px/1.2 var(--disp)}
+.nextup-clean .ncap b{font:600 15px/1.3 var(--body);margin-top:3px}
+.nextup-clean .ncap .subline{font-size:13.5px;margin-top:3px}
+@media(max-width:699px){
+  /* the clip grows with the phone, so the card ends just above the bottom bar */
+  #view{--clip:clamp(214px,calc(100svh - 486px),88vw)}
+  #view .vframe:not(.is-land){height:var(--clip);max-height:none}
+  #view .nextup-clean:not(:has(.is-land)){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"v n" "v c" "v b";column-gap:13px;padding:10px 12px 10px 10px}
+  #view .nextup-clean:not(:has(.is-land)) :is(.nt,.ncap,.vstage,.vbar-row){padding:0}
+  .nextup-clean .nt{grid-area:n;padding-bottom:5px;flex-wrap:wrap;gap:4px 8px}
+  .nextup-clean .ncap{grid-area:c}
+  .nextup-clean .vstage{grid-area:v;width:auto;align-self:center}
+  .nextup-clean .vbar-row{grid-area:b;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:7px;padding-top:8px}
+  #view .vbar-row :is(.play-btn,.fs-btn,.snd-btn){flex:none;min-height:44px;padding:0 8px;white-space:nowrap;font-size:14px}
+  #view .nextup-clean .play-btn{margin-top:8px}
+  .today-grid{gap:12px}
+  .today-grid:has(.nextup-clean){min-height:min(calc(100svh - 202px),720px);align-content:start}
+
+  /* clip waiting for an OK: clip left; its name and the play buttons right; the rest full width below */
+  #view .aq:has(.vbar-row):not(:has(.vframe.is-land)){display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:13px;padding:12px}
+  #view .aq:has(.vbar-row):not(:has(.vframe.is-land))>.body{display:contents}
+  #view .aq:has(.vbar-row):not(:has(.vframe.is-land))>.body>*{grid-column:1/-1}
+  #view .aq:has(.vbar-row):not(:has(.vframe.is-land))>h2{grid-area:1/2/2/3;font-size:18px;line-height:1.2;margin:2px 0 0;padding:0}
+  #view .aq:has(.vbar-row):not(:has(.vframe.is-land))>.decide-bar{grid-column:1/-1;padding:0}
+  #view .aq:has(.vbar-row):not(:has(.vframe.is-land))>.media{grid-area:1/1/4/2;padding:0;width:auto}
+  #view .aq:has(.vbar-row):not(:has(.vframe.is-land))>.vbar-row{grid-area:3/2/4/3;align-self:end;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:7px;padding:8px 0 0}
+  #view .aq:has(.vbar-row):not(:has(.vframe.is-land))>.vprog{grid-column:1/-1;margin:8px 0 10px;border-radius:4px}
+  #view .aq .vframe:not(.is-land){height:var(--fit,clamp(225px,calc(100svh - 475px),80vw))}
+  #view .aq .vframe.is-land{height:var(--fit,auto);width:auto;max-width:100%;max-height:none}
+
+  /* Library: same pattern, two whole clips with names and Watch Clip on the first screen */
+  #view .gal-grid{grid-template-columns:minmax(0,1fr);gap:12px;--th:clamp(160px,calc(50svh - 187px),66vw)}
+  #view .gal-grid>.vtile:not(.is-land){display:grid;grid-template-columns:auto minmax(0,1fr);height:auto;min-height:var(--th)}
+  #view .gal-grid>.vtile:not(.is-land) .vthumb{height:var(--th);width:auto;aspect-ratio:9/16}
+  #view .gal-grid>.vtile:not(.is-land) .vinfo{justify-content:center;padding:10px 13px}
+  #view[data-tab=library] .sec{margin:12px 2px 8px}
+}
+
+/* Jump tiles (Studio Hull white tiles) */
+.doors{margin:28px 0 4px}
+.doors>h2{font:600 24px/1.15 var(--disp);margin:0 4px 12px}
+.drs{gap:12px}
+#view .door{justify-content:flex-start}
+#view .door .dtp{height:72px;background:none;border:0;padding:12px 12px 0;overflow:visible}
+#view .door h3{display:flex;align-items:center;gap:9px;font:600 18px/1.15 var(--disp);margin:12px 12px 0}
+.door h3 svg{width:32px;height:32px;padding:6px;border-radius:9px;background:var(--brandink);color:#fff;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.door p{margin:7px 12px 14px;font-size:14px}
+#view .door .two{padding:0;background:none}
+.door .two span{display:flex;align-items:center;gap:9px;font:500 13.5px/1.25 var(--body)}
+.door .two b{font:600 40px/1 var(--disp);letter-spacing:-.02em;color:var(--brandink)}
+.door .bars{padding:0;gap:4px}
+.door .bars u{background:var(--edge)}
+.door .bars i:last-child u{margin:0}
+.door .bars b,.door .bars s{font:600 11.5px/1.2 var(--body)}
+.door .ths{gap:4px;height:60px}
+.door .ths img{object-fit:contain;border-radius:5px;background:#07222d}
+
+/* Library: whole covers, nothing cut off */
+.gal-grid{gap:12px}
+#view .vtile .vthumb{aspect-ratio:9/16;background:#07222d}
+#view .vtile .vthumb img{object-fit:contain}
+#view .vtile.is-land{grid-column:1/-1}
+#view .vtile.is-land .vthumb{aspect-ratio:16/9}
+.vtile .vinfo{padding:12px 12px 13px;gap:7px}
+.vtile .vinfo b{font:600 17px/1.22 var(--disp);letter-spacing:-.005em}
+.vtile .vinfo i{font-size:14px}
+.vtile .fs-mini{min-height:48px;border-radius:999px;border:0;background:var(--brandink);color:#fff;font-size:14.5px}
+.vtile .fs-mini:hover{background:var(--brandink);color:#fff;filter:brightness(1.15)}
+
+/* Lists, drawers, notes */
+.li{padding:14px 0}
+#view .li .th{background:#07222d;object-fit:contain}
+.li .big{font-weight:600}
+.pill{font:600 12.5px/1 var(--body);letter-spacing:0;text-transform:none;padding:6px 10px}
+.newp,.res,.stt,.hp,.pf-badge{font-family:var(--body);letter-spacing:0;text-transform:none}
+.mob-sum{padding:13px 15px;min-height:60px}
+.ms-main b{font:600 18px/1.2 var(--disp)}
+.ms-main small{font-size:14px}
+#view .ms-badge{font:600 13px/1 var(--body);letter-spacing:0;background:var(--card2);border:0;color:var(--cink);padding:7px 11px}
+.pchip{font-family:var(--body)}
+#view .hidden-note{padding:13px 15px;margin:12px 0}
+#view[data-tab=approve]>.card{margin:0 0 12px}
+#view .empty{padding:20px 16px;font-size:16px}
+#view[data-tab=approve]>.card:not(.aq)>.empty:only-child{
+  text-align:left;padding:14px 14px 14px 64px;position:relative;min-height:66px;display:flex;align-items:center;
+  font:600 17px/1.25 var(--disp);text-wrap:balance;color:var(--cink);border:0;border-radius:var(--r);
+}
+#view[data-tab=approve]>.card:not(.aq)>.empty:only-child:before{
+  content:"";position:absolute;left:14px;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:50%;
+  background:var(--brandink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2c230' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.7 3.7 7.3-8'/%3E%3C/svg%3E") center/26px no-repeat;
+}
+.wkb{padding:16px;margin:14px 0}
+.wkb>h2{font:600 20px/1.2 var(--disp)}
+#view .dc{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0 2px}
+.dh{font:600 13px var(--body);letter-spacing:.06em;border:0}
+.dr b{font-family:var(--body);font-size:13.5px}
+.dr em{font-size:15.5px}
+#view .dr img{width:45px;height:80px;object-fit:contain;background:#07222d}
+
+/* Buttons */
+.btn,.more,.bin-trigger{border-radius:999px}
+.onward{justify-content:flex-end;gap:14px;padding:14px 2px 6px}
+.play2{min-height:50px;padding:0 22px;font-size:16px}
+#view .btn.okbtn:not(.is-disabled):not(:disabled){background:#1f7a4b;color:#fff}
+#view .lkb,#view .plk{color:var(--acc)}
+.slot-box .sb-lbl,.cap-head b{font:600 13px var(--body);letter-spacing:.04em}
+.decide-main .btn{min-height:56px;font-size:17px}
+#view .card .oldn b,#view .ncl-box .oldn b,#view .bin-confirm p,#view .stamp.unsent{color:var(--ink)}
+#view .btn.danger-solid{background:#b0351f;border-color:#b0351f;color:#fff}
+#view .cap-tab.on{background:var(--brandink);color:#fff}
+
+
+/* ===== Solid bottom bar, edge to edge, so nothing shows under it (Travel Hull) ===== */
+.tabbar{left:0;right:0;bottom:0;transform:none;width:100%;max-width:none;background:var(--card);border:0;border-top:1px solid var(--crule);border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 -10px 24px -14px rgba(0,18,26,.6);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+.tabbar button{color:#46584f;font:600 12.5px var(--body);min-height:54px;border-radius:10px;padding:5px 2px}
+.tabbar button.on{background:#ebe2cb;color:var(--brandink)}
+.tabbar .bd{background:#f2c230;color:#14272f;font-family:var(--body);top:1px;border:2px solid var(--card);height:21px;min-width:21px}
+body{padding-bottom:calc(var(--dock,64px) + 14px)}
+
+.sheet{background:var(--deep)}
+#splash{background:var(--deep)}
+#splash b{font:600 28px var(--disp)}
+#splash span{font:500 15px var(--body)}
+
+@media(max-width:699px){main{padding:12px 12px 20px}}
+@media(max-width:410px){.brand{font-size:16.5px}.hd-in{padding:8px 8px 6px 12px;padding-top:calc(8px + env(safe-area-inset-top));gap:0}}
+@media(max-width:370px){
+  .brand{font-size:15.5px;letter-spacing:-.02em}.logo{margin-right:8px}
+  .segwrap{padding:0 12px 9px}.seg{gap:6px}.seg button{font-size:13.5px;padding:4px 8px;min-width:50px}
+  main{padding:10px 10px 18px}
+  .lift .mini>div{padding:0 5px 0 11px}
+}
+
+/* --- second pass --- */
+html{background:linear-gradient(180deg,var(--deep),var(--bg) 62%,var(--deep)) fixed var(--deep);min-height:100%}
+:root{--edge:#3f86b5}
+#view:is([data-tab=today],[data-tab=approve],[data-tab=library]) :is(.card,.nn-row,.nextup-clean,.vtile,.door,.mob-drawer,.hidden-note,.ncl-box,.wkb,.pil button,.empty){--acc2:#1f5c8c}
+#view .door .dtp{height:auto;min-height:72px}
+#view .door .two{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px}
+#view .door .two span{display:block;font-size:13px}
+.door .two b{font-size:34px}
+.door .ths,.door .bars{height:60px}
+.vtile .vinfo i{font-size:13.5px;text-wrap:balance}
+/* notices on the teal: one tidy row */
+main>.rcpt,main>.sync-bar{border-radius:var(--r)}
+#view>.rcpt{margin:0 0 14px;padding:12px 16px;gap:4px 12px;align-items:center}
+#view>.rcpt .plk{padding:0;min-height:44px;margin:0}
+@media(max-width:370px){.vtile .vinfo b{font-size:15.5px}}
+/* "Next clip" button showing: the name stacks on two lines so nothing overlaps */
+.hd-in:has(#nextBtn:not([hidden])) .brand{white-space:normal;font-size:15px;line-height:1.1}
+@media(max-width:410px){
+  .hd-in:has(#nextBtn:not([hidden])) .brand{font-size:14px}
+  .hd-in:has(#nextBtn:not([hidden])) .logo{width:44px;margin-right:7px}
+  #nextBtn{padding:0 10px;font-size:13.5px;margin-left:2px}
+  .hd-in:has(#nextBtn:not([hidden])) .rb{width:40px}
+}
+.door .bars b,.door .bars s{font-size:12px}
+.tabbar .bd{font-size:12px}
+#view .decide-bar~* ,#view .aq summary span,#view .aq .mini-badge{font-size:12.5px}
+#view .is-disabled[data-ok],#view .btn.okbtn.is-disabled{color:var(--cmut)}
+/* third pass: words that were white on the old dark cards, made dark on cream */
+.dr em{color:var(--ink)}
+#view .aq .pf.off,#view .card .pf.off{color:var(--cmut);opacity:1}
+#view .mob-body .wkb{box-shadow:none;padding:4px 2px;margin:0}
+#view .wkb .wkb{box-shadow:none}
+#view .pil button b{font-weight:600}
+#view .li .dt,#view .pil button small,#view .pil button i,#view .pil button span{font-family:var(--body)}
+#view:is([data-tab=today],[data-tab=approve],[data-tab=library]) .bar .tr i{background:var(--edge)}
+#view:is([data-tab=today],[data-tab=approve],[data-tab=library]) :is(.bar b,.li .d,.li .date,.k){font-family:var(--body)}
+
+.today-grid .hero.lift{margin:0}
+.lift .mini span{text-wrap:balance}
+.lift .nn-block+.mini{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* wide headline and lighter figures on Calendar and Growth too, so all five tabs match */
+.hero h1{font:750 clamp(19px,5.6vw,26px)/1.16 var(--wide);font-stretch:114%;letter-spacing:-.02em}
+.hero:not(.lift) .mini b,.acct b{font-weight:600}
+@media(min-width:380px) and (max-width:699px){
+  #view .vtile:not(.is-land) .vinfo b{font-size:19px}
+  .nextup-clean .ncap strong{font-size:22px}
+}
+/* shorter phones: a few pixels less air, so the whole clip card clears the bar */
+@media(max-width:699px) and (max-height:760px){
+  main{padding-top:8px}
+  .lift .dk:not(:has(.eye)){margin-bottom:6px}
+  .hero.lift h1{margin-bottom:8px}
+  #view .lift .nn-row{padding-top:8px;padding-bottom:8px}
+  .lift .mini{padding:8px 0}
+  #view .gal-grid{--th:clamp(160px,calc(50svh - 184px),66vw)}
+}
+/* larger phone text: pills wrap their words and the Updated pill drops to its own row, nothing overlaps */
+.seg button{white-space:normal;line-height:1.12}
+.lift .dk{flex-wrap:wrap}
+.lift .dk-main{min-width:max-content}
+.lift .dk{gap:4px 6px}
+.slim.lift .dk .eye{padding-right:12.6em}
+#view .lift .nn-row{grid-template-columns:minmax(44px,max-content) minmax(0,1fr) 34px}
+@media(max-width:699px){#view .vbar-row :is(.play-btn,.fs-btn,.snd-btn){white-space:normal;line-height:1.15}}
+@media(max-width:699px){#view .vbar-row :is(.play-btn,.fs-btn,.snd-btn){padding:0 3px;letter-spacing:-.01em}}
+
+/* ===== Round 3, 2 Jan 2027: the finishing tidy ===== */
+/* Approve, Hold and Bin sit straight under the clip and its play buttons; the schedule comes next */
+#view .aq>h2{margin:0;padding:12px 16px 0}
+#view .aq>.decide-bar{margin:0;padding:12px 16px 0;border-top:0}
+#view .aq>.decide-bar .decide-main{gap:12px}
+#view .aq>.decide-bar .bin-zone{margin-top:14px;padding-top:0;border-top:0}
+#view .aq>.decide-bar .bin-trigger{min-width:112px}
+#view .aq>.decide-bar~.body>.slot-box{margin:0 0 18px}
+@media(min-width:700px){#view .aq .vframe:not(.is-land){height:var(--fit,270px)}}
+@media(min-width:1180px){#view .aq .vframe:not(.is-land){height:var(--fit,290px)}}
+@media(max-width:699px){#view .aq:not(:has(.vframe.is-land))>.decide-bar~.body>.slot-box{margin-top:16px}}
+/* no dark hairline round a clip: the frame is the clip's own shape and its backing is sand, like the card */
+#view .vframe,#view .vframe video,#view .vframe img,#view .vtile .vthumb{background:var(--card2)}
+.door .ths img{background:none}
+/* drawn speaker */
+.snd-btn .snd-ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* keyboard focus: always a strong ring, and never hidden behind the top or bottom bar */
+#view :is(button,a,input,summary,textarea,select){scroll-margin:130px 0 calc(var(--dock,64px) + 16px)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabbar :focus-visible{outline-color:var(--brandink);outline-offset:-3px}
+#view .bin-confirm .note{scroll-margin-bottom:calc(var(--dock,64px) + 84px)}
+@media(max-width:699px){
+  /* a wide clip: whole clip on top, its three buttons in one row */
+  #view .aq:has(.vframe.is-land) .media{padding:12px 12px 4px}
+  #view .aq:has(.vframe.is-land) .vbar-row{padding:6px 12px 0;flex-wrap:nowrap;gap:7px}
+  #view .aq:has(.vframe.is-land) .vbar-row .play-btn{flex:1 1 auto}
+  #view .aq:has(.vframe.is-land) .vbar-row :is(.snd-btn,.fs-btn){flex:0 1 auto;padding:0 10px}
+  #view .aq:has(.vframe.is-land)>h2{font-size:18px;padding:8px 14px 0}
+  #view .aq:has(.vframe.is-land)>.decide-bar{padding:10px 12px 0}
+}
+/* much larger phone text (up to 200%): things wrap or drop to a new row instead of overlapping. No change at normal size. */
+.slim.lift .dk{display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 8px}
+.slim.lift .dk>div:first-child{display:contents}
+.slim.lift .dk .eye{flex:1 0 auto;padding-right:0}
+.slim.lift .dk h1{flex:1 0 100%;order:2;min-width:0}
+.slim.lift .dk .syn{position:static;margin:-3px 0 0}
+.sec{flex-wrap:wrap}
+.sec small{white-space:normal}
+.lift .mini b{white-space:normal}
+.lift .ring{font-size:12.5px;width:2.88em;height:2.88em;min-width:36px;min-height:36px;flex:none}
+.lift .ring>div{font-size:12.5px;width:2.32em;height:2.32em;min-width:29px;min-height:29px}
+.bar span:first-child{width:auto;min-width:80px}
+.li .tm{width:auto;min-width:70px;max-width:45%}
+.li .tm.dt,.li .tm.wd{min-width:82px}
+.pf-kv{flex-wrap:wrap}
+.pf-kv b{flex:0 1 auto}
+.pf-kv span{margin-left:auto}
+.nextup-clean .ncap b,.vtile .vinfo b,#view .aq>h2{overflow-wrap:break-word}
+@media(max-width:699px){
+  .hd-in{flex-wrap:wrap}
+  .hd-in .brand{flex:1 1 0;min-width:4em}
+  .hd-in .next{margin-left:auto}
+  .drs{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr))}
+  .tiles{grid-template-columns:repeat(auto-fit,minmax(3.3em,1fr))}
+  .hero:not(.lift) .mini{grid-template-columns:repeat(auto-fit,minmax(min(100%,5.4em),1fr))}
+  .ms-top{flex-wrap:wrap}
+  .ms-top .ms-main{min-width:min-content}
+  .li{flex-wrap:wrap}
+  .li .grow{flex:1 1 9em}
+  .days{grid-template-columns:repeat(7,minmax(min-content,1fr));gap:4px}
+  .days button{min-width:0;padding-left:1px;padding-right:1px}
+  .hm-daystrip{grid-template-columns:repeat(7,minmax(min-content,1fr));overflow-x:auto}
+  #view .aq:has(.vframe.is-land) .vbar-row{flex-wrap:wrap}
+  #view .aq:has(.vframe.is-land) .vbar-row .play-btn{flex:1.25 1 0;min-width:min-content}
+  #view .aq:has(.vframe.is-land) .vbar-row .snd-btn{flex:.9 1 0;min-width:min-content;padding:0 6px}
+  #view .aq:has(.vframe.is-land) .vbar-row .fs-btn{flex:1 1 0;min-width:min-content;padding:0 6px}
+}
+:root{--ring:var(--acc)}
+#view .door:focus-visible{outline-color:var(--ring)}
+/* platforms a post does not use: still quiet, now readable */
+#view:is([data-tab=calendar],[data-tab=stats]) .card .pf.off{color:#cfdde4;background:none;border-style:dashed;border-color:color-mix(in srgb,var(--ink) 30%,transparent);opacity:1}

@@ -1,14 +1,17 @@
 /* Social Manager Service Worker — offline shell + self-refreshing covers */
 var OWN = 'social-manager-';
-var V = OWN + '20270101sm97r2';
+var V = OWN + '20270102sm97r2lift3';
 var CORE = [
   'index.html',
-  'app.css?v=20270101sm97r2',
-  'app.js?v=20270101sm97r2',
+  'app.css?v=20270102sm97r2lift3',
+  'lift.css?v=20270102sm97r2lift3',
+  'app.js?v=20270102sm97r2lift3',
   'fonts/inter-400.woff2',
   'fonts/inter-500.woff2',
   'fonts/inter-600.woff2',
   'fonts/inter-700.woff2',
+  'fonts/fraunces.woff2',
+  'fonts/archivo.woff2',
   'fonts/sora.woff2',
   'fonts/mono-400.woff2',
   'fonts/mono-500.woff2'
